@@ -18,7 +18,7 @@
 
   <link rel="canonical" href="https://nexaterm.pages.dev/guide.html">
   <link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/guide.html">
-  <link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/guide.html">
+  <link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/guide-en.html">
   <link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/guide.html">
   <link rel="alternate" type="text/plain" title="NexaTerm LLMs Context" href="https://nexaterm.pages.dev/llms.txt">
 
@@ -67,7 +67,7 @@
         "description": "คู่มือ NexaTerm แบบละเอียดทีละขั้นตอน ตั้งแต่ติดตั้งบน Windows และ Linux, เชื่อมต่อ SSH, SFTP, SSH tunnel, Telnet, Serial, X11, RDP, คีย์ SSH, Macros จนถึงการแก้ปัญหา",
         "url": "https://nexaterm.pages.dev/guide.html",
         "mainEntityOfPage": "https://nexaterm.pages.dev/guide.html",
-        "inLanguage": ["th", "en"],
+        "inLanguage": "th",
         "dateModified": "2026-11-30",
         "image": "https://nexaterm.pages.dev/images/og-cover.png",
         "author": {
@@ -545,6 +545,21 @@
         white-space: normal;
       }
     }
+
+    @media (max-width: 480px) {
+      .nav-inner {
+        gap: 8px;
+      }
+
+      .nav-actions .lang-switch .ico {
+        display: none;
+      }
+
+      .nav-actions .btn-sm {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+    }
   </style>
 </head>
 
@@ -573,6 +588,12 @@
         stroke-linejoin="round">
         <path d="m18 15-6-6-6 6" />
       </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+        <path d="M2 12h20" />
+      </symbol>
     </defs>
   </svg>
 
@@ -588,6 +609,13 @@
         <li><a href="index.html#faq">คำถามที่พบบ่อย</a></li>
       </ul>
       <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <svg class="ico ico-sm" width="16" height="16" style="margin:0 4px 0 6px;color:var(--text-dim)" aria-hidden="true">
+            <use href="#i-globe" />
+          </svg>
+          <a class="lang-btn active" href="guide.html" data-lang="th" hreflang="th" lang="th" aria-current="true">TH</a>
+          <a class="lang-btn" href="guide-en.html" data-lang="en" hreflang="en" lang="en">EN</a>
+        </div>
         <a class="btn btn-primary btn-sm" href="index.html#download">ดาวน์โหลด</a>
       </div>
     </div>
@@ -1905,6 +1933,14 @@ nexaterm --self-test</code></pre>
       // Back-to-top button.
       const top = document.querySelector('.g-top');
       window.addEventListener('scroll', () => top.classList.toggle('show', window.scrollY > 800), { passive: true });
+
+      // Language switch: remember the choice and keep the current #hash.
+      document.querySelectorAll('.lang-switch .lang-btn').forEach((a) => {
+        a.addEventListener('click', () => {
+          try { localStorage.setItem('nexaterm_lang', a.dataset.lang); } catch (e) { }
+          if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+        });
+      });
     })();
   </script>
 </body>

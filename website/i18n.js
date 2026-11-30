@@ -356,8 +356,8 @@ const translations = {
     guide_step4_title: "Move files",
     guide_step4_desc: 'From an SSH terminal, click SFTP on the toolbar. Drag files in to upload; double-click a text file to edit it and save it back.',
     guide_shot_caption: "The host key check on the first connection to a server",
-    guide_more: 'Tunnels, running a command on many servers, serial ports, X11 and every setting are covered in the <a href="guide.html">full guide</a> (Thai).',
-    guide_update_tip: 'Want to check for newer releases? Click <code>NexaTerm 1.2.1</code> at the bottom-right corner of the status bar or open <code>Settings → Check for updates</code> (<a href="guide.html#update">update guide</a>).',
+    guide_more: 'Tunnels, running a command on many servers, serial ports, X11 and every setting are covered in the <a href="guide-en.html">full guide</a>.',
+    guide_update_tip: 'Want to check for newer releases? Click <code>NexaTerm 1.2.1</code> at the bottom-right corner of the status bar or open <code>Settings → Check for updates</code> (<a href="guide-en.html#update">update guide</a>).',
 
     // More screens
     gal_kicker: "More screens",
@@ -529,6 +529,12 @@ function setLanguage(lang) {
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
     const key = el.getAttribute('data-i18n-aria');
     if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+  });
+
+  // Links with a page per language (e.g. the Thai and English user guides)
+  document.querySelectorAll('[data-href-en]').forEach((el) => {
+    if (!el.dataset.hrefTh) el.dataset.hrefTh = el.getAttribute('href');
+    el.setAttribute('href', lang === 'en' ? el.dataset.hrefEn : el.dataset.hrefTh);
   });
 
   // Update active state on language buttons
