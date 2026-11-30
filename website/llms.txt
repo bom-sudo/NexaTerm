@@ -1,0 +1,30 @@
+# NexaTerm
+
+> NexaTerm is a free, open-source (MIT) SSH client, terminal workspace, SFTP file manager, and network toolkit for Windows 10/11 and Linux, built with Tauri 2, Rust, TypeScript, russh, xterm.js, and SQLite. No cloud account, no paid tiers, no telemetry, and no automatic update polling.
+
+## Quick Facts
+
+- Latest version: 1.2.0 (released 2026-11-30)
+- License: MIT
+- Supported OS: Windows 10 (1809+), Windows 11 (x64), Linux (x64 via deb, rpm, AppImage)
+- Languages: Thai and English (UI switches immediately; ~650 localized strings)
+- Storage and security: Local SQLite database; passwords/passphrases stored in Windows Credential Manager or Linux Secret Service keyring, optionally encrypted with a Master Password (Argon2id + AES-256-GCM)
+- Privacy: Zero telemetry, zero cloud sync, zero background update checks (Check for updates runs only when explicitly clicked)
+
+## Core Documentation
+
+- [Official Website](https://nexaterm.pages.dev/): Product overview, screenshots, downloads, security details, and FAQ (Thai & English)
+- [Full User Guide](https://nexaterm.pages.dev/guide.html): Step-by-step installation, SSH/SFTP/Tunnels/Telnet/Serial/X11/RDP usage, keyboard shortcuts, and troubleshooting
+- [Extended AI Context (llms-full.txt)](https://nexaterm.pages.dev/llms-full.txt): Complete structured specification, protocol details, security architecture, and FAQ answers
+
+## Downloads and Source
+
+- [GitHub Repository](https://github.com/bom-sudo/NexaTerm): Rust/TypeScript source code, issue tracker, and developer guide
+- [GitHub Releases](https://github.com/bom-sudo/NexaTerm/releases/latest): Windows setup (web/offline), Portable ZIP, Linux deb/rpm/AppImage packages
+- [SHA-256 Checksums](https://nexaterm.pages.dev/downloads/SHA256SUMS.txt): Release integrity verification hashes
+- [Sponsor Developer](https://github.com/sponsors/bom-sudo): GitHub Sponsors page for bom-sudo
+
+## Optional
+
+- [Changelog](https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md): Version history (1.0.0 through 1.2.0)
+- [Code Signing Policy](https://github.com/bom-sudo/NexaTerm/blob/main/docs/CODE_SIGNING.md): SmartScreen context and SHA-256 verification instructions

@@ -4,13 +4,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>NexaTerm - โปรแกรมเทอร์มินัล SSH และ SFTP ฟรีสำหรับ Windows</title>
+  <title>NexaTerm - โปรแกรมเทอร์มินัล SSH และ SFTP ฟรีสำหรับ Windows และ Linux</title>
   <meta name="description"
-    content="NexaTerm รวมเทอร์มินัล SSH, SFTP, SSH tunnel, การสั่งงานหลายเซิร์ฟเวอร์พร้อมกัน และเครื่องมือเครือข่ายไว้ในโปรแกรมเดียวสำหรับ Windows 10/11 ฟรีและโอเพนซอร์ส (MIT) ไม่ต้องสมัครบัญชี ไม่ส่งข้อมูลการใช้งานออกจากเครื่อง">
+    content="NexaTerm รวมเทอร์มินัล SSH, SFTP, SSH tunnel, Telnet, Serial, X11, RDP และเครื่องมือเครือข่ายไว้ในโปรแกรมเดียวสำหรับ Windows 10/11 และ Linux ฟรีและโอเพนซอร์ส (MIT) ไม่ต้องสมัครบัญชี ไม่ส่งข้อมูลการใช้งานออกจากเครื่อง">
   <meta name="keywords"
-    content="NexaTerm, SSH, SFTP, เทอร์มินัล, Windows, Linux, SSH tunnel, โปรแกรมฟรี, โอเพนซอร์ส, ผู้ดูแลระบบ, network tools">
+    content="NexaTerm, SSH client Windows, SFTP client, เทอร์มินัล, SSH tunnel, Telnet, Serial COM, X11 forwarding, RDP, Open Source, MobaXterm alternative, PuTTY alternative, Linux terminal">
+  <meta name="author" content="bom-sudo">
+  <meta name="application-name" content="NexaTerm">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#01061a">
   <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://nexaterm.pages.dev/">
+  <link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/">
+  <link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/">
+  <link rel="alternate" type="text/plain" title="NexaTerm LLMs Context" href="https://nexaterm.pages.dev/llms.txt">
+
+  <link rel="icon" type="image/x-icon" href="nexaterm.ico">
+  <link rel="icon" type="image/svg+xml" href="images/nexaterm-icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nexaterm.pages.dev/">
+  <meta property="og:site_name" content="NexaTerm">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="NexaTerm - หนึ่งพื้นที่ทำงาน ครบทุกการเชื่อมต่อระยะไกล">
+  <meta property="og:description"
+    content="โปรแกรมเทอร์มินัล SSH, SFTP, SSH tunnel, Telnet, Serial, RDP และเครื่องมือเครือข่ายสำหรับ Windows และ Linux ฟรีและโอเพนซอร์ส (MIT)">
+  <meta property="og:image" content="https://nexaterm.pages.dev/images/og-cover.png">
+  <meta property="og:image:secure_url" content="https://nexaterm.pages.dev/images/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NexaTerm - โปรแกรมเทอร์มินัล SSH, SFTP และเครื่องมือเครือข่ายฟรีและโอเพนซอร์ส">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NexaTerm - หนึ่งพื้นที่ทำงาน ครบทุกการเชื่อมต่อระยะไกล">
+  <meta name="twitter:description"
+    content="เทอร์มินัล SSH, SFTP, SSH tunnel, Telnet, Serial, RDP และเครื่องมือเครือข่ายสำหรับ Windows และ Linux ฟรีและโอเพนซอร์ส">
+  <meta name="twitter:image" content="https://nexaterm.pages.dev/images/og-cover.png">
+  <meta name="twitter:image:alt" content="NexaTerm - โปรแกรมเทอร์มินัล SSH, SFTP และเครื่องมือเครือข่ายฟรีและโอเพนซอร์ส">
+
   <script>
     (function () {
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,23 +59,6 @@
       }
     })();
   </script>
-  <link rel="canonical" href="https://nexaterm.pages.dev/">
-
-  <link rel="icon" type="image/x-icon" href="nexaterm.ico">
-  <link rel="icon" type="image/svg+xml" href="images/nexaterm-icon.svg">
-
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://nexaterm.pages.dev/">
-  <meta property="og:site_name" content="NexaTerm">
-  <meta property="og:locale" content="th_TH">
-  <meta property="og:title" content="NexaTerm - หนึ่งพื้นที่ทำงาน ครบทุกการเชื่อมต่อระยะไกล">
-  <meta property="og:description"
-    content="เทอร์มินัล SSH, SFTP, SSH tunnel และเครื่องมือเครือข่ายสำหรับ Windows และ Linux ฟรีและโอเพนซอร์ส">
-  <meta property="og:image" content="https://nexaterm.pages.dev/images/workspace.png">
-  <meta property="og:image:width" content="1376">
-  <meta property="og:image:height" content="819">
-  <meta property="og:image:alt" content="หน้าจอ NexaTerm: PowerShell และ SSH แสดงคู่กันในแท็บเดียว">
-  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,17 +70,136 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "NexaTerm",
-    "operatingSystem": "Windows 10 (1809+), Windows 11 (x64), Linux (x64)",
-    "applicationCategory": "DeveloperApplication",
-    "softwareVersion": "1.2.0",
-    "inLanguage": ["th", "en"],
-    "license": "https://opensource.org/licenses/MIT",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
-    "downloadUrl": "https://nexaterm.pages.dev/downloads/NexaTerm-Setup-x64-web.exe",
-    "description": "โปรแกรมเทอร์มินัล SSH, Telnet, Serial, SFTP, SSH tunnel, X11 forwarding และเครื่องมือเครือข่ายสำหรับ Windows และ Linux ฟรีและโอเพนซอร์ส",
-    "screenshot": "https://nexaterm.pages.dev/images/workspace.png"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://nexaterm.pages.dev/#website",
+        "name": "NexaTerm",
+        "url": "https://nexaterm.pages.dev/",
+        "inLanguage": ["th", "en"],
+        "description": "เว็บไซต์ทางการของ NexaTerm โปรแกรมเทอร์มินัล SSH, SFTP, SSH tunnel และเครื่องมือเครือข่ายโอเพนซอร์สฟรีสำหรับ Windows และ Linux",
+        "publisher": { "@id": "https://nexaterm.pages.dev/#author" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://nexaterm.pages.dev/#author",
+        "name": "bom-sudo",
+        "url": "https://github.com/bom-sudo",
+        "sameAs": [
+          "https://github.com/bom-sudo/NexaTerm",
+          "https://github.com/sponsors/bom-sudo"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://nexaterm.pages.dev/#app",
+        "name": "NexaTerm",
+        "alternateName": ["เน็กซ่าเทอร์ม"],
+        "url": "https://nexaterm.pages.dev/",
+        "operatingSystem": "Windows 10 (1809+), Windows 11 (x64), Linux (x64)",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "SSH Client, Terminal Emulator, SFTP Client, Network Utility",
+        "softwareVersion": "1.2.0",
+        "dateModified": "2026-11-30",
+        "inLanguage": ["th", "en"],
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/bom-sudo/NexaTerm",
+        "releaseNotes": "https://github.com/bom-sudo/NexaTerm/releases/latest",
+        "softwareHelp": {
+          "@type": "CreativeWork",
+          "url": "https://nexaterm.pages.dev/guide.html"
+        },
+        "author": { "@id": "https://nexaterm.pages.dev/#author" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "THB",
+          "availability": "https://schema.org/InStock"
+        },
+        "downloadUrl": "https://nexaterm.pages.dev/downloads/NexaTerm-Setup-x64-web.exe",
+        "featureList": [
+          "Split-pane local PowerShell/CMD/WSL and remote SSH workspace",
+          "Built-in SFTP browser and shell-following SFTP side panel (OSC 7)",
+          "SSH Tunnels: Local (-L), Remote (-R), Dynamic SOCKS5 (-D)",
+          "Telnet, Serial (COM / ttyUSB), X11 forwarding, and RDP session launch",
+          "Live remote Linux server CPU, RAM, disk, network, and uptime monitor",
+          "Multi-execution broadcast across panes, Macros, Snippets, and Keyword/IPv4 highlighting",
+          "Import sessions from MobaXterm and PuTTY plus .ppk private key support",
+          "Windows Credential Manager / Linux Secret Service storage with optional Master Password (Argon2id + AES-256-GCM)",
+          "Built-in Ping, TCP Port Check, DNS Lookup, Traceroute, WHOIS, Subnet Calculator, and Check for updates"
+        ],
+        "description": "โปรแกรมเทอร์มินัล SSH, Telnet, Serial, SFTP, SSH tunnel, X11 forwarding, RDP และเครื่องมือเครือข่ายสำหรับ Windows และ Linux ฟรีและโอเพนซอร์ส (MIT) ไม่ส่งข้อมูลการใช้งานออกจากเครื่อง",
+        "screenshot": [
+          "https://nexaterm.pages.dev/images/workspace.png",
+          "https://nexaterm.pages.dev/images/sftp.png",
+          "https://nexaterm.pages.dev/images/tunnels.png",
+          "https://nexaterm.pages.dev/images/network-tools-light.png"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://nexaterm.pages.dev/#faq-schema",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "NexaTerm ใช้ฟรีจริงไหม มีเงื่อนไขอะไรบ้าง",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ฟรีทุกฟังก์ชัน เผยแพร่ภายใต้สัญญาอนุญาต MIT ใช้งานส่วนตัวหรือในองค์กรได้ แก้ไขและนำไปแจกจ่ายต่อได้ ไม่มีรุ่นเสียเงินและไม่มีระยะทดลองใช้"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "NexaTerm ส่งข้อมูลอะไรออกไปบ้าง",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ไม่ส่งข้อมูลการใช้งานใดๆ ไม่มี telemetry และไม่ตรวจหาอัปเดตเอง การเชื่อมต่อออกไปข้างนอกเกิดขึ้นเฉพาะเมื่อคุณเชื่อมต่อเซิร์ฟเวอร์ กดปุ่ม Public IP ในหน้าเครื่องมือเครือข่าย หรือกดปุ่ม Check for updates ด้วยตัวเอง"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ติดตั้ง NexaTerm ต้องใช้สิทธิ์ผู้ดูแลระบบไหม",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ไม่ต้อง ตัวติดตั้งติดตั้งให้เฉพาะผู้ใช้ปัจจุบัน (ค่าเริ่มต้นคือ %LOCALAPPDATA%\\NexaTerm) ส่วนรุ่นพกพา (Portable ZIP) ไม่ต้องติดตั้งเลย"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "WebView2 คืออะไร ต้องติดตั้งเพิ่มไหม",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WebView2 เป็นส่วนประกอบของ Microsoft ที่ NexaTerm ใช้แสดงหน้าจอ Windows 11 และ Windows 10 ที่อัปเดตแล้วมีอยู่แล้ว ถ้าเครื่องยังไม่มี ตัวติดตั้งจะติดตั้งให้ ส่วนรุ่นพกพาต้องติดตั้ง WebView2 เองก่อน"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ย้ายรุ่นพกพาไปเครื่องอื่น รหัสผ่านไปด้วยไหม",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ไม่ไป เพราะรหัสผ่านเก็บใน Windows Credential Manager ของผู้ใช้แต่ละคน Session, โฟลเดอร์, การตั้งค่า และ known hosts ย้ายไปพร้อมโฟลเดอร์ portable-data\\ แต่โปรแกรมจะถามรหัสผ่านใหม่บนเครื่องใหม่"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "NexaTerm รองรับ Telnet, Serial, X11, RDP หรือ VNC ไหม",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ตั้งแต่รุ่น 1.2 รองรับ Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding (VcXsrv/Xming/X410 หรือ $DISPLAY บน Linux), 2FA, SSH agent forwarding, คีย์ .ppk, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros, แถบสถานะ CPU/RAM/Disk, ปุ่ม Check for updates, RDP (เปิดผ่าน Remote Desktop ของระบบ) และ Master Password แล้ว ส่วนที่ยังไม่รองรับคือ VNC และ X server ในตัว"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "NexaTerm เกี่ยวข้องกับโปรแกรมเชิงพาณิชย์ตัวอื่นไหม",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ไม่เกี่ยวข้อง NexaTerm เป็นโปรเจกต์อิสระที่เขียนขึ้นใหม่ทั้งหมดด้วย Rust และ TypeScript ไม่มีโค้ดหรือไฟล์ภาพจากโปรแกรมอื่น"
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -1354,12 +1495,13 @@
             <summary><svg class="ico ico-sm" aria-hidden="true">
                 <use href="#ico-help-circle" />
               </svg><span data-i18n="faq_q6">รองรับ Telnet, Serial, X11, RDP หรือ VNC ไหม</span></summary>
-            <p data-i18n-html="faq_a6">ตั้งแต่รุ่น 1.1 รองรับ <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11
+            <p data-i18n-html="faq_a6">ตั้งแต่รุ่น 1.2 รองรับ <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11
                 forwarding</strong> (ไปยัง VcXsrv/Xming/X410 หรือ <code>$DISPLAY</code> บน Linux), 2FA, SSH agent
-              forwarding, คีย์ <code>.ppk</code>, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros
-              และแถบสถานะแสดง CPU, RAM และดิสก์ของเซิร์ฟเวอร์แล้ว ส่วนที่ยังไม่รองรับคือ RDP, VNC, X server ในตัว และ
-              Master Password ดูรายละเอียดใน <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md"
-                target="_blank" rel="noopener">CHANGELOG.md</a></p>
+              forwarding, คีย์ <code>.ppk</code>, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros,
+              แถบสถานะแสดง CPU/RAM/Disk ของเซิร์ฟเวอร์ ปุ่ม Check for updates, RDP (เปิดผ่าน Remote Desktop ของระบบ) และ
+              Master Password แล้ว ส่วนที่ยังไม่รองรับคือ VNC และ X server ในตัว ดูรายละเอียดใน <a
+                href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank"
+                rel="noopener">CHANGELOG.md</a></p>
           </details>
           <details>
             <summary><svg class="ico ico-sm" aria-hidden="true">

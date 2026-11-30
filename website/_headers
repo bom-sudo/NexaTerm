@@ -1,0 +1,13 @@
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: index, follow
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: index, follow
+
+/*.html
+  X-Robots-Tag: index, follow
+
+/
+  X-Robots-Tag: index, follow

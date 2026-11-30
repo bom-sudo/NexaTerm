@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nexaterm.pages.dev/</loc>
     <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/"/>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/og-cover.png</image:loc>
+      <image:caption>NexaTerm — ฟรีโปรแกรมเทอร์มินัล SSH, SFTP, SSH Tunnel และเครื่องมือเครือข่ายสำหรับ Windows และ Linux</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://nexaterm.pages.dev/images/workspace.png</image:loc>
       <image:caption>PowerShell และ SSH แสดงคู่กันในแท็บเดียวของ NexaTerm</image:caption>
@@ -68,7 +76,7 @@
     </image:image>
     <image:image>
       <image:loc>https://nexaterm.pages.dev/images/rdp.png</image:loc>
-      <image:caption>หน้าต่างสร้างการเชื่อมต่อ RDP (พรีวิวรุ่นถัดไป)</image:caption>
+      <image:caption>หน้าต่างสร้างการเชื่อมต่อ RDP</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://nexaterm.pages.dev/images/light.png</image:loc>
@@ -80,7 +88,7 @@
     </image:image>
     <image:image>
       <image:loc>https://nexaterm.pages.dev/images/lock.png</image:loc>
-      <image:caption>หน้าจอล็อกโปรแกรมด้วย Master Password (พรีวิวรุ่นถัดไป)</image:caption>
+      <image:caption>หน้าจอล็อกโปรแกรมด้วย Master Password</image:caption>
     </image:image>
   </url>
   <url>
@@ -88,5 +96,8 @@
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/guide.html"/>
   </url>
 </urlset>

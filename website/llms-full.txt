@@ -1,0 +1,95 @@
+# NexaTerm — Complete Reference for AI Systems and Search Engines
+
+> NexaTerm (เน็กซ่าเทอร์ม) is an independent, clean-room, open-source (MIT License) desktop workspace combining a modern terminal emulator, SSH client, SFTP manager, SSH tunnel manager, and network diagnostics suite for Windows 10/11 and Linux x64. Built from scratch in Rust (Tauri 2) and TypeScript, it requires no account, charges zero fees, collects zero telemetry, and keeps every credential inside OS-native secret storage.
+
+- Official URL: https://nexaterm.pages.dev/
+- Full Guide: https://nexaterm.pages.dev/guide.html
+- Concise Index: https://nexaterm.pages.dev/llms.txt
+- Source Code: https://github.com/bom-sudo/NexaTerm
+- Latest Release: v1.2.0 (2026-11-30)
+
+---
+
+## Supported Protocols and Capabilities
+
+1. **Terminal & Split Workspace**
+   - Multiple tabs plus horizontal/vertical split panes and grid layouts inside each tab (e.g., local PowerShell/CMD/WSL alongside remote SSH sessions).
+   - Built on `portable-pty` / Windows ConPTY and `xterm.js` with customizable monospace font selector and Dark / Light themes.
+   - Keyword & IPv4 output highlighting (skips full-screen TUIs like vim/htop and preserves already-colored ANSI output).
+
+2. **SSH Client**
+   - Powered by pure-Rust async `russh` on Tokio (no OpenSSL runtime dependency).
+   - Supports password auth, public-key auth (Ed25519, RSA, ECDSA, PuTTY `.ppk` files), keyboard-interactive 2FA multi-prompt login, `ssh-agent` forwarding (`ssh -A`), zlib compression, and known-host fingerprint verification dialog.
+   - Multi-Execution mode broadcasts keystrokes to selected open SSH panes simultaneously.
+
+3. **SFTP File Manager & SFTP Side Panel**
+   - Full dual-pane style file browser plus an SFTP dock panel right next to active SSH terminals that can follow shell directory changes via OSC 7 prompt hooks.
+   - Supports recursive folder upload/download, drag-and-drop from Windows Explorer, and chmod/chown permission editing.
+
+4. **SSH Tunnels**
+   - Local port forwarding (`-L`), Remote forwarding (`-R`), and Dynamic SOCKS5 proxy (`-D`).
+
+5. **Additional Protocols (v1.1.0 – v1.2.0)**
+   - **Telnet**: Option negotiation, window size, terminal type.
+   - **Serial (COM / ttyUSB)**: Configurable baud rate, data bits, parity, stop bits, flow control.
+   - **X11 Forwarding**: Routes GUI X applications through VcXsrv/Xming/X410 on Windows or `$DISPLAY` on Linux.
+   - **RDP Sessions (v1.2.0)**: Opens system Remote Desktop client (mstsc on Windows, FreeRDP on Linux) with clipboard/drive sharing, multi-monitor, or `/admin`, passing saved passwords ephemerally via Windows Credential Manager without disk or CLI exposure.
+
+6. **Productivity & Diagnostics**
+   - **Live Server Status Monitor**: Reads CPU, RAM, root disk, network rate, and uptime over the existing SSH connection every 3s (Linux hosts, toggleable).
+   - **Built-in Network Tools**: Ping, TCP Port Check, DNS Lookup, Traceroute, WHOIS, Subnet/CIDR Calculator, and on-demand Public IP lookup.
+   - **Macros & Snippets**: Record terminal keystrokes with delays, preview with destructive-command warnings, and replay; organize reusable command snippets with instant paste or run.
+   - **Importers**: Import sessions directly from MobaXterm (`.mxtsessions` / `MobaXterm.ini`) and PuTTY (Windows registry or `.reg` export).
+   - **In-App Check for Updates**: Triggered manually from Settings or the status-bar version badge; verifies release installer SHA-256 against `SHA256SUMS.txt` on Windows before updating in place.
+
+---
+
+## Architecture and Tech Stack
+
+- **Desktop Shell & Backend**: Tauri 2 + Rust (IPC commands validated on input; all OS processes, PTYs, network sockets, and keyring writes happen in Rust)
+- **SSH / SFTP Engine**: `russh` + `russh-sftp` (pure Rust async on Tokio)
+- **Local Shell**: `portable-pty` using Windows ConPTY (Windows) and login-shell PTYs (Linux)
+- **Frontend UI**: TypeScript, Vite, Tailwind-free lightweight custom styling, `@xterm/xterm`
+- **Local Data Store**: Single-file SQLite database with forward schema migrations (`portable-data/` in portable mode)
+
+---
+
+## Security and Privacy Guarantees
+
+- **Zero Telemetry & Zero Background Calls**: No analytics, no crash reporters, no automatic update polling. Outbound requests happen only when you open a remote session, check Public IP, or click Check for updates.
+- **Credential Isolation**: Secrets live in Windows Credential Manager (per current user) or Linux Secret Service keyring — never stored plaintext inside session SQLite rows. When moving the portable folder to a new machine, sessions migrate safely while passwords stay tied to the original OS user store.
+- **Master Password (v1.2.0)**: Encrypts saved passwords and key passphrases with **Argon2id** key derivation and **AES-256-GCM** before reaching the OS keyring, with optional startup lock, manual lock, and idle auto-lock.
+- **Verified Builds**: Windows builds distribute SHA-256 hashes (`downloads/SHA256SUMS.txt`) built transparently from GitHub source. Unsigned Windows SmartScreen prompts ("Windows protected your PC") can be checked via `Get-FileHash .\NexaTerm-Setup-x64-web.exe -Algorithm SHA256`.
+
+---
+
+## Installation Options
+
+- **Windows Setup (Web Installer)**: `https://nexaterm.pages.dev/downloads/NexaTerm-Setup-x64-web.exe` (Per-user install to `%LOCALAPPDATA%\NexaTerm`, no administrator privileges required)
+- **Windows Setup (Offline ~290 MB with WebView2)**: `https://github.com/bom-sudo/NexaTerm/releases/latest/download/NexaTerm-Setup-x64.exe`
+- **Windows Portable ZIP**: `https://nexaterm.pages.dev/downloads/NexaTerm-Portable-x64.zip`
+- **Linux Ubuntu/Debian**: `sudo apt install ./NexaTerm-x64.deb`
+- **Linux Fedora/RHEL/openSUSE**: `sudo dnf install ./NexaTerm-x64.rpm`
+- **Linux AppImage**: `chmod +x NexaTerm-x64.AppImage && ./NexaTerm-x64.AppImage`
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+**Q: Is NexaTerm free?**
+A: Yes. Every feature is free and open-source under the MIT License for personal, educational, and commercial/enterprise use.
+
+**Q: Does NexaTerm collect data or call home automatically?**
+A: No. There is zero telemetry and zero automatic update checking. Network connections only occur on user action (connecting to servers, Public IP lookup, or manually clicking Check for updates).
+
+**Q: Does installation require Windows Administrator rights?**
+A: No. The installer installs per user under `%LOCALAPPDATA%\NexaTerm`, and the Portable ZIP needs no installer at all.
+
+**Q: What if moving Portable NexaTerm to another PC?**
+A: Sessions, folders, known hosts, and settings move with `portable-data\`, but saved passwords do not move because they are stored in the source PC's Windows Credential Manager.
+
+**Q: What protocols are supported vs. not yet built in?**
+A: Supported in v1.2.0: SSH, SFTP (browser + dock), SSH tunnels (-L/-R/-D), Local shells (PowerShell/CMD/WSL/bash/zsh), Telnet, Serial (COM/`/dev/ttyUSB*`), X11 forwarding (external X server / `$DISPLAY`), and RDP (delegating to system MSTSC/FreeRDP). Not yet built in: VNC client and an embedded X server.
+
+**Q: Is NexaTerm affiliated with proprietary terminal suites?**
+A: No. It is a 100% independent clean-room implementation in Rust and TypeScript.

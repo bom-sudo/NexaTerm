@@ -3,24 +3,104 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>คู่มือการใช้งาน NexaTerm ฉบับเต็ม</title>
   <meta name="description"
-    content="คู่มือ NexaTerm แบบละเอียดทีละขั้นตอน ตั้งแต่ติดตั้งบน Windows และ Linux, เชื่อมต่อ SSH, SFTP, SSH tunnel, Telnet, Serial, X11, คีย์ SSH, Macros จนถึงการแก้ปัญหา">
-  <meta name="theme-color" content="#0a1020">
+    content="คู่มือ NexaTerm แบบละเอียดทีละขั้นตอน ตั้งแต่ติดตั้งบน Windows และ Linux, เชื่อมต่อ SSH, SFTP, SSH tunnel, Telnet, Serial, X11, RDP, คีย์ SSH, Macros จนถึงการแก้ปัญหา">
+  <meta name="keywords"
+    content="คู่มือ NexaTerm, วิธีใช้ SSH, SFTP, SSH tunnel, Telnet, Serial COM, X11 forwarding, RDP, Windows ConPTY, Master Password">
+  <meta name="author" content="bom-sudo">
+  <meta name="application-name" content="NexaTerm">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#01061a">
   <meta name="color-scheme" content="dark">
+
   <link rel="canonical" href="https://nexaterm.pages.dev/guide.html">
+  <link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/guide.html">
+  <link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/guide.html">
+  <link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/guide.html">
+  <link rel="alternate" type="text/plain" title="NexaTerm LLMs Context" href="https://nexaterm.pages.dev/llms.txt">
+
   <link rel="icon" type="image/x-icon" href="nexaterm.ico">
   <link rel="icon" type="image/svg+xml" href="images/nexaterm-icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nexaterm.pages.dev/guide.html">
+  <meta property="og:site_name" content="NexaTerm">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="คู่มือการใช้งาน NexaTerm ฉบับเต็ม">
-  <meta property="og:image" content="https://nexaterm.pages.dev/images/workspace.png">
+  <meta property="og:description"
+    content="คู่มือ NexaTerm ตั้งแต่ติดตั้งบน Windows และ Linux, เชื่อมต่อ SSH, SFTP, SSH tunnel, Telnet, Serial, X11, RDP, คีย์ SSH จนถึงการแก้ปัญหา">
+  <meta property="og:image" content="https://nexaterm.pages.dev/images/og-cover.png">
+  <meta property="og:image:secure_url" content="https://nexaterm.pages.dev/images/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="คู่มือการใช้งาน NexaTerm - โปรแกรมเทอร์มินัล SSH และ SFTP โอเพนซอร์ส">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="คู่มือการใช้งาน NexaTerm ฉบับเต็ม">
+  <meta name="twitter:description"
+    content="คู่มือใช้งาน NexaTerm ครบทุกฟีเจอร์: SSH, SFTP, Tunnels, Telnet, Serial, X11, RDP, Macros และการแก้ปัญหา">
+  <meta name="twitter:image" content="https://nexaterm.pages.dev/images/og-cover.png">
+  <meta name="twitter:image:alt" content="คู่มือการใช้งาน NexaTerm - โปรแกรมเทอร์มินัล SSH และ SFTP โอเพนซอร์ส">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "คู่มือการใช้งาน NexaTerm ฉบับเต็ม",
+        "description": "คู่มือ NexaTerm แบบละเอียดทีละขั้นตอน ตั้งแต่ติดตั้งบน Windows และ Linux, เชื่อมต่อ SSH, SFTP, SSH tunnel, Telnet, Serial, X11, RDP, คีย์ SSH, Macros จนถึงการแก้ปัญหา",
+        "url": "https://nexaterm.pages.dev/guide.html",
+        "mainEntityOfPage": "https://nexaterm.pages.dev/guide.html",
+        "inLanguage": ["th", "en"],
+        "dateModified": "2026-11-30",
+        "image": "https://nexaterm.pages.dev/images/og-cover.png",
+        "author": {
+          "@type": "Person",
+          "name": "bom-sudo",
+          "url": "https://github.com/bom-sudo"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "NexaTerm",
+          "url": "https://nexaterm.pages.dev/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "NexaTerm",
+            "item": "https://nexaterm.pages.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "คู่มือการใช้งาน",
+            "item": "https://nexaterm.pages.dev/guide.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     .skip {
       position: absolute;
