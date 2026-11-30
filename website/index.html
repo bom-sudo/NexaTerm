@@ -3,14 +3,23 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>NexaTerm - โปรแกรมเทอร์มินัล SSH และ SFTP ฟรีสำหรับ Windows</title>
   <meta name="description"
     content="NexaTerm รวมเทอร์มินัล SSH, SFTP, SSH tunnel, การสั่งงานหลายเซิร์ฟเวอร์พร้อมกัน และเครื่องมือเครือข่ายไว้ในโปรแกรมเดียวสำหรับ Windows 10/11 ฟรีและโอเพนซอร์ส (MIT) ไม่ต้องสมัครบัญชี ไม่ส่งข้อมูลการใช้งานออกจากเครื่อง">
   <meta name="keywords"
     content="NexaTerm, SSH, SFTP, เทอร์มินัล, Windows, Linux, SSH tunnel, โปรแกรมฟรี, โอเพนซอร์ส, ผู้ดูแลระบบ, network tools">
-  <meta name="theme-color" content="#0a1020">
+  <meta name="theme-color" content="#01061a">
   <meta name="color-scheme" content="dark">
+  <script>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced && Element.prototype.animate && window.matchMedia) {
+        document.documentElement.classList.add('intro');
+        setTimeout(function () { document.documentElement.classList.remove('intro'); }, 3500);
+      }
+    })();
+  </script>
   <link rel="canonical" href="https://nexaterm.pages.dev/">
 
   <link rel="icon" type="image/x-icon" href="nexaterm.ico">
@@ -491,30 +500,27 @@
     <section class="hero">
       <div class="wrap">
         <p class="eyebrow">
-          <svg class="ico ico-sm" aria-hidden="true">
-            <use href="#ico-terminal" />
-          </svg>
           <span data-i18n-html="hero_eyebrow">NexaTerm 1.2.0 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span>
             Windows 10/11 และ Linux</span>
         </p>
-        <h1 data-i18n-html="hero_title">หนึ่งพื้นที่ทำงาน<br><span class="grad">ครบทุกการเชื่อมต่อระยะไกล</span></h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <h1 data-i18n-html="hero_title"><span class="l"><span class="li">หนึ่งพื้นที่ทำงาน</span></span><span
+            class="l"><span class="li grad">ครบทุกการเชื่อมต่อระยะไกล</span></span></h1>
         <p class="lead" data-i18n="hero_lead">
           เทอร์มินัล, SSH, SFTP, SSH tunnel และเครื่องมือตรวจสอบเครือข่ายสำหรับผู้ดูแลระบบ รวมอยู่ในโปรแกรมเดียวบน
           Windows
           ไม่ต้องสมัครบัญชี ไม่มีรุ่นเสียเงิน และไม่ส่งข้อมูลการใช้งานออกจากเครื่อง
         </p>
         <div class="cta">
-          <a class="btn btn-primary btn-lg" href="downloads/NexaTerm-Setup-x64-web.exe" download>
-            <svg class="ico ico-md" aria-hidden="true">
-              <use href="#ico-download" />
-            </svg>
-            <span data-i18n="hero_cta_download">ดาวน์โหลดสำหรับ Windows (3 MB)</span>
+          <a class="btn btn-hero" href="downloads/NexaTerm-Setup-x64-web.exe" download>
+            <span data-i18n="hero_cta_download">ดาวน์โหลดสำหรับ Windows</span>
           </a>
-          <a class="btn btn-ghost btn-lg" href="#guide">
-            <svg class="ico ico-md" aria-hidden="true">
-              <use href="#ico-book-open" />
+          <a class="hero-discover" href="#features">
+            <span data-i18n="hero_cta_guide">ดูความสามารถทั้งหมด</span>
+            <svg class="arrow" viewBox="0 0 11 12.6" fill="none" stroke="currentColor" stroke-width="1.45"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5.5 .4V12M1 7.5L5.5 12L10 7.5" />
             </svg>
-            <span data-i18n="hero_cta_guide">ดูวิธีใช้งาน</span>
           </a>
         </div>
         <p class="hero-note" data-i18n="hero_note">ติดตั้งแบบรายผู้ใช้ ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ
@@ -674,7 +680,7 @@
               <span class="icon-badge cyan"><svg class="ico ico-lg" aria-hidden="true">
                   <use href="#ico-activity" />
                 </svg></span>
-              <h3 data-i18n="feat4_title">มอนิเตอร์ทรัพยากรเซิร์ฟเวอร์แบบสดในแถบสถานะ</h3>
+              <h3 data-i18n="feat4_title">แถบสถานะเซิร์ฟเวอร์แบบสด</h3>
             </div>
             <p data-i18n="feat4_desc">เมื่อเลือกช่อง SSH ที่เชื่อมต่อกับเซิร์ฟเวอร์ Linux อยู่
               แถบสถานะด้านล่างจะแสดงการใช้งาน CPU, RAM, พาร์ทิชัน Disk (/), อัตรารับ-ส่งเครือข่าย และ Uptime
@@ -701,16 +707,17 @@
               <span class="icon-badge"><svg class="ico ico-lg" aria-hidden="true">
                   <use href="#ico-refresh-cw" />
                 </svg></span>
-              <h3 data-i18n="feat5_title">กดตรวจสอบเวอร์ชันและอัปเดตในตัว (Check for Updates)</h3>
+              <h3 data-i18n="feat5_title">ตรวจและอัปเดตเวอร์ชันในโปรแกรม</h3>
             </div>
-            <p data-i18n-html="feat5_desc">เช็กเวอร์ชันใหม่ได้ง่ายจาก 2 จุด: คลิกเลขเวอร์ชัน <code>NexaTerm 1.2.0</code>
-              ที่มุมขวาล่างของแถบสถานะ หรือกดปุ่ม <code>Check for updates</code> ในหน้า Settings โปรแกรมจะตรวจสอบ GitHub
-              Releases เฉพาะตอนที่คุณกดเท่านั้น</p>
+            <p data-i18n-html="feat5_desc">คลิกเลขเวอร์ชัน <code>NexaTerm 1.2.0</code> ที่มุมขวาล่าง หรือกด
+              <code>Check for updates</code> ในหน้า Settings เพื่อตรวจรุ่นล่าสุดจาก GitHub
+            </p>
             <ul class="ticks">
-              <li data-i18n="feat5_t1">ไม่มีการเช็กอัปเดตเบื้องหลังตอนเปิดโปรแกรม — เคารพความเป็นส่วนตัว 100%</li>
+              <li data-i18n="feat5_t1">เช็กเฉพาะตอนกด ไม่เชื่อมต่อเบื้องหลังตอนเปิดโปรแกรม</li>
               <li data-i18n-html="feat5_t2">Windows (รุ่นติดตั้ง): โหลดตัวติดตั้ง ตรวจค่าแฮช <code>SHA-256</code> จาก
                 <code>SHA256SUMS.txt</code> แล้วติดตั้งอัปเดตและเปิดโปรแกรมกลับมาให้เองโดยข้อมูล session
-                และรหัสผ่านอยู่ครบ</li>
+                และรหัสผ่านอยู่ครบ
+              </li>
               <li data-i18n="feat5_t3">รุ่นพกพา (Portable) และ Linux แสดงรุ่นล่าสุดพร้อมปุ่ม Open download page และลิงก์
                 What's new</li>
             </ul>
@@ -834,323 +841,97 @@
       </div>
     </section>
 
-    <!-- All Screens Gallery -->
+    <!-- More screens (remaining 9 unique captures) -->
     <section class="section alt" id="gallery">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker"><svg class="ico ico-sm" aria-hidden="true">
-              <use href="#ico-images" />
-            </svg><span data-i18n="gal_kicker">ภาพหน้าจอโปรแกรมทั้งหมด</span></p>
-          <h2 data-i18n="gal_heading">สำรวจทุกหน้าจอของ NexaTerm (19 มุมมอง)</h2>
-          <p data-i18n="gal_sub">ภาพทั้งหมดจับจากโปรแกรมจริง คลิกที่ภาพเพื่อขยายดูรายละเอียด เลือกกรองตามหมวดได้</p>
+          <p class="kicker" data-i18n="gal_kicker">หน้าจออื่น ๆ</p>
+          <h2 data-i18n="gal_heading">หน้าจอเสริมและการตั้งค่า</h2>
         </header>
 
-        <div class="gallery-filters" role="group" aria-label="หมวดภาพหน้าจอ">
-          <button class="filter-pill" type="button" data-filter="all" aria-pressed="true"
-            data-i18n="gal_filter_all">ทั้งหมด (19)</button>
-          <button class="filter-pill" type="button" data-filter="terminal" aria-pressed="false"
-            data-i18n="gal_filter_term">เทอร์มินัล &amp; การเชื่อมต่อ</button>
-          <button class="filter-pill" type="button" data-filter="files" aria-pressed="false"
-            data-i18n="gal_filter_files">ไฟล์ &amp; เครือข่าย</button>
-          <button class="filter-pill" type="button" data-filter="tools" aria-pressed="false"
-            data-i18n="gal_filter_tools">สคริปต์ &amp; ธีม</button>
-          <button class="filter-pill" type="button" data-filter="security" aria-pressed="false"
-            data-i18n="gal_filter_sec">ตั้งค่า, อัปเดต &amp; ความปลอดภัย</button>
-        </div>
-
         <div class="gallery-grid">
-          <article class="card gallery-card" data-cat="terminal">
-            <button class="shot-btn" type="button" data-full="images/workspace.png" data-cap-key="gal_ws_cap"
-              data-caption="พื้นที่ทำงานหลัก: PowerShell คู่กับ SSH พร้อมแถบ session ซ้ายมือ">
-              <img src="images/workspace.png" width="1376" height="819" alt="พื้นที่ทำงานหลัก NexaTerm" loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-columns-2" />
-                </svg></span>
-              <h3 data-i18n="gal_ws_title">พื้นที่ทำงานแบ่งหน้าจอ</h3>
-            </div>
-            <p data-i18n="gal_ws_desc">เปิด PowerShell และ SSH คู่กันในแท็บเดียว พร้อมจัดโฟลเดอร์ session
-              และปุ่มปิดแต่ละช่อง</p>
-          </article>
-
-          <article class="card gallery-card" data-cat="terminal">
-            <button class="shot-btn" type="button" data-full="images/monitor.png" data-cap-key="gal_mon_cap"
-              data-caption="แถบสถานะแสดง CPU, RAM, ดิสก์, ความเร็วเน็ต และ Uptime ของเซิร์ฟเวอร์ Linux">
-              <img src="images/monitor.png" width="1376" height="819" alt="แถบมอนิเตอร์ทรัพยากรเซิร์ฟเวอร์"
-                loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm cyan"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-activity" />
-                </svg></span>
-              <h3 data-i18n="gal_mon_title">มอนิเตอร์เซิร์ฟเวอร์</h3>
-              <span class="pill-tag">v1.1.1</span>
-            </div>
-            <p data-i18n="gal_mon_desc">ดูค่า CPU, RAM, Disk (/), เน็ต และ uptime ของเซิร์ฟเวอร์ Linux สดทุก 3
-              วิในแถบสถานะ</p>
-          </article>
-
-          <article class="card gallery-card" data-cat="security">
-            <button class="shot-btn" type="button" data-full="images/update.png" data-cap-key="gal_update_cap"
-              data-caption="หน้าต่าง Check for updates ตรวจรุ่นล่าสุดบน GitHub และอัปเดตอัตโนมัติพร้อม SHA-256">
-              <img src="images/update.png" width="1376" height="819" alt="หน้าต่างตรวจสอบเวอร์ชัน Check for updates"
-                loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-refresh-cw" />
-                </svg></span>
-              <h3 data-i18n="gal_update_title">กดตรวจสอบเวอร์ชัน</h3>
-              <span class="pill-tag">v1.1.1</span>
-            </div>
-            <p data-i18n="gal_update_desc">คลิกเลขเวอร์ชันมุมขวาล่างหรือใน Settings เพื่อตรวจและติดตั้งรุ่นใหม่พร้อมเช็ก
-              SHA-256</p>
-          </article>
-
-          <article class="card gallery-card" data-cat="files">
+          <article class="card">
             <button class="shot-btn" type="button" data-full="images/sftpdock.png" data-cap-key="gal_dock_cap"
-              data-caption="แถบ SFTP ด้านข้างเทอร์มินัล SSH สามารถเดินตามโฟลเดอร์ cd ได้อัตโนมัติ">
+              data-caption="แถบ SFTP ด้านข้างเทอร์มินัล SSH เดินตามโฟลเดอร์ cd ได้">
               <img src="images/sftpdock.png" width="1376" height="819" alt="แถบ SFTP ด้านข้างเทอร์มินัล" loading="lazy">
             </button>
-            <div class="card-head">
-              <span class="icon-badge sm cyan"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-panel-right" />
-                </svg></span>
-              <h3 data-i18n="gal_dock_title">แถบ SFTP ข้างเทอร์มินัล</h3>
-              <span class="pill-tag">v1.1.0</span>
-            </div>
-            <p data-i18n="gal_dock_desc">เปิดจัดการไฟล์คู่กับเทอร์มินัลในหน้าจอเดียว และซิงก์ตามคำสั่ง cd อัตโนมัติได้
-            </p>
+            <h3 data-i18n="gal_dock_title">แถบ SFTP ข้างเทอร์มินัล</h3>
+            <p data-i18n="gal_dock_desc">เปิดดูไฟล์คู่กับ SSH และเปลี่ยนโฟลเดอร์ตามคำสั่ง cd</p>
           </article>
 
-          <article class="card gallery-card" data-cat="files">
-            <button class="shot-btn" type="button" data-full="images/sftp.png" data-cap-key="gal_sftp_cap"
-              data-caption="ตัวจัดการไฟล์ SFTP แบบเต็มหน้าจอพร้อม Permissions และคิวโอนถ่ายไฟล์">
-              <img src="images/sftp.png" width="1376" height="819" alt="หน้าจัดการไฟล์ SFTP" loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm cyan"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-folder-sync" />
-                </svg></span>
-              <h3 data-i18n="gal_sftp_title">ตัวจัดการไฟล์ SFTP</h3>
-            </div>
-            <p data-i18n="gal_sftp_desc">อัปโหลด/ดาวน์โหลดทั้งไฟล์และโฟลเดอร์ แก้ไฟล์ข้อความระยะไกล และแก้ chmod/chown
-            </p>
-          </article>
-
-          <article class="card gallery-card" data-cat="terminal">
-            <button class="shot-btn" type="button" data-full="images/multiexec.png" data-cap-key="gal_multi_cap"
-              data-caption="สั่งงานหลายเซิร์ฟเวอร์พร้อมกันในมุมมองแบ่ง 4 ช่อง">
-              <img src="images/multiexec.png" width="1376" height="819" alt="หน้าจอ Multi-execution 4 ช่อง"
-                loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm warn"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-radio" />
-                </svg></span>
-              <h3 data-i18n="gal_multi_title">สั่งงานหลายเครื่องพร้อมกัน</h3>
-            </div>
-            <p data-i18n="gal_multi_desc">ส่งคำสั่งหรือพิมพ์คีย์บอร์ดแบบ mirror พร้อมคำเตือนสีแดงสำหรับคำสั่งเสี่ยง</p>
-          </article>
-
-          <article class="card gallery-card" data-cat="terminal">
+          <article class="card">
             <button class="shot-btn" type="button" data-full="images/highlight.png" data-cap-key="gal_hl_cap"
-              data-caption="ไฮไลต์ข้อความ ERROR, WARN, INFO และที่อยู่ IP ในเทอร์มินัลอัตโนมัติ">
+              data-caption="ไฮไลต์ข้อความ ERROR, WARN, INFO และที่อยู่ IP ในเทอร์มินัล">
               <img src="images/highlight.png" width="1376" height="819" alt="การไฮไลต์ผลลัพธ์ในเทอร์มินัล"
                 loading="lazy">
             </button>
-            <div class="card-head">
-              <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-highlighter" />
-                </svg></span>
-              <h3 data-i18n="gal_hl_title">ไฮไลต์ผลลัพธ์ (Highlighting)</h3>
-              <span class="pill-tag">v1.1.0</span>
-            </div>
-            <p data-i18n="gal_hl_desc">เน้นสีคำว่า error, warning, ok และ IPv4 อัตโนมัติโดยไม่รบกวน vim หรือ htop</p>
+            <h3 data-i18n="gal_hl_title">ไฮไลต์ผลลัพธ์</h3>
+            <p data-i18n="gal_hl_desc">เน้นสี error, warning, ok และ IPv4 อัตโนมัติ (ไม่ทำงานใน vim หรือ htop)</p>
           </article>
 
-          <article class="card gallery-card" data-cat="tools">
+          <article class="card">
             <button class="shot-btn" type="button" data-full="images/macros.png" data-cap-key="gal_macros_cap"
-              data-caption="แผง Macros สำหรับอัดชุดคำสั่งและเล่นซ้ำพร้อมพรีวิวก่อนรัน">
+              data-caption="แผง Macros อัดคำสั่งและแสดงตัวอย่างให้ตรวจก่อนเล่นซ้ำ">
               <img src="images/macros.png" width="1376" height="819" alt="หน้าจอ Macros" loading="lazy">
             </button>
-            <div class="card-head">
-              <span class="icon-badge sm cyan"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-clapperboard" />
-                </svg></span>
-              <h3 data-i18n="gal_macros_title">Macros อัดและเล่นซ้ำ</h3>
-              <span class="pill-tag">v1.1.0</span>
-            </div>
-            <p data-i18n="gal_macros_desc">บันทึกทุกการพิมพ์และการเว้นช่วงจังหวะ
-              แล้วแสดงตัวอย่างคำสั่งให้ตรวจก่อนเล่นทุกครั้ง</p>
+            <h3 data-i18n="gal_macros_title">Macros อัดและเล่นซ้ำ</h3>
+            <p data-i18n="gal_macros_desc">บันทึกปุ่มที่พิมพ์รวมจังหวะรอ แล้วให้ตรวจคำสั่งเต็มก่อนเล่นซ้ำ</p>
           </article>
 
-          <article class="card gallery-card" data-cat="tools">
-            <button class="shot-btn" type="button" data-full="images/snippets.png" data-cap-key="gal_snippets_cap"
-              data-caption="ชุดคำสั่ง Snippets แยกหมวดหมู่พร้อมตัวแปรแบบถามค่า">
-              <img src="images/snippets.png" width="1376" height="819" alt="หน้าจอ Command Snippets" loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-square-code" />
-                </svg></span>
-              <h3 data-i18n="gal_snippets_title">ชุดคำสั่ง (Snippets)</h3>
-            </div>
-            <p data-i18n="gal_snippets_desc">เก็บคำสั่งที่ใช้บ่อยแบบมีตัวแปร {{service}} และแสดงผลเต็มให้ตรวจสอบก่อนส่ง
-            </p>
-          </article>
-
-          <article class="card gallery-card" data-cat="files">
-            <button class="shot-btn" type="button" data-full="images/tunnels.png" data-cap-key="gal_tunnels_cap"
-              data-caption="หน้าจัดการ SSH Tunnels แบบ Local (-L), Remote (-R) และ Dynamic SOCKS5">
-              <img src="images/tunnels.png" width="1376" height="819" alt="หน้าจัดการ SSH Tunnels" loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-waypoints" />
-                </svg></span>
-              <h3 data-i18n="gal_tunnels_title">SSH Tunnels</h3>
-            </div>
-            <p data-i18n="gal_tunnels_desc">จัดการพอร์ตส่งต่อแบบ -L, -R และ SOCKS5 พร้อมสถานะเชื่อมต่อสดและตรวจชนพอร์ต
-            </p>
-          </article>
-
-          <article class="card gallery-card" data-cat="security">
-            <button class="shot-btn" type="button" data-full="images/keys.png" data-cap-key="gal_keys_cap"
-              data-caption="หน้าจัดการ SSH Key สำหรับสร้าง นำเข้า คัดลอก public key และเปลี่ยน passphrase">
-              <img src="images/keys.png" width="1376" height="819" alt="หน้าจัดการ SSH Keys" loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-key-round" />
-                </svg></span>
-              <h3 data-i18n="gal_keys_title">จัดการคีย์ SSH</h3>
-            </div>
-            <p data-i18n="gal_keys_desc">สร้าง Ed25519 / RSA นำเข้าคีย์เดิม หรือเปลี่ยน passphrase ได้จากในโปรแกรม</p>
-          </article>
-
-          <article class="card gallery-card" data-cat="files">
-            <button class="shot-btn" type="button" data-full="images/network-tools-light.png" data-cap-key="gal_net_cap"
-              data-caption="หน้าเครื่องมือเครือข่าย (ธีมสว่าง): Ping, Traceroute, DNS, Reverse DNS, TCP Port Test">
-              <img src="images/network-tools-light.png" width="1376" height="819"
-                alt="หน้าเครื่องมือเครือข่ายในธีมสว่าง" loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-network" />
-                </svg></span>
-              <h3 data-i18n="gal_net_title">เครื่องมือเครือข่าย</h3>
-            </div>
-            <p data-i18n="gal_net_desc">รวม Ping, Traceroute, DNS, TCP Port Test, Local Interfaces และเช็ก Public IP
-              เมื่อกด</p>
-          </article>
-
-          <article class="card gallery-card" data-cat="security">
-            <button class="shot-btn" type="button" data-full="images/hostkey.png" data-cap-key="gal_hostkey_cap"
-              data-caption="หน้าต่างตรวจสอบ Host Key SHA-256 ก่อนเชื่อมต่อเซิร์ฟเวอร์ใหม่">
-              <img src="images/hostkey.png" width="1376" height="819" alt="หน้าต่างยืนยัน Host Key" loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-shield-check" />
-                </svg></span>
-              <h3 data-i18n="gal_hostkey_title">ตรวจ Host Key (SHA-256)</h3>
-            </div>
-            <p data-i18n="gal_hostkey_desc">แสดง fingerprint
-              ยืนยันตัวตนเครื่องปลายทางทุกครั้งที่เชื่อมต่อครั้งแรกหรือเมื่อ key เปลี่ยน</p>
-          </article>
-
-          <article class="card gallery-card" data-cat="security">
+          <article class="card">
             <button class="shot-btn" type="button" data-full="images/twofa.png" data-cap-key="gal_twofa_cap"
-              data-caption="หน้าต่างล็อกอิน 2FA กรอกรหัสผ่านพร้อมรหัสยืนยันหลายขั้นตอน">
+              data-caption="หน้าต่างล็อกอิน 2FA กรอกรหัสผ่านพร้อมรหัส OTP">
               <img src="images/twofa.png" width="1376" height="819" alt="หน้าต่างยืนยันตัวตน 2FA" loading="lazy">
             </button>
-            <div class="card-head">
-              <span class="icon-badge sm cyan"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-lock" />
-                </svg></span>
-              <h3 data-i18n="gal_twofa_title">ล็อกอินสองขั้นตอน (2FA)</h3>
-              <span class="pill-tag">v1.1.0</span>
-            </div>
-            <p data-i18n="gal_twofa_desc">รองรับ SSH keyboard-interactive หลายคำถาม (รหัสผ่าน + รหัส OTP)</p>
+            <h3 data-i18n="gal_twofa_title">ล็อกอินสองขั้นตอน (2FA)</h3>
+            <p data-i18n="gal_twofa_desc">รองรับ SSH keyboard-interactive หลายคำถาม (รหัสผ่านตามด้วยรหัส OTP)</p>
           </article>
 
-          <article class="card gallery-card" data-cat="terminal">
+          <article class="card">
             <button class="shot-btn" type="button" data-full="images/serial.png" data-cap-key="gal_serial_cap"
-              data-caption="หน้าสร้างการเชื่อมต่อ Serial (COM / /dev/ttyUSB*) พร้อมตั้งค่า baud rate และ flow control">
+              data-caption="หน้าสร้างการเชื่อมต่อ Serial (COM / /dev/ttyUSB*)">
               <img src="images/serial.png" width="1376" height="819" alt="หน้าต่างตั้งค่า Serial COM port"
                 loading="lazy">
             </button>
-            <div class="card-head">
-              <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-cable" />
-                </svg></span>
-              <h3 data-i18n="gal_serial_title">เชื่อมต่อ Serial / Console</h3>
-              <span class="pill-tag">v1.1.0</span>
-            </div>
-            <p data-i18n="gal_serial_desc">ตรวจจับพอร์ต COM และ /dev/ttyUSB* ปรับ Baud rate, Data bits, Parity และ Stop
-              bits</p>
+            <h3 data-i18n="gal_serial_title">พอร์ต Serial (COM)</h3>
+            <p data-i18n="gal_serial_desc">เชื่อมต่อคอนโซลผ่านพอร์ต COM หรือ /dev/ttyUSB* ปรับ baud rate และ flow
+              control ได้</p>
           </article>
 
-          <article class="card gallery-card" data-cat="tools">
-            <button class="shot-btn" type="button" data-full="images/light.png" data-cap-key="gal_light_cap"
-              data-caption="พื้นที่ทำงานของ NexaTerm ในธีมสว่าง (Light + Daylight theme)">
-              <img src="images/light.png" width="1376" height="819" alt="หน้าจอ NexaTerm ธีมสว่าง" loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm warn"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-sun" />
-                </svg></span>
-              <h3 data-i18n="gal_light_title">โหมดสว่าง (Light Theme)</h3>
-            </div>
-            <p data-i18n="gal_light_desc">สลับธีมหน้าต่างมืด/สว่างและชุดสีเทอร์มินัล 4 แบบให้เหมาะกับสภาพแสง</p>
-          </article>
-
-          <article class="card gallery-card" data-cat="security">
-            <button class="shot-btn" type="button" data-full="images/settings.png" data-cap-key="gal_settings_cap"
-              data-caption="หน้าจอ Settings: เปลี่ยนภาษา ไทย/English, เลือกฟอนต์, ธีม และตั้งค่าเทอร์มินัล">
-              <img src="images/settings.png" width="1376" height="819" alt="หน้าจอการตั้งค่า Settings" loading="lazy">
-            </button>
-            <div class="card-head">
-              <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-settings" />
-                </svg></span>
-              <h3 data-i18n="gal_settings_title">ตั้งค่าโปรแกรม &amp; ภาษา UI</h3>
-            </div>
-            <p data-i18n="gal_settings_desc">เลือกฟอนต์, ธีม, ตั้งค่ามอนิเตอร์, สำรองฐานข้อมูล, สลับภาษา
-              และกดตรวจอัปเดตได้ทันที</p>
-          </article>
-
-          <article class="card gallery-card" data-cat="terminal">
+          <article class="card">
             <button class="shot-btn" type="button" data-full="images/rdp.png" data-cap-key="gal_rdp_cap"
-              data-caption="หน้าต่างตั้งค่า RDP เปิดใช้งานผ่าน Remote Desktop ของระบบ">
+              data-caption="หน้าต่างตั้งค่า RDP เปิดผ่าน Remote Desktop ของระบบ">
               <img src="images/rdp.png" width="1376" height="819" alt="หน้าต่างตั้งค่า RDP session" loading="lazy">
             </button>
-            <div class="card-head">
-              <span class="icon-badge sm warn"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-monitor" />
-                </svg></span>
-              <h3 data-i18n="gal_rdp_title">RDP Session</h3>
-              <span class="pill-tag preview" data-i18n="gal_tag_preview">ใหม่ใน 1.2</span>
-            </div>
-            <p data-i18n="gal_rdp_desc">กำหนดหน้าจอ, แชร์คลิปบอร์ด/ไดรฟ์ แล้วเปิดผ่าน Remote Desktop (mstsc / FreeRDP)
-            </p>
+            <h3 data-i18n="gal_rdp_title">RDP (Remote Desktop)</h3>
+            <p data-i18n="gal_rdp_desc">กำหนดขนาดจอ แชร์คลิปบอร์ด/ไดรฟ์ แล้วเปิดผ่าน Remote Desktop ของระบบ</p>
           </article>
 
-          <article class="card gallery-card" data-cat="security">
+          <article class="card">
             <button class="shot-btn" type="button" data-full="images/lock.png" data-cap-key="gal_lock_cap"
               data-caption="หน้าจอล็อกโปรแกรมด้วย Master Password">
               <img src="images/lock.png" width="1376" height="819" alt="หน้าจอล็อก Master Password" loading="lazy">
             </button>
-            <div class="card-head">
-              <span class="icon-badge sm warn"><svg class="ico ico-md" aria-hidden="true">
-                  <use href="#ico-lock" />
-                </svg></span>
-              <h3 data-i18n="gal_lock_title">Master Password Lock</h3>
-              <span class="pill-tag preview" data-i18n="gal_tag_preview">ใหม่ใน 1.2</span>
-            </div>
-            <p data-i18n="gal_lock_desc">ตั้งรหัสผ่านหลักเพื่อเข้ารหัสและล็อกหน้าจอโปรแกรมเมื่อไม่ใช้งาน</p>
+            <h3 data-i18n="gal_lock_title">Master Password</h3>
+            <p data-i18n="gal_lock_desc">เข้ารหัสผ่านที่บันทึกไว้ด้วย Argon2id และ AES-256-GCM พร้อมหน้าจอล็อก</p>
+          </article>
+
+          <article class="card">
+            <button class="shot-btn" type="button" data-full="images/settings.png" data-cap-key="gal_settings_cap"
+              data-caption="หน้าจอ Settings: เปลี่ยนภาษา ไทย/English, เลือกฟอนต์พร้อมตัวอย่าง และตั้งค่าเทอร์มินัล">
+              <img src="images/settings.png" width="1376" height="819" alt="หน้าจอการตั้งค่า Settings" loading="lazy">
+            </button>
+            <h3 data-i18n="gal_settings_title">หน้าตั้งค่าและภาษาไทย</h3>
+            <p data-i18n="gal_settings_desc">สลับภาษาแอป ไทย/English เลือกฟอนต์พร้อมตัวอย่าง และตั้งค่ามอนิเตอร์</p>
+          </article>
+
+          <article class="card">
+            <button class="shot-btn" type="button" data-full="images/light.png" data-cap-key="gal_light_cap"
+              data-caption="พื้นที่ทำงานของ NexaTerm ในธีมสว่าง (Light + Daylight)">
+              <img src="images/light.png" width="1376" height="819" alt="หน้าจอ NexaTerm ธีมสว่าง" loading="lazy">
+            </button>
+            <h3 data-i18n="gal_light_title">ธีมสว่าง (Light Theme)</h3>
+            <p data-i18n="gal_light_desc">สลับหน้าตาโปรแกรมระหว่างธีมมืดและสว่างพร้อมชุดสีเทอร์มินัล 4 แบบ</p>
           </article>
         </div>
       </div>
@@ -1704,10 +1485,47 @@
   <script src="i18n.js"></script>
 
   <script>
+    // Hero entrance choreography (runs once after fonts ready, respects reduced motion)
+    document.addEventListener('DOMContentLoaded', async () => {
+      const root = document.documentElement;
+      if (!root.classList.contains('intro')) return;
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))]);
+        }
+      } catch (e) {}
+
+      const quint = 'cubic-bezier(0.22, 1, 0.36, 1)';
+      const expo = 'cubic-bezier(0.16, 1, 0.3, 1)';
+      const anims = [];
+      const anim = (el, kf, opt) => {
+        if (!el) return;
+        anims.push(el.animate(kf, { fill: 'both', ...opt }));
+      };
+
+      anim(document.querySelector('.hero .eyebrow'), [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 850, delay: 60, easing: quint });
+      anim(document.querySelector('.hero .hero-rule'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 950, delay: 140, easing: 'cubic-bezier(0.7, 0, 0.2, 1)' });
+      document.querySelectorAll('.hero h1 .li').forEach((el, i) => {
+        anim(el, [{ transform: 'translateY(108%)' }, { transform: 'translateY(0)' }], { duration: 1050, delay: 180 + i * 90, easing: expo });
+      });
+      anim(document.querySelector('.hero .lead'), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 560, easing: quint });
+      anim(document.querySelector('.hero .btn-hero'), [{ opacity: 0, transform: 'translateY(12px) scale(0.975)' }, { opacity: 1, transform: 'none' }], { duration: 850, delay: 700, easing: expo });
+      anim(document.querySelector('.hero .hero-discover'), [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 840, easing: quint });
+      anim(document.querySelector('.hero .hero-discover .arrow'), [{ transform: 'translateY(-5px)' }, { transform: 'none' }], { duration: 780, delay: 920, easing: expo });
+      anim(document.querySelector('.hero .hero-note'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 750, delay: 880, easing: quint });
+      anim(document.querySelector('.hero .shot-hero'), [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 950, delay: 920, easing: expo });
+
+      Promise.all(anims.map((a) => a.finished)).finally(() => {
+        root.classList.remove('intro');
+        anims.forEach((a) => a.cancel());
+        root.dataset.intro = 'done';
+      });
+    });
+
     // Lightbox for screenshots
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
-    const lbCap = document.getElementById('lightbox-cap');
+    const lbCap = domenementById('lightbox-cap');
     document.querySelectorAll('.shot-btn').forEach((b) => {
       b.addEventListener('click', () => {
         const lang = document.documentElement.lang || 'th';
@@ -1722,16 +1540,6 @@
       });
     });
 
-    // Gallery category filter
-    document.querySelectorAll('.filter-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.filter;
-        document.querySelectorAll('.filter-pill').forEach((p) => p.setAttribute('aria-pressed', p === btn ? 'true' : 'false'));
-        document.querySelectorAll('.gallery-card').forEach((card) => {
-          card.hidden = cat !== 'all' && card.dataset.cat !== cat;
-        });
-      });
-    });
     function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
     lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lightbox-close')) closeLb(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
