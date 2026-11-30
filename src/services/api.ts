@@ -113,6 +113,8 @@ export const api = {
   openSession: (req: { sessionId: string; cols: number; rows: number }, h: TermChannels) =>
     call<string>("terminal_open_session", { ...req, ...termChannels(h) }),
   serialPorts: () => call<PortInfo[]>("serial_ports"),
+  /** Opens an RDP session in the system's Remote Desktop client. */
+  rdpOpen: (sessionId: string) => call<void>("rdp_open", { sessionId }),
   /** Asks GitHub for the latest release (only when the user clicks). */
   updateCheck: () => call<UpdateInfo>("update_check"),
   /** Downloads and SHA-256-verifies the installer; returns its path. */

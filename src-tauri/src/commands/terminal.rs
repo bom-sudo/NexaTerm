@@ -274,3 +274,32 @@ pub async fn ssh_monitor_sample(state: S<'_>, terminal_id: String) -> AppResult<
     }
     ssh::monitor::sample(&conn).await
 }
+
+/// Open an RDP session in the system's Remote Desktop client (mstsc on Windows, FreeRDP on Linux).
+/// The saved password (if any) is handed over without touching disk or the command line.
+#[tauri::command]
+pub fn rdp_open(state: S, session_id: String) -> AppResult<()> {
+    let session = { repo::get_session(&state.db.lock().unwrap(), &session_id)? };
+    if session.protocol != "rdp" {
+        return Err(AppError::Validation("Session is not an RDP session".into()));
+    }
+    let opts: crate::rdp::RdpOptions = match session.options.rdp.clone() {
+        Some(v) => serde_json::from_value(v).map_err(|e| AppError::Validation(format!("Invalid RDP settings: {e}")))?,
+        None => Default::default(),
+    };
+    let password = state.secrets.get(&credentials::target(&session.id, "password"))?;
+    crate::rdp::launch(
+        session.host.as_deref().unwrap_or(""),
+        session.port.unwrap_or(3389) as i64,
+        session.username.as_deref().unwrap_or(""),
+        password.as_deref(),
+        &opts,
+    )?;
+    {
+        let db = state.db.lock().unwrap();
+        let _ = repo::touch_connected(&db, &session.id);
+        let _ = repo::add_history(&db, Some(&session.id), &session.name, "rdp", session.host.as_deref(), "connected");
+    }
+    log::info!("rdp session {} opened in the system client", session.id);
+    Ok(())
+}

@@ -8,6 +8,7 @@ pub mod error;
 pub mod importers;
 pub mod keys;
 pub mod network;
+pub mod rdp;
 pub mod security;
 pub mod selftest;
 pub mod sftp;
@@ -109,6 +110,7 @@ pub fn run() {
             terminal::terminal_open_session,
             terminal::serial_ports,
             terminal::ssh_monitor_sample,
+            terminal::rdp_open,
             terminal::ssh_prompt_answer,
             terminal::terminal_broadcast,
             terminal::terminal_resize,

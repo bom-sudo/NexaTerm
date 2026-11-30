@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { open } from "@tauri-apps/plugin-dialog";
-import { Cable, FolderOpen, KeyRound, Monitor, Network, Server } from "lucide-react";
+import { Cable, FolderOpen, KeyRound, Monitor, MonitorSmartphone, Network, Server } from "lucide-react";
 import { useEffect } from "react";
-import type { PortInfo, SerialSettings, XStatus } from "../../types";
+import type { PortInfo, RdpSettings, SerialSettings, XStatus } from "../../types";
 import { api, toApiError } from "../../services/api";
 import { useSessions } from "../../store/sessions";
 import { Button, Field, Modal } from "../../components/ui";
@@ -85,12 +85,17 @@ export function SessionDialog({ session, initial, onClose }: Props) {
         ...f,
         name:
           f.name.trim() ||
-          (f.protocol === "ssh" ? `${f.username}@${f.host}` : f.protocol === "telnet" ? `telnet ${f.host}` : f.protocol === "serial" ? (f.options.serial?.port ?? "Serial") : "Local terminal"),
+          (f.protocol === "ssh" ? `${f.username}@${f.host}` : f.protocol === "rdp" ? `RDP ${f.host}` : f.protocol === "telnet" ? `telnet ${f.host}` : f.protocol === "serial" ? (f.options.serial?.port ?? "Serial") : "Local terminal"),
         tags: tagText.split(",").map((x) => x.trim()).filter(Boolean),
-        port: f.protocol === "ssh" ? Number(f.port) || 22 : f.protocol === "telnet" ? Number(f.port) || 23 : null,
-        host: f.protocol === "ssh" || f.protocol === "telnet" ? (f.host ?? "").trim() : null,
-        options: f.protocol === "serial" ? { ...f.options, serial: f.options.serial ?? DEFAULT_SERIAL } : f.options,
-        username: f.protocol === "ssh" ? f.username : null,
+        port: f.protocol === "ssh" ? Number(f.port) || 22 : f.protocol === "rdp" ? Number(f.port) || 3389 : f.protocol === "telnet" ? Number(f.port) || 23 : null,
+        host: f.protocol === "ssh" || f.protocol === "telnet" || f.protocol === "rdp" ? (f.host ?? "").trim() : null,
+        options:
+          f.protocol === "serial"
+            ? { ...f.options, serial: f.options.serial ?? DEFAULT_SERIAL }
+            : f.protocol === "rdp"
+              ? { ...f.options, rdp: f.options.rdp ?? DEFAULT_RDP }
+              : f.options,
+        username: f.protocol === "ssh" || f.protocol === "rdp" ? f.username : null,
         authMethod: f.protocol === "ssh" ? f.authMethod : null,
         keyPath: f.protocol === "ssh" && f.authMethod === "key" ? f.keyPath : null,
         password,
@@ -137,6 +142,7 @@ export function SessionDialog({ session, initial, onClose }: Props) {
               ["ssh", "SSH", <Server size={15} key="s" />],
               ["local", t("Local terminal"), <Monitor size={15} key="l" />],
               ["telnet", "Telnet", <Network size={15} key="t" />],
+              ["rdp", "RDP", <MonitorSmartphone size={15} key="r" />],
               ["serial", t("Serial (COM)"), <Cable size={15} key="c" />],
             ] as const
           ).map(([p, label, icon]) => (
@@ -181,6 +187,39 @@ export function SessionDialog({ session, initial, onClose }: Props) {
                   <input id="session-port" className="field" type="number" min={1} max={65535} value={f.port ?? 23} onChange={(e) => { set("port", Number(e.target.value)); clearField("port"); }} />
                 </Field>
               </div>
+            )}
+            {f.protocol === "rdp" && (
+              <>
+                <div className="col-span-2 grid grid-cols-[1fr_100px] gap-3">
+                  <Field label={t("Host / IP address")} error={fieldErr.host}>
+                    <input id="session-host" className="field" value={f.host ?? ""} onChange={(e) => { set("host", e.target.value); clearField("host"); }} placeholder={t("e.g. {example}", { example: "192.168.1.20" })} />
+                  </Field>
+                  <Field label={t("Port")} error={fieldErr.port}>
+                    <input id="session-port" className="field" type="number" min={1} max={65535} value={f.port ?? 3389} onChange={(e) => { set("port", Number(e.target.value)); clearField("port"); }} />
+                  </Field>
+                </div>
+                <Field label={t("Username")} hint={t("For a domain account: DOMAIN\\user or user@domain")}>
+                  <input className="field" value={f.username ?? ""} onChange={(e) => set("username", e.target.value)} placeholder={t("e.g. {example}", { example: "Administrator" })} />
+                </Field>
+                <Field
+                  label={t("Password")}
+                  hint={
+                    session?.hasPassword && password === undefined ? (
+                      <span>
+                        {t("A password is saved in {store}.", { store: t(secretStore) })}{" "}
+                        <button type="button" className="text-accent hover:underline" onClick={() => setPassword("")}>
+                          {t("Remove it")}
+                        </button>
+                      </span>
+                    ) : (
+                      t("Optional. Without it, Remote Desktop asks when it connects.")
+                    )
+                  }
+                >
+                  <input className="field" type="password" autoComplete="new-password" value={password ?? ""} onChange={(e) => setPassword(e.target.value)} placeholder={session?.hasPassword ? t("•••••••• (unchanged)") : ""} />
+                </Field>
+                <RdpFields value={f.options.rdp ?? DEFAULT_RDP} onChange={(v) => setOpt("rdp", v)} />
+              </>
             )}
             {f.protocol === "serial" && (
               <SerialFields value={f.options.serial ?? DEFAULT_SERIAL} onChange={(v) => setOpt("serial", v)} />
@@ -411,6 +450,47 @@ export function SessionDialog({ session, initial, onClose }: Props) {
         <button type="submit" className="hidden" />
       </form>
     </Modal>
+  );
+}
+
+const DEFAULT_RDP: RdpSettings = { fullscreen: false, width: 1600, height: 900, multimon: false, clipboard: true, drives: false, admin: false };
+
+/** Display and redirection options of an RDP session. */
+function RdpFields({ value, onChange }: { value: RdpSettings; onChange: (v: RdpSettings) => void }) {
+  const t = useT();
+  const setV = <K extends keyof RdpSettings>(k: K, v: RdpSettings[K]) => onChange({ ...value, [k]: v });
+  const size = value.fullscreen ? "full" : `${value.width}x${value.height}`;
+  return (
+    <div className="col-span-2 space-y-3 rounded-lg border border-line p-3">
+      <Field label={t("Screen size")}>
+        <select
+          className="field"
+          value={size}
+          onChange={(e) => {
+            if (e.target.value === "full") return setV("fullscreen", true);
+            const [w, h] = e.target.value.split("x").map(Number);
+            onChange({ ...value, fullscreen: false, width: w, height: h });
+          }}
+        >
+          <option value="full">{t("Full screen")}</option>
+          {["1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440"].map((s) => (
+            <option key={s} value={s}>
+              {t("Window {size}", { size: s.replace("x", " × ") })}
+            </option>
+          ))}
+          {!value.fullscreen && !["1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440"].includes(size) && <option value={size}>{size}</option>}
+        </select>
+      </Field>
+      <div className="grid grid-cols-2 gap-2 text-[12.5px]">
+        <Check label={t("Share clipboard")} checked={value.clipboard} onChange={(v) => setV("clipboard", v)} />
+        <Check label={t("Share this PC's drives")} checked={value.drives} onChange={(v) => setV("drives", v)} />
+        <Check label={t("Use all monitors")} checked={value.multimon} onChange={(v) => setV("multimon", v)} />
+        <Check label={t("Administrative session (/admin)")} checked={value.admin} onChange={(v) => setV("admin", v)} />
+      </div>
+      <div className="text-[11.5px] text-faint">
+        {t("Opens in the Remote Desktop program of your system (Windows: Remote Desktop Connection, Linux: FreeRDP).")}
+      </div>
+    </div>
   );
 }
 

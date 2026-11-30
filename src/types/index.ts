@@ -18,6 +18,17 @@ export interface SessionOptions {
   x11Display?: string | null;
   followTerminalFolder?: boolean | null;
   serial?: SerialSettings | null;
+  rdp?: RdpSettings | null;
+}
+
+export interface RdpSettings {
+  fullscreen: boolean;
+  width: number;
+  height: number;
+  multimon: boolean;
+  clipboard: boolean;
+  drives: boolean;
+  admin: boolean;
 }
 
 export interface SerialSettings {

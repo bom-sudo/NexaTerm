@@ -26,6 +26,8 @@ pub struct SessionOptions {
     pub follow_terminal_folder: Option<bool>,
     /// Serial port settings for protocol "serial".
     pub serial: Option<serde_json::Value>,
+    /// Remote Desktop settings for protocol "rdp" (see rdp::RdpOptions).
+    pub rdp: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

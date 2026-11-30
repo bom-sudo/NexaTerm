@@ -200,4 +200,17 @@ export const sessions: Record<string, string> = {
   "Logging stopped": "หยุดบันทึก log แล้ว",
   "Logging to {path}": "กำลังบันทึก log ไปที่ {path}",
   "Open or select a connected terminal first.": "เปิดหรือเลือกเทอร์มินัลที่เชื่อมต่ออยู่ก่อน",
+
+  // RDP
+  "Remote Desktop for {name} is opening in its own window.": "กำลังเปิด Remote Desktop ของ {name} ในหน้าต่างแยก",
+  "For a domain account: DOMAIN\\user or user@domain": "บัญชีโดเมนใช้รูปแบบ DOMAIN\\user หรือ user@domain",
+  "Optional. Without it, Remote Desktop asks when it connects.": "ไม่บังคับ ถ้าไม่ใส่ Remote Desktop จะถามตอนเชื่อมต่อ",
+  "Screen size": "ขนาดหน้าจอ",
+  "Full screen": "เต็มจอ",
+  "Window {size}": "หน้าต่าง {size}",
+  "Share clipboard": "ใช้คลิปบอร์ดร่วมกัน",
+  "Share this PC's drives": "แชร์ไดรฟ์ของเครื่องนี้",
+  "Use all monitors": "ใช้ทุกจอ",
+  "Administrative session (/admin)": "session ผู้ดูแลระบบ (/admin)",
+  "Opens in the Remote Desktop program of your system (Windows: Remote Desktop Connection, Linux: FreeRDP).": "เปิดด้วยโปรแกรม Remote Desktop ของระบบ (Windows: Remote Desktop Connection, Linux: FreeRDP)",
 };

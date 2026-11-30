@@ -62,6 +62,10 @@ pub fn validate_session(input: &SessionInput) -> AppResult<()> {
             return Err(AppError::Validation(format!("Unsupported auth method '{a}'")));
         }
     }
+    if input.protocol == "rdp" || input.protocol == "telnet" {
+        validate_host(input.host.as_deref().unwrap_or(""))?;
+        validate_port(input.port.unwrap_or(if input.protocol == "rdp" { 3389 } else { 23 }))?;
+    }
     if input.protocol == "ssh" {
         validate_host(input.host.as_deref().unwrap_or(""))?;
         validate_port(input.port.unwrap_or(22))?;

@@ -1,6 +1,7 @@
 // User-level actions shared by toolbar, menus, sidebar and shortcuts.
 import { save } from "@tauri-apps/plugin-dialog";
-import { api } from "../services/api";
+import { api, toApiError } from "../services/api";
+import { translateError } from "../i18n/errors";
 import { useSessions } from "../store/sessions";
 import { useSettings } from "../store/settings";
 import { toast, openDialog } from "../store/ui";
@@ -44,6 +45,15 @@ export function sessionSpec(s: Session): PaneSpec | null {
 }
 
 export function connectSession(s: Session, opts: { split?: boolean } = {}) {
+  if (s.protocol === "rdp") {
+    // RDP opens in the system Remote Desktop window, not in a terminal pane.
+    api
+      .rdpOpen(s.id)
+      .then(() => toast("success", t("Remote Desktop for {name} is opening in its own window.", { name: s.name })))
+      .catch((e) => toast("error", translateError(toApiError(e).message)))
+      .finally(() => setTimeout(() => useSessions.getState().refresh().catch(() => {}), 1000));
+    return;
+  }
   const spec = sessionSpec(s);
   if (!spec) return toast("warn", t("{protocol} sessions are not implemented yet in this version.", { protocol: s.protocol.toUpperCase() }));
   const ws = useWorkspace.getState();

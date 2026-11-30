@@ -111,6 +111,12 @@ export async function runShowcase(scene: string) {
       useUi.getState().setSidebarView("macros");
       ws.openTerminal(ssh("web-01"));
       return;
+    case "rdp": {
+      const { newSessionDialog } = await import("./actions");
+      void newSessionDialog({ protocol: "rdp", name: "Windows server", host: "192.168.1.20", port: 3389, username: "Administrator" });
+      await wait(2500);
+      return;
+    }
     case "update": {
       const { openUpdateDialog } = await import("../features/update/UpdateDialog");
       void openUpdateDialog();

@@ -3,7 +3,7 @@ import { open, save } from "@tauri-apps/plugin-dialog";
 import {
   Cable,
   Network,
-  ChevronDown, ChevronRight, Columns2, Copy, Download, FileInput, Folder, FolderPlus, FolderSync, Monitor, Pencil, Play, Plus, Search, Server, Star, StarOff, Trash2, Upload,
+  ChevronDown, ChevronRight, Columns2, Copy, Download, FileInput, Folder, FolderPlus, FolderSync, Monitor, MonitorSmartphone, Pencil, Play, Plus, Search, Server, Star, StarOff, Trash2, Upload,
 } from "lucide-react";
 import { api, toApiError } from "../../services/api";
 import { useSessions } from "../../store/sessions";
@@ -199,6 +199,8 @@ export function SessionsPanel() {
         <Server size={14} className="shrink-0 text-accent" />
       ) : s.protocol === "telnet" ? (
         <Network size={14} className="shrink-0 text-warn" />
+      ) : s.protocol === "rdp" ? (
+        <MonitorSmartphone size={14} className="shrink-0 text-accent-2" />
       ) : s.protocol === "serial" ? (
         <Cable size={14} className="shrink-0 text-warn" />
       ) : (
