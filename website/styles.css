@@ -197,6 +197,26 @@ kbd {
 .card-list { padding: 24px; }
 .card-list .card-head { margin: 0 0 10px; }
 .card-list h3 { margin: 0; }
+.pill-tag {
+  margin-left: auto; flex: none; font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.pill-tag.preview {
+  color: var(--warn); background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.28);
+}
+.gallery-filters {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -16px auto 32px;
+}
+.filter-pill {
+  font: 600 14px/1 var(--font); color: var(--text-dim); background: var(--panel);
+  border: 1px solid var(--line-strong); border-radius: 999px; padding: 9px 16px;
+  cursor: pointer; transition: background .15s, border-color .15s, color .15s;
+}
+.filter-pill:hover { color: var(--text); border-color: var(--accent); }
+.filter-pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #04121f; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gallery-card[hidden] { display: none; }
 .ico-list { list-style: none; margin-top: 14px; display: grid; gap: 11px; }
 .ico-list li { display: flex; align-items: flex-start; gap: 10px; color: var(--text); font-size: 14.5px; line-height: 1.55; }
 .ico-list li > .ico { color: var(--accent-2); margin-top: 3px; }
@@ -321,7 +341,7 @@ td code { white-space: nowrap; }
 @media (max-width: 1020px) {
   .nav-links { display: none; }
   .facts-grid, .tech { grid-template-columns: repeat(2, 1fr); }
-  .cards, .steps, .downloads { grid-template-columns: repeat(2, 1fr); }
+  .cards, .gallery-grid, .steps, .downloads { grid-template-columns: repeat(2, 1fr); }
   .feature, .feature.reverse { grid-template-columns: 1fr; gap: 28px; }
   .feature.reverse .feature-text { order: 0; }
   .verify { grid-template-columns: 1fr; }
@@ -329,7 +349,7 @@ td code { white-space: nowrap; }
 @media (max-width: 640px) {
   body { font-size: 15.5px; }
   .hero { padding-top: 56px; }
-  .facts-grid, .tech, .cards, .steps, .downloads, .downloads-extra { grid-template-columns: 1fr; }
+  .facts-grid, .tech, .cards, .gallery-grid, .steps, .downloads, .downloads-extra { grid-template-columns: 1fr; }
   .nav-actions .btn-ghost { display: none; }
   .section { padding: 64px 0; }
   td:first-child { white-space: normal; }

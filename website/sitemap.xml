@@ -38,6 +38,50 @@
       <image:loc>https://nexaterm.pages.dev/images/network-tools-light.png</image:loc>
       <image:caption>เครื่องมือเครือข่ายในธีมสว่าง</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/monitor.png</image:loc>
+      <image:caption>แถบสถานะแสดง CPU, RAM, ดิสก์, ความเร็วเน็ต และ uptime ของเซิร์ฟเวอร์</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/update.png</image:loc>
+      <image:caption>หน้าต่าง Check for updates ตรวจสอบเวอร์ชันล่าสุดของ NexaTerm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/sftpdock.png</image:loc>
+      <image:caption>แถบ SFTP ด้านข้างเทอร์มินัล SSH</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/macros.png</image:loc>
+      <image:caption>แผงบันทึกและเล่นซ้ำ Macros</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/highlight.png</image:loc>
+      <image:caption>ไฮไลต์คำสำคัญและ IP address ในเทอร์มินัล</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/twofa.png</image:loc>
+      <image:caption>หน้าต่างกรอกรหัสยืนยันตัวตน 2FA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/serial.png</image:loc>
+      <image:caption>หน้าต่างสร้างการเชื่อมต่อ Serial (COM)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/rdp.png</image:loc>
+      <image:caption>หน้าต่างสร้างการเชื่อมต่อ RDP (พรีวิวรุ่นถัดไป)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/light.png</image:loc>
+      <image:caption>หน้าจอพื้นที่ทำงานในธีมสว่าง</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/settings.png</image:loc>
+      <image:caption>หน้าจอตั้งค่าโปรแกรม (Settings) ของ NexaTerm</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nexaterm.pages.dev/images/lock.png</image:loc>
+      <image:caption>หน้าจอล็อกโปรแกรมด้วย Master Password (พรีวิวรุ่นถัดไป)</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://nexaterm.pages.dev/guide.html</loc>
