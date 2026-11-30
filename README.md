@@ -21,7 +21,7 @@
   <img alt="Built with Tauri 2 and Rust" src="https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-142a49">
 </p>
 
-NexaTerm is a free, open-source (MIT) remote administration workstation for Windows 10/11:
+NexaTerm is a free, open-source (MIT) remote administration workstation for Windows 10/11 and Linux:
 a tabbed terminal with split panes, an SSH client with real host-key verification, an SFTP file
 manager, SSH tunnels, multi-execution, an SSH key manager, command snippets and network diagnostics,
 in one offline-first desktop app. No account, no telemetry, no paid tier, no usage limits.
@@ -67,10 +67,11 @@ server that ships with the source (`cargo run --example mock_sshd`), which is wh
 | Network tools | Ping, traceroute, DNS, reverse DNS, TCP port test, local interfaces/hostname, public IP (on click only) — all cancellable |
 | Data | SQLite with migrations, backup/restore, Windows Credential Manager for secrets, portable mode |
 
-Also: Telnet and Serial (COM) sessions, X11 forwarding to a local X server, 2FA logins, agent
-forwarding, SFTP folder transfer and permissions, an SFTP side panel, MobaXterm/PuTTY import,
-output highlighting and macros (see CHANGELOG, Unreleased). Not yet implemented: RDP, VNC,
-an embedded X server, master password and remote monitoring. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+Also: Telnet and Serial sessions, X11 forwarding, 2FA logins, agent forwarding, SFTP folder
+transfer and permissions, an SFTP side panel, MobaXterm/PuTTY import, output highlighting, macros,
+a server resource monitor in the status bar (CPU, RAM, disk, network, uptime of Linux servers) and
+Check for updates (see [CHANGELOG.md](CHANGELOG.md)). Not yet implemented: RDP, VNC, an embedded
+X server and a master password. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ## Install
 
@@ -87,8 +88,8 @@ Download from the [latest release](https://github.com/bom-sudo/NexaTerm/releases
 
 Every file is built from this repository by GitHub Actions after the test suite passes; checksums
 are in [SHA256SUMS.txt](https://github.com/bom-sudo/NexaTerm/releases/latest/download/SHA256SUMS.txt). The Windows files are not code-signed yet, so Windows
-may show "Windows protected your PC": click *More info*, then *Run anyway*. Signing through
-SignPath Foundation is being set up, see [Code signing policy](#code-signing-policy).
+may show "Windows protected your PC": click *More info*, then *Run anyway*. See
+[Code signing policy](#code-signing-policy).
 
 On Linux, NexaTerm uses your login shell (bash/zsh/fish) in a PTY, keeps passwords in the desktop
 keyring (GNOME Keyring / KWallet), uses `ssh-agent`, opens serial devices such as `/dev/ttyUSB0`
@@ -124,7 +125,7 @@ src-tauri/           Rust core (ssh/, sftp/, terminal/, tunnels/, database/, cre
 packaging/           installer hooks and release documents (templated with the version)
 public/              logo, icon and wordmarks
 scripts/             build-windows.ps1, sign-file.ps1, verify-release.ps1, test-installer.ps1, test-portable.ps1, devenv.*
-.github/workflows/   ci.yml (Linux + Windows build/test), release.yml (signed release via SignPath)
+.github/workflows/   ci.yml (Linux + Windows build/test), release.yml (release build; SignPath signing when enabled)
 .signpath/           SignPath artifact configurations
 docs/                architecture, developer, install and user guides
 ```
@@ -134,18 +135,20 @@ Release binaries belong on a GitHub Release, not in the repository.
 
 ## Code signing policy
 
-Windows releases are signed through the Release workflow on GitHub Actions. Free code signing is
-provided by [SignPath.io](https://about.signpath.io/), certificate by
-[SignPath Foundation](https://signpath.org/) (once the project's application is approved; until
-then releases are unsigned).
+Windows releases are currently **unsigned**. The Release workflow on GitHub Actions is ready to sign
+them with free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
+[SignPath Foundation](https://signpath.org/). SignPath Foundation reviewed the project in November
+2026 and asked it to reapply once it has wider public adoption; until then, verify downloads with
+`SHA256SUMS.txt`. When signing is active, this policy applies:
 
 * Only binaries built by [.github/workflows/release.yml](.github/workflows/release.yml) from the
   source in this repository are signed. Nothing built elsewhere is ever submitted for signing.
 * Committers and reviewers: the maintainers of this repository. Approvers: the repository owner,
   who approves each release signing request in SignPath.
 * Privacy: NexaTerm does not transfer any information to other networked systems unless
-  specifically requested by the user (connecting to a server, the "public IP" button, or the
-  optional WebView2 download of the web installer). See [SECURITY.md](SECURITY.md).
+  specifically requested by the user (connecting to a server, the "Public IP" and "Check for
+  updates" buttons, or the optional WebView2 download of the web installer). See
+  [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
 Details and the local signing option: [docs/CODE_SIGNING.md](docs/CODE_SIGNING.md).
 

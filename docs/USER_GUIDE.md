@@ -39,7 +39,8 @@ Import from `~/.ssh/config` or a NexaTerm JSON export via the import button.
 
 ## Split panes and tabs
 
-Up to four panes per tab. Drag the dividers to resize. Shortcuts:
+Up to four panes per tab. Drag the dividers to resize. Each pane has a close button (×) in its
+top-right corner; closing a connected SSH pane asks first. Shortcuts:
 
 | Shortcut | Action |
 |---|---|
@@ -129,6 +130,23 @@ shows the final command and the target terminal before anything is sent.
 
 Ping, traceroute, DNS, reverse DNS, TCP port test, local interfaces and public IP. Each runs on
 demand, can be cancelled, and targets one host at a time.
+
+## Server monitor
+
+While an SSH pane connected to a Linux server is active, the status bar shows the server's CPU
+usage, memory used / total, root file-system usage, network rate (down / up) and uptime. Hover an
+item for details (load average, swap, cores). The values are read from `/proc` every 3 seconds
+over a separate channel of the same SSH connection; nothing is typed into your terminal. Other
+systems show "not available". Turn it off in Settings, *Show server CPU, memory and disk in the
+status bar*.
+
+## Updates
+
+Settings, *Check for updates*, or click the version number at the right of the status bar. NexaTerm
+asks GitHub for the latest release only when you click. On the installed Windows version,
+*Download and install* downloads the installer, checks it against the release's SHA-256
+checksums, installs the update with a progress window and restarts NexaTerm; sessions and settings
+are kept. Portable and Linux builds open the release page instead.
 
 ## Data, backup and portable mode
 

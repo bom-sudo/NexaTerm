@@ -177,7 +177,9 @@
           <li><a href="#settings">16. ตั้งค่าโปรแกรม</a></li>
           <li><a href="#shortcuts">17. คีย์ลัดทั้งหมด</a></li>
           <li><a href="#data">18. ข้อมูล สำรอง และรุ่นพกพา</a></li>
-          <li><a href="#trouble">19. แก้ปัญหาที่พบบ่อย</a></li>
+          <li><a href="#monitor">19. แถบสถานะเซิร์ฟเวอร์</a></li>
+          <li><a href="#update">20. อัปเดตโปรแกรม</a></li>
+          <li><a href="#trouble">21. แก้ปัญหาที่พบบ่อย</a></li>
         </ol>
       </nav>
     </div>
@@ -189,7 +191,7 @@
         <p>อธิบายทีละขั้นตอน ตั้งแต่ติดตั้งโปรแกรมจนถึงฟังก์ชันขั้นสูง ทุกชื่อปุ่มและเมนูในคู่มือนี้ตรงกับที่เห็นในโปรแกรม
           (หน้าจอโปรแกรมเป็นภาษาอังกฤษ คู่มือจะเขียนชื่อปุ่มเป็นภาษาอังกฤษตามจริงและอธิบายเป็นภาษาไทย)</p>
         <div class="g-meta">
-          <span>สำหรับ NexaTerm 1.1 ขึ้นไป</span>
+          <span>สำหรับ NexaTerm 1.1.1 ขึ้นไป</span>
           <span>Windows 10 / 11 และ Linux</span>
           <span>อ่านจบประมาณ 30 นาที</span>
         </div>
@@ -626,6 +628,7 @@
           <li>ปุ่ม <span class="ui">Split</span> เพิ่มช่องเทอร์มินัลในแท็บเดียวกัน ได้สูงสุด 4 ช่อง</li>
           <li>ปุ่ม <span class="ui">Layout: side by side</span> / <span class="ui">Layout: stacked</span> / <span class="ui">Four-pane grid</span> เปลี่ยนการจัดวาง</li>
           <li>ลากเส้นแบ่งระหว่างช่องเพื่อปรับขนาด</li>
+          <li>ปิดเฉพาะช่องไหนก็ได้ด้วยปุ่ม <span class="ui">×</span> ที่มุมขวาบนของช่อง (ช่องที่เลือกอยู่เห็นปุ่มตลอด ช่องอื่นเห็นเมื่อชี้เมาส์) ถ้าช่องนั้นยังต่อ SSH อยู่ โปรแกรมจะถามก่อนตัดการเชื่อมต่อ</li>
           <li>คลิกขวา session → <span class="ui">Connect in split pane</span> เพื่อเปิดเซิร์ฟเวอร์ข้างช่องปัจจุบัน</li>
           <li>ดับเบิลคลิกชื่อแท็บเพื่อเปลี่ยนชื่อ คลิกปุ่มกลางเมาส์เพื่อปิดแท็บ</li>
           <li>ถ้าปิดแท็บที่มี SSH เชื่อมต่ออยู่ โปรแกรมจะถามยืนยันก่อน (ปิดการถามได้ในหน้าตั้งค่า)</li>
@@ -793,8 +796,53 @@ chmod 600 ~/.ssh/authorized_keys</code></pre></li>
       </section>
 
       <!-- 19 -->
+      <section id="monitor">
+        <h2><span class="num">19</span>แถบสถานะเซิร์ฟเวอร์</h2>
+        <p>เมื่อเลือกช่อง SSH ที่ต่อกับเซิร์ฟเวอร์ Linux อยู่ แถบด้านล่างของโปรแกรมจะแสดงสถานะเครื่องนั้นแบบสด ๆ</p>
+        <figure>
+          <img src="images/monitor.png" loading="lazy" alt="แถบสถานะด้านล่างของ NexaTerm แสดง CPU, RAM, ดิสก์, ความเร็วเน็ต และ uptime ของเซิร์ฟเวอร์">
+          <figcaption>แถบล่างแสดง CPU 30%, RAM 977 MB จาก 3.8 GB, ดิสก์ 25%, เน็ต และเวลาที่เครื่องเปิดมา (ภาพจากเซิร์ฟเวอร์ทดสอบ)</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ช่อง</th><th>ความหมาย</th></tr></thead>
+            <tbody>
+              <tr><td>CPU</td><td>การใช้งาน CPU รวมทุก core ชี้เมาส์เพื่อดูจำนวน core และ load average</td></tr>
+              <tr><td>RAM</td><td>หน่วยความจำที่ใช้อยู่ / ทั้งหมด ชี้เมาส์เพื่อดู swap</td></tr>
+              <tr><td>Disk /</td><td>พื้นที่ที่ใช้ไปของพาร์ทิชันหลัก (<code>/</code>)</td></tr>
+              <tr><td>↓ ↑</td><td>ความเร็วรับ / ส่งข้อมูลของเซิร์ฟเวอร์ (ทุกการ์ดเครือข่าย ยกเว้น loopback)</td></tr>
+              <tr><td>เวลา</td><td>เครื่องเปิดมานานเท่าไร (uptime)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>แถบสีจะเป็นสีเขียวตามปกติ เหลืองเมื่อเกิน 75% และแดงเมื่อเกิน 90% ค่าอัปเดตทุก 3 วินาที โดยอ่านจาก <code>/proc</code> ของเซิร์ฟเวอร์ผ่านช่องสัญญาณแยกของการเชื่อมต่อ SSH เดิม
+          <strong>ไม่มีการพิมพ์อะไรลงในเทอร์มินัลของคุณ</strong> และไม่แก้ไขอะไรบนเซิร์ฟเวอร์</p>
+        <ul>
+          <li>เซิร์ฟเวอร์ที่ไม่ใช่ Linux จะขึ้นว่า "Monitor: not available"</li>
+          <li>ปิดได้ที่ <span class="ui">Settings</span> → <span class="ui">Show server CPU, memory and disk in the status bar</span></li>
+        </ul>
+      </section>
+
+      <!-- 20 -->
+      <section id="update">
+        <h2><span class="num">20</span>อัปเดตโปรแกรม</h2>
+        <ol class="steps-list">
+          <li>กดเลขเวอร์ชันที่มุมขวาล่างของโปรแกรม (เช่น <span class="ui">NexaTerm 1.1.1</span>) หรือไปที่ <span class="ui">Settings</span> → <span class="ui">Check for updates</span></li>
+          <li>โปรแกรมจะถาม GitHub ว่ามีเวอร์ชันใหม่หรือไม่ (เชื่อมต่อเฉพาะตอนที่กดเท่านั้น)</li>
+          <li>ถ้ามี จะแสดงเลขเวอร์ชันและลิงก์ <span class="ui">What's new</span> ให้ดูว่ามีอะไรใหม่</li>
+          <li>กด <span class="ui">Download and install</span> โปรแกรมจะดาวน์โหลดตัวติดตั้ง ตรวจค่า SHA-256 กับไฟล์ที่ประกาศไว้ใน release แล้วปิดตัวเอง ติดตั้งเวอร์ชันใหม่ และเปิดกลับมาเอง</li>
+        </ol>
+        <div class="callout tip">
+          <svg width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg>
+          <div><p><strong>ข้อมูลไม่หาย</strong> session การตั้งค่า และรหัสผ่านที่บันทึกไว้อยู่ครบหลังอัปเดต ถ้ามี SSH เปิดอยู่ โปรแกรมจะเตือนก่อนว่าการเชื่อมต่อจะถูกปิด
+            ถ้าไฟล์ที่ดาวน์โหลดมาค่า SHA-256 ไม่ตรง โปรแกรมจะไม่ติดตั้งเด็ดขาด</p></div>
+        </div>
+        <p>รุ่นพกพาและ Linux จะมีปุ่ม <span class="ui">Open download page</span> แทน เพราะต้องแตกไฟล์ใหม่ทับเอง หรืออัปเดตผ่านตัวจัดการแพ็กเกจ (<code>sudo apt install ./NexaTerm-x64.deb</code> ทับตัวเดิมได้เลย)</p>
+      </section>
+
+      <!-- 21 -->
       <section id="trouble">
-        <h2><span class="num">19</span>แก้ปัญหาที่พบบ่อย</h2>
+        <h2><span class="num">21</span>แก้ปัญหาที่พบบ่อย</h2>
 
         <details class="trouble">
           <summary>Connection refused</summary>

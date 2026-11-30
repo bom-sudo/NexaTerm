@@ -19,8 +19,8 @@ no paid tier, no usage limits.
 this repository by GitHub Actions after the full test suite passes.
 
 **If Windows shows "Windows protected your PC":** click *More info*, then *Run anyway*. Windows
-shows this for new programs that few people have downloaded yet. NexaTerm is applying for a free
-code signing certificate from SignPath Foundation; signed releases will show the publisher name.
+shows this for programs that are not code-signed yet and that few people have downloaded. The
+files are built from this repository and can be checked against `SHA256SUMS.txt`.
 
 ## New in 1.1.1
 
@@ -54,6 +54,6 @@ portable mode, backup / restore.
 
 ## Not included yet
 
-RDP, VNC, a built-in X server, master password, remote monitoring.
+RDP, VNC, a built-in X server, master password.
 
 Full history: [CHANGELOG.md](https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md)

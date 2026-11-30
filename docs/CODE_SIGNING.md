@@ -5,7 +5,9 @@ releases are meant to be Authenticode-signed. There are two supported ways to do
 the application exe, the NSIS uninstaller and both installers, and both are checked by
 `scripts/verify-release.ps1 -RequireSignature` (status must be `Valid` and timestamped).
 
-Releases built before signing was set up (including the first 1.0.0 build) are unsigned.
+**Status (November 2026): releases are unsigned.** SignPath Foundation reviewed the project and asked it
+to reapply once it has wider public adoption (GitHub stars, independent articles or discussions).
+Option 2 below works today with a purchased certificate.
 
 ## Option 1: SignPath Foundation (free for open-source projects, recommended)
 

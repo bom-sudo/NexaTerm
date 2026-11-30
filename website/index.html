@@ -114,7 +114,7 @@
         <span data-i18n="nav_brand">NexaTerm</span>
       </a>
       <nav aria-label="เมนูหลัก">
-        <ul class="nav-links">
+        <ul class="nav-links" id="main-menu">
           <li><a href="#features"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-layers"/></svg><span data-i18n="nav_features">ความสามารถ</span></a></li>
           <li><a href="#guide"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-book-open"/></svg><span data-i18n="nav_guide">วิธีใช้งาน</span></a></li>
           <li><a href="#privacy"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-shield-check"/></svg><span data-i18n="nav_privacy">ความปลอดภัย</span></a></li>
@@ -138,6 +138,9 @@
           <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-download"/></svg>
           <span data-i18n="nav_download_btn">ดาวน์โหลด</span>
         </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="เมนู" data-i18n-aria="nav_menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -369,6 +372,7 @@
               <li><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-folder-sync"/></svg><span data-i18n-html="card_other_t3">SFTP ส่งทั้งโฟลเดอร์, แก้ <code>chmod</code>/<code>chown</code>, แถบ SFTP ข้าง terminal และ Macros</span></li>
               <li><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-upload"/></svg><span data-i18n-html="card_other_t4">นำเข้า session จาก <code>~/.ssh/config</code>, MobaXterm (<code>.mxtsessions</code>) และ PuTTY</span></li>
               <li><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-terminal"/></svg><span data-i18n="card_other_t5">Output highlighting, ยืนยันก่อนวางหลายบรรทัด, ธีมมืด/สว่าง และรองรับ Linux x64</span></li>
+              <li><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-cpu"/></svg><span data-i18n="card_other_t6">แถบสถานะแสดง CPU, RAM, ดิสก์ และเน็ตของเซิร์ฟเวอร์ และปุ่มเช็กอัปเดตในโปรแกรม</span></li>
             </ul>
           </article>
         </div>
@@ -379,7 +383,7 @@
     <section class="section alt" id="guide">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker" data-i18n="guide_kicker">วิธีใช้งาน</p>
+          <p class="kicker"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-book-open"/></svg><span data-i18n="guide_kicker">วิธีใช้งาน</span></p>
           <h2 data-i18n="guide_heading">ใช้งานครั้งแรก</h2>
         </header>
         <div class="quickstart">
@@ -519,7 +523,7 @@
     <section class="section" id="download">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker"><span data-i18n="dl_kicker">ดาวน์โหลด</span></p>
+          <p class="kicker"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-download"/></svg><span data-i18n="dl_kicker">ดาวน์โหลด</span></p>
           <h2 data-i18n="dl_heading">ดาวน์โหลด NexaTerm 1.1.1</h2>
           <p data-i18n="dl_sub">ฟรีทุกฟังก์ชัน ไม่ต้องสมัครบัญชี ใช้ได้กับ Windows 10 / 11 และ Linux (64 บิต)</p>
         </header>
@@ -620,7 +624,7 @@
               <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true"><use href="#ico-shield-check"/></svg></span>
               <h3 data-i18n="verify_title">ถ้า Windows ขึ้นหน้าจอสีน้ำเงิน "Windows protected your PC"</h3>
             </div>
-            <p data-i18n-html="verify_desc">กด <strong>More info</strong> แล้วกด <strong>Run anyway</strong> หน้าจอนี้ขึ้นกับโปรแกรมใหม่ที่ยังมีคนดาวน์โหลดไม่มาก ไม่ได้แปลว่าไฟล์อันตราย NexaTerm อยู่ระหว่างขอใบรับรองลงนามโค้ดฟรีจาก SignPath Foundation ซึ่งเป็นโครงการสำหรับซอฟต์แวร์โอเพนซอร์ส ไฟล์ทุกตัวสร้างจากซอร์สโค้ดบน GitHub และตรวจได้ด้วยค่า SHA-256 ใน <a href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
+            <p data-i18n-html="verify_desc">กด <strong>More info</strong> แล้วกด <strong>Run anyway</strong> หน้าจอนี้ขึ้นเพราะไฟล์ยังไม่มีลายเซ็นดิจิทัล (ใบรับรองลงนามโค้ดมีค่าใช้จ่าย และโครงการที่ให้ฟรีรับเฉพาะโปรเจกต์ที่มีผู้ใช้มากแล้ว) ไม่ได้แปลว่าไฟล์อันตราย ไฟล์ทุกตัวสร้างจากซอร์สโค้ดบน GitHub และตรวจได้ด้วยค่า SHA-256 ใน <a href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
           </div>
           <div class="cmd">
             <code id="cmd-hash">Get-FileHash .\NexaTerm-Setup-x64-web.exe -Algorithm SHA256</code>
@@ -677,7 +681,7 @@
           </details>
           <details>
             <summary><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-help-circle"/></svg><span data-i18n="faq_q6">รองรับ Telnet, Serial, X11, RDP หรือ VNC ไหม</span></summary>
-            <p data-i18n-html="faq_a6">ตั้งแต่รุ่น 1.1.0 รองรับ <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (ไปยัง VcXsrv/Xming/X410 หรือ <code>$DISPLAY</code> บน Linux), 2FA, SSH agent forwarding, คีย์ <code>.ppk</code>, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY และ Macros แล้ว ส่วนที่ยังไม่รองรับคือ RDP, VNC, embedded X server ในตัว, Master Password และ Remote Monitoring ดูรายละเอียดใน <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></p>
+            <p data-i18n-html="faq_a6">ตั้งแต่รุ่น 1.1 รองรับ <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (ไปยัง VcXsrv/Xming/X410 หรือ <code>$DISPLAY</code> บน Linux), 2FA, SSH agent forwarding, คีย์ <code>.ppk</code>, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros และแถบสถานะแสดง CPU, RAM และดิสก์ของเซิร์ฟเวอร์แล้ว ส่วนที่ยังไม่รองรับคือ RDP, VNC, X server ในตัว และ Master Password ดูรายละเอียดใน <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></p>
           </details>
           <details>
             <summary><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-help-circle"/></svg><span data-i18n="faq_q7">เกี่ยวข้องกับโปรแกรมเชิงพาณิชย์ตัวอื่นไหม</span></summary>
@@ -794,6 +798,17 @@
     function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
     lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lightbox-close')) closeLb(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
+    // Mobile menu: the nav links fold into a drop-down below 1020px.
+    (function () {
+      const nav = document.querySelector(".nav");
+      const btn = document.querySelector(".nav-toggle");
+      if (!nav || !btn) return;
+      const set = (open) => { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); };
+      btn.addEventListener("click", () => set(!nav.classList.contains("open")));
+      nav.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => set(false)));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    })();
 
     // Copy buttons
     document.querySelectorAll('.copy').forEach((b) => {

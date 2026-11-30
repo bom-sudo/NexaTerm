@@ -1,88 +1,73 @@
-# Development Status — NexaTerm 1.0.0 (2026-11-23)
+# Development Status — NexaTerm 1.1.1 (2026-11-30)
 
-Legend: **Done** = built and tested · **Partial** = implemented and covered by automated tests, UI not clicked through · **Not started** = not implemented
+Legend: **Done** = built and tested · **Partial** = implemented and covered by automated tests, not yet tried on real hardware or servers · **Not started** = not implemented
 
-## Release artifacts (`dist/release/v1.0.0/`, git-ignored — publish as a GitHub Release)
+## Release
 
-| File | Size | SHA-256 |
-|---|---|---|
-| `NexaTerm-Setup-x64.exe` (offline, bundles WebView2) | 301,061,042 B | `3bce9c6cd3001083f2c72dd494e8d872145139d7f0a824a00a6c565a8b24329a` |
-| `NexaTerm-Setup-x64-web.exe` | 3,091,399 B | `e2e23244114b6c6233e31da9279bcbd23092f409e27d075adf2deb7bda57aa0d` |
-| `NexaTerm-Portable-x64.zip` | 3,779,432 B | `bb16e7e41a644df7481b61fe86da9cc3116c4708abc643338edb793202b95276` |
+Published at <https://github.com/bom-sudo/NexaTerm/releases/latest>, built and tested from the tagged
+commit by GitHub Actions (`.github/workflows/release.yml`):
 
-Signing: **unsigned** (no certificate). Checksums are in `SHA256SUMS.txt`.
-
-## Test results for 1.0.0 (run on the actual artifacts)
-
-| Suite | Result | Notes |
-|---|---|---|
-| Frontend type check + Vitest | Passed 18/18 | |
-| Rust unit tests | Passed 34/34 | |
-| SSH/SFTP/tunnel integration (mock server) | Passed 11/11 | |
-| `verify-release.ps1` | Passed (VERIFY PASSED) | PE files, versions, ZIP layout/integrity, checksums, portable self-test |
-| Offline installer (`test-installer.ps1`) | Passed 19/19 | Real wizard via UI Automation, Start-menu shortcut, registry, launch from shortcut, self-test ×2, uninstall, data retained, silent reinstall to path with spaces, uninstall. Run with `TEMP` on D: (see limitation 1). |
-| Web installer (`test-installer.ps1`) | Passed 19/19 | Same suite with default `TEMP` on the nearly full C: drive |
-| Portable (`test-portable.ps1`) | Passed 15/15 | Path with spaces, PATH without dev tools, GUI open + graceful close, persistence, logs, DB integrity, no secrets on disk, move folder, read-only fallback with in-app warning |
-
-Environment: Windows 11 Pro (build 26300), x64, per-user without admin rights, WebView2 157 already installed.
-**Not tested:** a clean Windows VM, Windows 10, a machine *without* WebView2 (the runtime-install path of
-the installers), the uninstaller's "delete application data" checkbox (would delete this machine's real data),
-and SSH against a real OpenSSH server (all SSH tests use the bundled mock server).
-
-## Acceptance criteria
-
-| Criterion | Status |
+| File | Platform |
 |---|---|
-| Application starts on Windows | Done: installed and portable release builds |
-| Local PowerShell / CMD terminals | Done: GUI (dev build) + ConPTY self-test in release builds |
-| Multiple tabs, split terminal | Done: GUI (dev build) |
-| SSH password / private-key login | Done: integration tests; password login also via GUI against mock server |
-| Host fingerprint verification, known hosts persisted | Done: integration + GUI |
-| Session profiles create/edit, persist after restart | Done: unit tests + release persistence tests |
-| Multiple simultaneous SSH sessions | Done: integration test |
-| SFTP browse / upload / download | Done: integration; browse + edit via GUI |
-| Port forwarding | Done: integration (local, SOCKS5); Partial: tunnel UI |
-| Credentials securely stored | Done: Credential Manager tests, no secrets on disk |
-| No mandatory internet, no paid services, no usage limits | Done |
-| Windows installer builds | Done: offline + web |
-| Portable edition builds | Done |
-| Documentation | Done |
+| `NexaTerm-Setup-x64-web.exe` | Windows 10/11, per-user installer (downloads WebView2 only if missing) |
+| `NexaTerm-Setup-x64.exe` | Windows, offline installer with WebView2 |
+| `NexaTerm-Portable-x64.zip` | Windows portable |
+| `NexaTerm-x64.deb` / `.rpm` / `.AppImage` | Linux x64 |
+| `SHA256SUMS.txt` | checksums of all files |
+
+**Code signing: unsigned.** The Release workflow can sign through SignPath Foundation or a local
+certificate (`docs/CODE_SIGNING.md`). SignPath Foundation declined the application in November 2026
+until the project has more public adoption; Windows shows the SmartScreen screen until the files are signed.
+**winget:** manifests for 1.1.1 are ready in `packaging/winget`, not yet submitted.
+
+## Automated tests (CI on every push, Linux and Windows)
+
+| Suite | Count |
+|---|---|
+| Frontend type check + Vitest | 43 tests |
+| Rust unit tests | 80 (+2 network tests run by hand: live update check and installer download/checksum) |
+| SSH/SFTP/tunnel/monitor integration (bundled mock SSH server) | 15 |
+| Telnet integration (scripted server) | 2 |
+| Linux-only: Secret Service keyring round trip, PTY, serial over a pseudo-terminal, monitor probe on a real shell | included above |
+
+## Verified by hand
+
+* Windows 11 (build 26300): web installer in English and Thai (all wizard pages), silent install/uninstall as
+  winget runs it, update check against GitHub, SSH to a real Ubuntu 26.04 server with the status-bar
+  monitor, split panes and pane close button.
+* Real-server SSH checks so far: password login, host-key confirmation, SFTP browsing, server monitor.
+
+**Not tested yet:** Windows 10, a PC without WebView2, the in-app update's final install-and-restart
+step (first possible from 1.1.1 to the next release), real serial hardware, a real X server, SSH agent
+forwarding against a server, real MobaXterm/PuTTY export files, the Linux packages on a desktop.
 
 ## Feature status
 
 | Module | Status |
 |---|---|
-| Terminal emulator, local shells | Done |
-| SSH client, session manager | Done (import/export and folder drag-drop: Partial) |
-| SFTP + remote editor | Done (folder transfer: Not started) |
-| Tunnels, multi-execution, key manager, network tools, snippets, settings/backup | Partial (backend tested, UI type-checked, not clicked through) |
-| Portable mode, read-only fallback, app log, `--self-test` | Done |
-| Telnet, Serial (COM) | Done (Telnet: integration test against a scripted server; Serial: settings and port validation unit-tested, not tested with real COM hardware) |
-| X11 forwarding | Done (forwarding channel and X server detection implemented; not tested with a real X server and Linux GUI program) |
-| SSH 2FA (keyboard-interactive, several prompts), agent forwarding, compression, .ppk keys | Done (2FA and compression integration-tested; agent forwarding not tested against a server) |
-| SFTP folder transfer, permissions, side panel | Done (folder transfer and chmod integration-tested; follow-folder needs bash/zsh, not testable with the mock shell) |
-| Import MobaXterm / PuTTY | Done (parsers unit-tested with constructed samples; not yet tested with real export files) |
-| Output highlighting, multi-line paste confirmation | Done |
-| Macros (record / replay) | Done |
-| RDP, VNC, embedded X server, master password, remote monitoring bar, IP / port scanner, Wake-on-LAN, built-in TFTP/FTP/HTTP servers, detachable tabs, bundled Unix tools, custom key bindings | Not started |
+| Terminal emulator, tabs, split panes (with per-pane close), local shells | Done |
+| SSH client, host-key verification, session manager | Done |
+| SFTP, remote editor, folder transfer, permissions, side panel | Done (follow-folder needs bash/zsh on the server) |
+| Tunnels, multi-execution, key manager, network tools, snippets, macros | Done |
+| Server resource monitor in the status bar (CPU, RAM, disk, network, uptime; Linux servers) | Done (real Ubuntu server) |
+| Check for updates (manual; Windows installs the verified update itself) | Done (check and download/checksum); install step Partial |
+| Telnet, Serial | Done (Telnet integration-tested); Serial Partial (no real hardware tested) |
+| X11 forwarding, SSH agent forwarding, 2FA, compression, .ppk keys | Done (2FA and compression integration-tested); X11 and agent forwarding Partial |
+| Import MobaXterm / PuTTY | Partial (parsers tested with constructed samples) |
+| Linux build (deb/rpm/AppImage) | Partial (built and tested in CI, not yet tried on a desktop) |
+| Thai installer | Done |
+| App UI in Thai | Not started (the app is English; the website and installer are Thai/English) |
+| RDP, VNC, embedded X server, master password, IP / port scanner, Wake-on-LAN, built-in TFTP/FTP/HTTP servers, detachable tabs, bundled Unix tools, custom key bindings, macOS build | Not started |
 
 ## Known limitations
 
-1. The **offline installer** needs ~300 MB free in `%TEMP%` (NSIS unpacks its solid archive there) and asks for
-   ~290 MB on the destination drive even when WebView2 is already present. On this build machine (C: almost
-   full) it aborts with default `TEMP`; the web installer works. Documented in INSTALLATION_GUIDE.md.
-2. Unsigned executables → SmartScreen warning.
-3. Portable edition needs the WebView2 Runtime already installed (standard on Windows 11 / updated Windows 10).
-4. GNU-toolchain build: `WebView2Loader.dll` ships next to the exe.
-5. Keyboard-interactive with several different prompts (password + OTP) not supported.
-6. `ld` prints a harmless "multiple non-default manifests" warning on GNU builds.
-7. During installer testing, an SSH connection attempt and one window close appeared in the log while the test
-   window was on screen; neither reproduced in two controlled 30-second idle runs (no auto-connect, no crash
-   events). Consistent with manual interaction with the test window.
+1. Windows files are unsigned, so SmartScreen shows "Windows protected your PC" (More info, Run anyway).
+2. The offline installer needs about 300 MB free in `%TEMP%`.
+3. The portable edition needs the WebView2 Runtime already installed (standard on Windows 11 / updated Windows 10).
+4. The server monitor needs a Linux server (it reads `/proc`); other systems show "not available".
 
 ## Next tasks
 
-1. Test against real OpenSSH servers; test on a clean Windows 10 and 11 VM, including a PC without WebView2.
-2. Click-through QA of the screens marked Partial.
-3. Code signing and CI (GitHub Actions on `windows-latest` with MSVC, which also removes `WebView2Loader.dll`).
-4. Phase 5 protocols (Telnet/Serial first), macros, SFTP folder transfers.
+1. Submit to winget; grow public adoption and reapply to SignPath Foundation (or buy a certificate).
+2. Test on Windows 10 and on a Linux desktop; real serial / X11 / agent-forwarding checks.
+3. Choose the next features (RDP, Thai UI, master password, ...).

@@ -15,6 +15,7 @@ const translations = {
     nav_download: "ดาวน์โหลด",
     nav_faq: "คำถามที่พบบ่อย",
     nav_download_btn: "ดาวน์โหลด",
+    nav_menu: "เมนู",
 
     // Hero
     hero_eyebrow: 'NexaTerm 1.1.1 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span> Windows 10/11 และ Linux',
@@ -71,6 +72,7 @@ const translations = {
     card_other_t3: 'SFTP ส่งทั้งโฟลเดอร์, แก้ <code>chmod</code>/<code>chown</code>, แถบ SFTP ข้าง terminal และ Macros',
     card_other_t4: 'นำเข้า session จาก <code>~/.ssh/config</code>, MobaXterm (<code>.mxtsessions</code>) และ PuTTY',
     card_other_t5: "Output highlighting, ยืนยันก่อนวางหลายบรรทัด, ธีมมืด/สว่าง และรองรับ Linux x64",
+    card_other_t6: "แถบสถานะแสดง CPU, RAM, ดิสก์ และเน็ตของเซิร์ฟเวอร์ และปุ่มเช็กอัปเดตในโปรแกรม",
 
     // Guide
     guide_kicker: "วิธีใช้งาน",
@@ -137,7 +139,7 @@ const translations = {
     dl_rpm_desc: "Fedora, RHEL, Rocky, openSUSE",
     dl_appimage_desc: "ดิสโทรอื่น ๆ ไม่ต้องติดตั้ง",
     verify_title: "ถ้า Windows ขึ้นหน้าจอสีน้ำเงิน \"Windows protected your PC\"",
-    verify_desc: "กด <strong>More info</strong> แล้วกด <strong>Run anyway</strong> หน้าจอนี้ขึ้นกับโปรแกรมใหม่ที่ยังมีคนดาวน์โหลดไม่มาก ไม่ได้แปลว่าไฟล์อันตราย NexaTerm อยู่ระหว่างขอใบรับรองลงนามโค้ดฟรีจาก SignPath Foundation ซึ่งเป็นโครงการสำหรับซอฟต์แวร์โอเพนซอร์ส ไฟล์ทุกตัวสร้างจากซอร์สโค้ดบน GitHub และตรวจได้ด้วยค่า SHA-256 ใน <a href=\"downloads/SHA256SUMS.txt\" target=\"_blank\" rel=\"noopener\">SHA256SUMS.txt</a>",
+    verify_desc: "กด <strong>More info</strong> แล้วกด <strong>Run anyway</strong> หน้าจอนี้ขึ้นเพราะไฟล์ยังไม่มีลายเซ็นดิจิทัล (ใบรับรองลงนามโค้ดมีค่าใช้จ่าย และโครงการที่ให้ฟรีรับเฉพาะโปรเจกต์ที่มีผู้ใช้มากแล้ว) ไม่ได้แปลว่าไฟล์อันตราย ไฟล์ทุกตัวสร้างจากซอร์สโค้ดบน GitHub และตรวจได้ด้วยค่า SHA-256 ใน <a href=\"downloads/SHA256SUMS.txt\" target=\"_blank\" rel=\"noopener\">SHA256SUMS.txt</a>",
     copy_btn: "คัดลอก",
     copied_btn: "คัดลอกแล้ว",
     dl_doc_install: "วิธีติดตั้งทีละขั้นตอน",
@@ -158,7 +160,7 @@ const translations = {
     faq_q5: "ย้ายรุ่นพกพาไปเครื่องอื่น รหัสผ่านไปด้วยไหม",
     faq_a5: 'ไม่ไป เพราะรหัสผ่านเก็บใน Windows Credential Manager ของผู้ใช้แต่ละคน Session, โฟลเดอร์, การตั้งค่าและ known hosts ย้ายไปพร้อมโฟลเดอร์ <code>portable-data\\</code> แต่โปรแกรมจะถามรหัสผ่านใหม่บนเครื่องใหม่',
     faq_q6: "รองรับ Telnet, Serial, X11, RDP หรือ VNC ไหม",
-    faq_a6: 'ตั้งแต่รุ่น 1.1.0 รองรับ <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (ไปยัง VcXsrv/Xming/X410 หรือ <code>$DISPLAY</code> บน Linux), 2FA, SSH agent forwarding, คีย์ <code>.ppk</code>, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY และ Macros แล้ว ส่วนที่ยังไม่รองรับคือ RDP, VNC, embedded X server ในตัว, Master Password และ Remote Monitoring ดูรายละเอียดใน <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>',
+    faq_a6: 'ตั้งแต่รุ่น 1.1 รองรับ <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (ไปยัง VcXsrv/Xming/X410 หรือ <code>$DISPLAY</code> บน Linux), 2FA, SSH agent forwarding, คีย์ <code>.ppk</code>, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros และแถบสถานะแสดง CPU, RAM และดิสก์ของเซิร์ฟเวอร์แล้ว ส่วนที่ยังไม่รองรับคือ RDP, VNC, X server ในตัว และ Master Password ดูรายละเอียดใน <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>',
     faq_q7: "เกี่ยวข้องกับโปรแกรมเชิงพาณิชย์ตัวอื่นไหม",
     faq_a7: "ไม่เกี่ยวข้อง NexaTerm เป็นโปรเจกต์อิสระที่เขียนขึ้นใหม่ทั้งหมดด้วย Rust และ TypeScript ไม่มีโค้ดหรือไฟล์ภาพจากโปรแกรมอื่น",
 
@@ -199,6 +201,7 @@ const translations = {
     nav_download: "Download",
     nav_faq: "FAQ",
     nav_download_btn: "Download",
+    nav_menu: "Menu",
 
     // Hero
     hero_eyebrow: 'NexaTerm 1.1.1 <span>·</span> Free &amp; Open Source (MIT) <span>·</span> Windows 10/11 and Linux',
@@ -255,6 +258,7 @@ const translations = {
     card_other_t3: 'SFTP folder transfer, <code>chmod</code>/<code>chown</code> UI, SFTP side panel, and Macros',
     card_other_t4: 'Import from <code>~/.ssh/config</code>, MobaXterm (<code>.mxtsessions</code>), and PuTTY',
     card_other_t5: "Output highlighting, multi-line paste confirmation, dark/light themes, Linux x64",
+    card_other_t6: "Server CPU, RAM, disk and network in the status bar, plus in-app Check for updates",
 
     // Guide
     guide_kicker: "How to use it",
@@ -321,7 +325,7 @@ const translations = {
     dl_rpm_desc: "Fedora, RHEL, Rocky, openSUSE",
     dl_appimage_desc: "Any other distribution, no installation",
     verify_title: "If Windows shows a blue \"Windows protected your PC\" screen",
-    verify_desc: "Click <strong>More info</strong>, then <strong>Run anyway</strong>. Windows shows this for new programs that few people have downloaded yet; it does not mean the file is harmful. NexaTerm is applying for a free code signing certificate from SignPath Foundation, a program for open-source software. Every file is built from the source on GitHub and can be checked against <a href=\"downloads/SHA256SUMS.txt\" target=\"_blank\" rel=\"noopener\">SHA256SUMS.txt</a>.",
+    verify_desc: "Click <strong>More info</strong>, then <strong>Run anyway</strong>. Windows shows this because the files are not code-signed yet (certificates cost money, and the free program for open-source projects accepts only projects that already have many users); it does not mean the file is harmful. Every file is built from the source on GitHub and can be checked against <a href=\"downloads/SHA256SUMS.txt\" target=\"_blank\" rel=\"noopener\">SHA256SUMS.txt</a>.",
     copy_btn: "Copy",
     copied_btn: "Copied!",
     dl_doc_install: "Step-by-step install guide",
@@ -342,7 +346,7 @@ const translations = {
     faq_q5: "If I move the portable edition to another PC, do passwords follow?",
     faq_a5: 'No, because passwords are saved in the Windows Credential Manager of each individual user. Sessions, folders, and settings migrate with <code>portable-data\\</code>, but you will be prompted for passwords on the new PC.',
     faq_q6: "Does it support Telnet, Serial, X11, RDP, or VNC?",
-    faq_a6: 'Since version 1.1.0 NexaTerm supports <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (via VcXsrv/Xming/X410 or Linux <code>$DISPLAY</code>), multi-prompt 2FA, SSH agent forwarding, <code>.ppk</code> keys, SFTP folder transfer + side panel, MobaXterm/PuTTY import, and Macros. Still unimplemented: RDP, VNC, embedded X server, master password, and remote monitoring. See <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>',
+    faq_a6: 'Since version 1.1 NexaTerm supports <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (via VcXsrv/Xming/X410 or Linux <code>$DISPLAY</code>), multi-prompt 2FA, SSH agent forwarding, <code>.ppk</code> keys, SFTP folder transfer + side panel, MobaXterm/PuTTY import, Macros, and a status-bar monitor showing server CPU, RAM and disk. Still unimplemented: RDP, VNC, a built-in X server, and a master password. See <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>',
     faq_q7: "Is it affiliated with commercial tools?",
     faq_a7: "No. NexaTerm is an independent clean-room project written from scratch with Rust and TypeScript. It contains zero code or assets from other commercial software.",
 
@@ -403,6 +407,12 @@ function setLanguage(lang) {
     if (t[key] !== undefined) {
       el.innerHTML = t[key];
     }
+  });
+
+  // Accessible names (e.g. the mobile menu button)
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-aria');
+    if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
   });
 
   // Update active state on language buttons
