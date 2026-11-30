@@ -17,7 +17,7 @@ const translations = {
     nav_download_btn: "ดาวน์โหลด",
 
     // Hero
-    hero_eyebrow: 'NexaTerm 1.1.0 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span> Windows 10/11 และ Linux',
+    hero_eyebrow: 'NexaTerm 1.1.1 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span> Windows 10/11 และ Linux',
     hero_title: 'หนึ่งพื้นที่ทำงาน<br><span class="grad">ครบทุกการเชื่อมต่อระยะไกล</span>',
     hero_lead: "เทอร์มินัล, SSH, SFTP, SSH tunnel และเครื่องมือตรวจสอบเครือข่ายสำหรับผู้ดูแลระบบ รวมอยู่ในโปรแกรมเดียวบน Windows ไม่ต้องสมัครบัญชี ไม่มีรุ่นเสียเงิน และไม่ส่งข้อมูลการใช้งานออกจากเครื่อง",
     hero_cta_download: "ดาวน์โหลดสำหรับ Windows",
@@ -118,7 +118,7 @@ const translations = {
 
     // Downloads
     dl_kicker: "ดาวน์โหลด",
-    dl_heading: "ดาวน์โหลด NexaTerm 1.1.0",
+    dl_heading: "ดาวน์โหลด NexaTerm 1.1.1",
     dl_sub: "ฟรีทุกฟังก์ชัน ไม่ต้องสมัครบัญชี ใช้ได้กับ Windows 10 / 11 และ Linux (64 บิต)",
     dl_badge_rec: "แนะนำ",
     dl_web_title: "ตัวติดตั้งสำหรับ Windows",
@@ -201,7 +201,7 @@ const translations = {
     nav_download_btn: "Download",
 
     // Hero
-    hero_eyebrow: 'NexaTerm 1.1.0 <span>·</span> Free &amp; Open Source (MIT) <span>·</span> Windows 10/11 and Linux',
+    hero_eyebrow: 'NexaTerm 1.1.1 <span>·</span> Free &amp; Open Source (MIT) <span>·</span> Windows 10/11 and Linux',
     hero_title: 'One Workspace.<br><span class="grad">Every Remote Connection.</span>',
     hero_lead: "A tabbed terminal, SSH client, SFTP file manager, SSH tunnels, and network tools for system administrators, in one Windows desktop app. No account required, no paid tier, and zero telemetry.",
     hero_cta_download: "Download for Windows",
@@ -302,7 +302,7 @@ const translations = {
 
     // Downloads
     dl_kicker: "Download",
-    dl_heading: "Download NexaTerm 1.1.0",
+    dl_heading: "Download NexaTerm 1.1.1",
     dl_sub: "Every feature free, no account. For Windows 10 / 11 and Linux (64-bit).",
     dl_badge_rec: "Recommended",
     dl_web_title: "Windows installer",
