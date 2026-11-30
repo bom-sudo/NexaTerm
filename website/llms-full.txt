@@ -6,14 +6,15 @@
 - Full Guide: https://nexaterm.pages.dev/guide.html
 - Concise Index: https://nexaterm.pages.dev/llms.txt
 - Source Code: https://github.com/bom-sudo/NexaTerm
-- Latest Release: v1.2.0 (2026-11-30)
+- Latest Release: v1.2.2 (2026-11-30)
 
 ---
 
 ## Supported Protocols and Capabilities
 
 1. **Terminal & Split Workspace**
-   - Multiple tabs plus horizontal/vertical split panes and grid layouts inside each tab (e.g., local PowerShell/CMD/WSL alongside remote SSH sessions).
+   - Multiple tabs plus horizontal/vertical split panes and 4-pane grid layouts inside each tab (e.g., local PowerShell/CMD/WSL alongside remote SSH sessions). New split panes start with an inline session chooser (local shells and saved SSH/Telnet/Serial/RDP sessions) and closed/ended panes include "Open other..." to launch another session in place.
+   - Toolbar and left side-rail show clear Thai/English labels under icons (toggleable in Settings > Appearance).
    - Built on `portable-pty` / Windows ConPTY and `xterm.js` with customizable monospace font selector and Dark / Light themes.
    - Keyword & IPv4 output highlighting (skips full-screen TUIs like vim/htop and preserves already-colored ANSI output).
 
