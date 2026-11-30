@@ -27,6 +27,8 @@ export interface Settings {
   language: "system" | "en" | "th";
   /** Lock after this many idle minutes when a master password is set (0 = never). */
   autoLockMinutes: number;
+  /** Show the name of each toolbar button under its icon. */
+  toolbarLabels: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -49,6 +51,7 @@ export const DEFAULT_SETTINGS: Settings = {
   serverMonitor: true,
   language: "system",
   autoLockMinutes: 15,
+  toolbarLabels: true,
 };
 
 interface SettingsStore {

@@ -49,6 +49,7 @@ export function SettingsView() {
     // ชื่อภาษาแสดงเป็นภาษานั้นเอง (ไทย / English) เพื่อให้ผู้ใช้หาเจอแม้อ่านภาษาที่ตั้งอยู่ไม่ออก
     { section: "Appearance", label: t("Language"), control: sel("language", [["system", t("Same as system")], ["th", "ไทย"], ["en", "English"]]) },
     { section: "Appearance", label: t("Application theme"), control: sel("theme", [["dark", t("Dark (default)")], ["light", t("Light")]]) },
+    { section: "Appearance", label: t("Show button names in the toolbar"), hint: t("Turn off to show icons only (a narrower toolbar)."), control: chk("toolbarLabels") },
     { section: "Appearance", label: t("Terminal color theme"), control: sel("terminalTheme", Object.entries(TERMINAL_THEMES).map(([k, v]) => [k, v.name])) },
     { section: "Terminal", label: t("Font family"), hint: t("Monospace fonts installed on this computer. Choose Custom to type a CSS font list."), control: <FontPicker value={settings.fontFamily} onChange={(v) => set("fontFamily", v)} /> },
     { section: "Terminal", label: t("Font size"), hint: "Ctrl+Plus / Ctrl+Minus / Ctrl+0", control: num("fontSize", 8, 32) },

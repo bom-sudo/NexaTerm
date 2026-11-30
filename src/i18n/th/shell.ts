@@ -243,4 +243,28 @@ export const shell: Record<string, string> = {
   "Monospace fonts installed on this computer. Choose Custom to type a CSS font list.": "ฟอนต์ความกว้างคงที่ที่มีในเครื่องนี้ เลือก \"กำหนดเอง\" ถ้าต้องการพิมพ์รายชื่อฟอนต์แบบ CSS",
   "Custom…": "กำหนดเอง…",
   "(default)": "(ค่าเริ่มต้น)",
+
+  // --- toolbar with button names
+  "Show button names in the toolbar": "แสดงชื่อปุ่มบนแถบเครื่องมือ",
+  "Turn off to show icons only (a narrower toolbar).": "ปิดเพื่อแสดงแค่ไอคอน (แถบเครื่องมือจะแคบลง)",
+  Shells: "เลือก shell",
+  Split: "แบ่งจอ",
+  Layout: "การจัดวาง",
+  MultiExec: "สั่งพร้อมกัน",
+  "SFTP panel": "แผง SFTP",
+  Macro: "อัดมาโคร",
+  "Stop macro": "หยุดอัด",
+  Find: "ค้นหา",
+  More: "เพิ่มเติม",
+  "Terminal actions": "คำสั่งของเทอร์มินัล",
+  Smaller: "ตัวเล็กลง",
+  Larger: "ตัวใหญ่ขึ้น",
+
+  // --- left rail names
+  History: "ประวัติ",
+  Snippets: "Snippet",
+  Tunnels: "Tunnel",
+  Keys: "คีย์ SSH",
+  Network: "เครือข่าย",
+  "Host keys": "Host key",
 };
