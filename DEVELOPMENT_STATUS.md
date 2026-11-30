@@ -1,4 +1,4 @@
-# Development Status — NexaTerm 1.1.1 (2026-11-30)
+# Development Status — NexaTerm 1.2.0 (2026-11-30)
 
 Legend: **Done** = built and tested · **Partial** = implemented and covered by automated tests, not yet tried on real hardware or servers · **Not started** = not implemented
 
@@ -56,8 +56,10 @@ forwarding against a server, real MobaXterm/PuTTY export files, the Linux packag
 | Import MobaXterm / PuTTY | Partial (parsers tested with constructed samples) |
 | Linux build (deb/rpm/AppImage) | Partial (built and tested in CI, not yet tried on a desktop) |
 | Thai installer | Done |
-| App UI in Thai | Not started (the app is English; the website and installer are Thai/English) |
-| RDP, VNC, embedded X server, master password, IP / port scanner, Wake-on-LAN, built-in TFTP/FTP/HTTP servers, detachable tabs, bundled Unix tools, custom key bindings, macOS build | Not started |
+| App UI in Thai | Done (about 650 texts; a test fails when a new text has no Thai translation) |
+| RDP sessions (system Remote Desktop client, saved password handed over via Credential Manager) | Partial (credential hand-over tested on Windows; not yet tried against a real RDP server) |
+| Master password (Argon2id + AES-256-GCM for saved secrets, lock screen, auto-lock) | Done (unit and integration tests, lock screen run in the app) |
+| RDP inside a tab, VNC, embedded X server, IP / port scanner, Wake-on-LAN, built-in TFTP/FTP/HTTP servers, detachable tabs, bundled Unix tools, custom key bindings, macOS build | Not started |
 
 ## Known limitations
 
@@ -70,4 +72,4 @@ forwarding against a server, real MobaXterm/PuTTY export files, the Linux packag
 
 1. Submit to winget; grow public adoption and reapply to SignPath Foundation (or buy a certificate).
 2. Test on Windows 10 and on a Linux desktop; real serial / X11 / agent-forwarding checks.
-3. Choose the next features (RDP, Thai UI, master password, ...).
+3. Real-world checks of 1.2.0: RDP to a Windows server, the in-app update from 1.1.1, Windows 10, a PC without WebView2, real MobaXterm/PuTTY exports.

@@ -22,6 +22,15 @@ this repository by GitHub Actions after the full test suite passes.
 shows this for programs that are not code-signed yet and that few people have downloaded. The
 files are built from this repository and can be checked against `SHA256SUMS.txt`.
 
+## New in 1.2.0
+
+* **ภาษาไทย / Thai interface:** Settings > Appearance > Language (Same as system / ไทย / English).
+* **RDP sessions:** connect to Windows computers with the system's Remote Desktop client; a saved
+  password logs in automatically without being written to disk.
+* **Master password:** saved passwords and key passphrases are encrypted with it; lock screen,
+  automatic lock after idle time.
+* **Font picker** for the terminal, listing the monospace fonts installed on your computer.
+
 ## New in 1.1.1
 
 * **Server monitor** in the status bar: CPU, memory, disk, network and uptime of the Linux server
@@ -54,6 +63,6 @@ portable mode, backup / restore.
 
 ## Not included yet
 
-RDP, VNC, a built-in X server, master password.
+RDP inside a NexaTerm tab (RDP opens in the system client for now), VNC, a built-in X server.
 
 Full history: [CHANGELOG.md](https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md)

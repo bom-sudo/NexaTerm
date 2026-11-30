@@ -17,7 +17,7 @@
   <a href="https://github.com/bom-sudo/NexaTerm/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/bom-sudo/NexaTerm/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Platform: Windows 10/11 x64, Linux x64" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux%20x64-0b1930">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-35bdf2">
-  <img alt="Version 1.1.1" src="https://img.shields.io/badge/version-1.1.1-477bff">
+  <img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-477bff">
   <img alt="Built with Tauri 2 and Rust" src="https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-142a49">
 </p>
 
@@ -70,8 +70,9 @@ server that ships with the source (`cargo run --example mock_sshd`), which is wh
 Also: Telnet and Serial sessions, X11 forwarding, 2FA logins, agent forwarding, SFTP folder
 transfer and permissions, an SFTP side panel, MobaXterm/PuTTY import, output highlighting, macros,
 a server resource monitor in the status bar (CPU, RAM, disk, network, uptime of Linux servers) and
-Check for updates (see [CHANGELOG.md](CHANGELOG.md)). Not yet implemented: RDP, VNC, an embedded
-X server and a master password. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+Check for updates, a Thai user interface, RDP sessions (opened in the system's Remote Desktop client)
+and a master password that encrypts saved passwords (see [CHANGELOG.md](CHANGELOG.md)). Not yet
+implemented: RDP inside a NexaTerm tab, VNC and an embedded X server. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ## Install
 

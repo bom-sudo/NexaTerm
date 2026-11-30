@@ -19,7 +19,7 @@ const translations = {
     nav_menu: "เมนู",
 
     // Hero
-    hero_eyebrow: 'NexaTerm 1.1.1 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span> Windows 10/11 และ Linux',
+    hero_eyebrow: 'NexaTerm 1.2.0 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span> Windows 10/11 และ Linux',
     hero_title: 'หนึ่งพื้นที่ทำงาน<br><span class="grad">ครบทุกการเชื่อมต่อระยะไกล</span>',
     hero_lead: "เทอร์มินัล, SSH, SFTP, SSH tunnel และเครื่องมือตรวจสอบเครือข่ายสำหรับผู้ดูแลระบบ รวมอยู่ในโปรแกรมเดียวบน Windows ไม่ต้องสมัครบัญชี ไม่มีรุ่นเสียเงิน และไม่ส่งข้อมูลการใช้งานออกจากเครื่อง",
     hero_cta_download: "ดาวน์โหลดสำหรับ Windows",
@@ -64,7 +64,7 @@ const translations = {
     feat4_t3: "เปิด-ปิดได้ในหน้า Settings และทุกช่องที่แบ่งหน้าจอมีปุ่มปิด (x) แยกอิสระ",
 
     feat5_title: "กดตรวจสอบเวอร์ชันและอัปเดตในตัว (Check for Updates)",
-    feat5_desc: 'เช็กเวอร์ชันใหม่ได้ง่ายจาก 2 จุด: คลิกเลขเวอร์ชัน <code>NexaTerm 1.1.1</code> ที่มุมขวาล่างของแถบสถานะ หรือกดปุ่ม <code>Check for updates</code> ในหน้า Settings โปรแกรมจะตรวจสอบ GitHub Releases เฉพาะตอนที่คุณกดเท่านั้น',
+    feat5_desc: 'เช็กเวอร์ชันใหม่ได้ง่ายจาก 2 จุด: คลิกเลขเวอร์ชัน <code>NexaTerm 1.2.0</code> ที่มุมขวาล่างของแถบสถานะ หรือกดปุ่ม <code>Check for updates</code> ในหน้า Settings โปรแกรมจะตรวจสอบ GitHub Releases เฉพาะตอนที่คุณกดเท่านั้น',
     feat5_t1: "ไม่มีการเช็กอัปเดตเบื้องหลังตอนเปิดโปรแกรม — เคารพความเป็นส่วนตัว 100%",
     feat5_t2: 'Windows (รุ่นติดตั้ง): โหลดตัวติดตั้ง ตรวจค่าแฮช <code>SHA-256</code> จาก <code>SHA256SUMS.txt</code> แล้วติดตั้งอัปเดตและเปิดโปรแกรมกลับมาให้เองโดยข้อมูล session และรหัสผ่านอยู่ครบ',
     feat5_t3: "รุ่นพกพา (Portable) และ Linux แสดงรุ่นล่าสุดพร้อมปุ่ม Open download page และลิงก์ What's new",
@@ -113,7 +113,7 @@ const translations = {
     guide_step4_desc: 'ระหว่างอยู่ในเทอร์มินัล SSH กดปุ่ม SFTP บนแถบเครื่องมือ ลากไฟล์จากเครื่องมาวางเพื่ออัปโหลด ดับเบิลคลิกไฟล์ข้อความเพื่อแก้แล้วบันทึกกลับ',
     guide_shot_caption: "หน้าต่างยืนยัน host key ตอนเชื่อมต่อเซิร์ฟเวอร์ครั้งแรก",
     guide_more: 'tunnel, สั่งหลายเครื่องพร้อมกัน, Serial, X11 และการตั้งค่าอื่น ๆ อยู่ใน<a href="guide.html">คู่มือฉบับเต็ม</a>',
-    guide_update_tip: 'ต้องการตรวจสอบเวอร์ชันใหม่? กดเลข <code>NexaTerm 1.1.1</code> ที่มุมขวาล่างของแถบสถานะ หรือไปที่ <code>Settings → Check for updates</code> (ดูวิธีใน <a href="guide.html#update">คู่มืออัปเดตโปรแกรม</a>)',
+    guide_update_tip: 'ต้องการตรวจสอบเวอร์ชันใหม่? กดเลข <code>NexaTerm 1.2.0</code> ที่มุมขวาล่างของแถบสถานะ หรือไปที่ <code>Settings → Check for updates</code> (ดูวิธีใน <a href="guide.html#update">คู่มืออัปเดตโปรแกรม</a>)',
 
     // Gallery (19 screens)
     gal_kicker: "ภาพหน้าจอโปรแกรมทั้งหมด",
@@ -124,7 +124,7 @@ const translations = {
     gal_filter_files: "ไฟล์ & เครือข่าย",
     gal_filter_tools: "สคริปต์ & ธีม",
     gal_filter_sec: "ตั้งค่า, อัปเดต & ความปลอดภัย",
-    gal_tag_preview: "Preview · main",
+    gal_tag_preview: "ใหม่ใน 1.2",
     gal_ws_title: "พื้นที่ทำงานแบ่งหน้าจอ",
     gal_ws_desc: "เปิด PowerShell และ SSH คู่กันในแท็บเดียว พร้อมจัดโฟลเดอร์ session และปุ่มปิดแต่ละช่อง",
     gal_ws_cap: "พื้นที่ทำงานหลัก: PowerShell คู่กับ SSH พร้อมแถบ session ซ้ายมือ",
@@ -178,10 +178,10 @@ const translations = {
     gal_settings_cap: "หน้าจอ Settings: เปลี่ยนภาษา ไทย/English, เลือกฟอนต์, ธีม และตั้งค่าเทอร์มินัล",
     gal_rdp_title: "RDP Session",
     gal_rdp_desc: "กำหนดหน้าจอ, แชร์คลิปบอร์ด/ไดรฟ์ แล้วเปิดผ่าน Remote Desktop (mstsc / FreeRDP)",
-    gal_rdp_cap: "หน้าต่างตั้งค่า RDP เปิดใช้งานผ่าน Remote Desktop ของระบบ (พรีวิวรุ่นถัดไปบน main)",
+    gal_rdp_cap: "หน้าต่างตั้งค่า RDP เปิดใช้งานผ่าน Remote Desktop ของระบบ",
     gal_lock_title: "Master Password Lock",
     gal_lock_desc: "ตั้งรหัสผ่านหลักเพื่อเข้ารหัสและล็อกหน้าจอโปรแกรมเมื่อไม่ใช้งาน",
-    gal_lock_cap: "หน้าจอล็อกโปรแกรมด้วย Master Password (พรีวิวกำลังพัฒนา)",
+    gal_lock_cap: "หน้าจอล็อกโปรแกรมด้วย Master Password",
 
     // Shortcuts
     sc_kicker: "คีย์ลัด",
@@ -215,7 +215,7 @@ const translations = {
 
     // Downloads
     dl_kicker: "ดาวน์โหลด",
-    dl_heading: "ดาวน์โหลด NexaTerm 1.1.1",
+    dl_heading: "ดาวน์โหลด NexaTerm 1.2.0",
     dl_sub: "ฟรีทุกฟังก์ชัน ไม่ต้องสมัครบัญชี ใช้ได้กับ Windows 10 / 11 และ Linux (64 บิต)",
     dl_badge_rec: "แนะนำ",
     dl_web_title: "ตัวติดตั้งสำหรับ Windows",
@@ -255,7 +255,7 @@ const translations = {
     faq_q5: "ย้ายรุ่นพกพาไปเครื่องอื่น รหัสผ่านไปด้วยไหม",
     faq_a5: 'ไม่ไป เพราะรหัสผ่านเก็บใน Windows Credential Manager ของผู้ใช้แต่ละคน Session, โฟลเดอร์, การตั้งค่าและ known hosts ย้ายไปพร้อมโฟลเดอร์ <code>portable-data\\</code> แต่โปรแกรมจะถามรหัสผ่านใหม่บนเครื่องใหม่',
     faq_q6: "รองรับ Telnet, Serial, X11, RDP หรือ VNC ไหม",
-    faq_a6: 'ตั้งแต่รุ่น 1.1.1 รองรับ <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (ไปยัง VcXsrv/Xming/X410 หรือ <code>$DISPLAY</code> บน Linux), 2FA, SSH agent forwarding, คีย์ <code>.ppk</code>, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros, แถบสถานะแสดง CPU/RAM/Disk ของเซิร์ฟเวอร์ และปุ่ม Check for updates แล้ว ส่วนในรุ่น 1.1.1 ยังไม่รวม VNC และ X server ในตัว (RDP และหน้าจอล็อก Master Password อยู่ในพรีวิวบน <code>main</code>) ดูรายละเอียดใน <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>',
+    faq_a6: 'ตั้งแต่รุ่น 1.2 รองรับ <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (ไปยัง VcXsrv/Xming/X410 หรือ <code>$DISPLAY</code> บน Linux), 2FA, SSH agent forwarding, คีย์ <code>.ppk</code>, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros, แถบสถานะแสดง CPU/RAM/Disk ของเซิร์ฟเวอร์ ปุ่ม Check for updates, RDP (เปิดผ่าน Remote Desktop ของระบบ) และ Master Password แล้ว ส่วนที่ยังไม่รองรับคือ VNC และ X server ในตัว ดูรายละเอียดใน <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>',
     faq_q7: "เกี่ยวข้องกับโปรแกรมเชิงพาณิชย์ตัวอื่นไหม",
     faq_a7: "ไม่เกี่ยวข้อง NexaTerm เป็นโปรเจกต์อิสระที่เขียนขึ้นใหม่ทั้งหมดด้วย Rust และ TypeScript ไม่มีโค้ดหรือไฟล์ภาพจากโปรแกรมอื่น",
 
@@ -300,7 +300,7 @@ const translations = {
     nav_menu: "Menu",
 
     // Hero
-    hero_eyebrow: 'NexaTerm 1.1.1 <span>·</span> Free &amp; Open Source (MIT) <span>·</span> Windows 10/11 and Linux',
+    hero_eyebrow: 'NexaTerm 1.2.0 <span>·</span> Free &amp; Open Source (MIT) <span>·</span> Windows 10/11 and Linux',
     hero_title: 'One Workspace.<br><span class="grad">Every Remote Connection.</span>',
     hero_lead: "A tabbed terminal, SSH client, SFTP file manager, SSH tunnels, and network tools for system administrators, in one Windows desktop app. No account required, no paid tier, and zero telemetry.",
     hero_cta_download: "Download for Windows",
@@ -345,7 +345,7 @@ const translations = {
     feat4_t3: "Toggleable in Settings; every split pane also has its own close (x) button",
 
     feat5_title: "Click-to-Check Version & Verified In-App Updates",
-    feat5_desc: 'Check for a new release from two places: click the version label <code>NexaTerm 1.1.1</code> at the bottom-right corner of the status bar, or click <code>Check for updates</code> in Settings. Connects to GitHub Releases only when you click.',
+    feat5_desc: 'Check for a new release from two places: click the version label <code>NexaTerm 1.2.0</code> at the bottom-right corner of the status bar, or click <code>Check for updates</code> in Settings. Connects to GitHub Releases only when you click.',
     feat5_t1: "Zero background checks on startup — full user control and privacy",
     feat5_t2: 'Windows Installer builds download the new installer, verify its <code>SHA-256</code> hash against <code>SHA256SUMS.txt</code>, and update & relaunch while keeping all sessions and credentials intact',
     feat5_t3: "Portable and Linux builds show the latest release version with quick links to Open download page and What's new",
@@ -394,7 +394,7 @@ const translations = {
     guide_step4_desc: 'From an SSH terminal, click SFTP on the toolbar. Drag files in to upload; double-click a text file to edit it and save it back.',
     guide_shot_caption: "The host key check on the first connection to a server",
     guide_more: 'Tunnels, running a command on many servers, serial ports, X11 and every setting are covered in the <a href="guide.html">full guide</a> (Thai).',
-    guide_update_tip: 'Want to check for newer releases? Click <code>NexaTerm 1.1.1</code> at the bottom-right corner of the status bar or open <code>Settings → Check for updates</code> (<a href="guide.html#update">update guide</a>).',
+    guide_update_tip: 'Want to check for newer releases? Click <code>NexaTerm 1.2.0</code> at the bottom-right corner of the status bar or open <code>Settings → Check for updates</code> (<a href="guide.html#update">update guide</a>).',
 
     // Gallery (19 screens)
     gal_kicker: "All Application Screenshots",
@@ -405,7 +405,7 @@ const translations = {
     gal_filter_files: "Files & Networking",
     gal_filter_tools: "Automation & Themes",
     gal_filter_sec: "Settings, Updates & Security",
-    gal_tag_preview: "Preview · main",
+    gal_tag_preview: "New in 1.2",
     gal_ws_title: "Split Terminal Workspace",
     gal_ws_desc: "Run PowerShell and SSH side-by-side in one tab with organized session folders and per-pane close buttons.",
     gal_ws_cap: "Main workspace: PowerShell alongside SSH with the saved sessions sidebar",
@@ -459,10 +459,10 @@ const translations = {
     gal_settings_cap: "Settings screen with language switcher, font picker preview, and customization options",
     gal_rdp_title: "RDP Session",
     gal_rdp_desc: "Configure display resolution, clipboard/drive sharing and launch Windows mstsc or FreeRDP.",
-    gal_rdp_cap: "RDP session configuration dialog (preview on main branch)",
+    gal_rdp_cap: "RDP session settings; the session opens in the system's Remote Desktop client",
     gal_lock_title: "Master Password Lock",
     gal_lock_desc: "Protect saved sessions and credentials behind an unlockable Master Password screen.",
-    gal_lock_cap: "Master Password lock screen (upcoming feature preview)",
+    gal_lock_cap: "Master Password lock screen",
 
     // Shortcuts
     sc_kicker: "Shortcuts",
@@ -496,7 +496,7 @@ const translations = {
 
     // Downloads
     dl_kicker: "Download",
-    dl_heading: "Download NexaTerm 1.1.1",
+    dl_heading: "Download NexaTerm 1.2.0",
     dl_sub: "Every feature free, no account. For Windows 10 / 11 and Linux (64-bit).",
     dl_badge_rec: "Recommended",
     dl_web_title: "Windows installer",
@@ -536,7 +536,7 @@ const translations = {
     faq_q5: "If I move the portable edition to another PC, do passwords follow?",
     faq_a5: 'No, because passwords are saved in the Windows Credential Manager of each individual user. Sessions, folders, and settings migrate with <code>portable-data\\</code>, but you will be prompted for passwords on the new PC.',
     faq_q6: "Does it support Telnet, Serial, X11, RDP, or VNC?",
-    faq_a6: 'Since version 1.1.1 NexaTerm supports <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (via VcXsrv/Xming/X410 or Linux <code>$DISPLAY</code>), multi-prompt 2FA, SSH agent forwarding, <code>.ppk</code> keys, SFTP folder transfer + side panel, MobaXterm/PuTTY import, Macros, a status-bar monitor showing server CPU, RAM and disk, and in-app Check for updates. Still excluded from 1.1.1: VNC and a built-in X server (RDP and Master Password lock are currently in preview on <code>main</code>). See <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>',
+    faq_a6: 'Since version 1.2 NexaTerm supports <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (via VcXsrv/Xming/X410 or Linux <code>$DISPLAY</code>), multi-prompt 2FA, SSH agent forwarding, <code>.ppk</code> keys, SFTP folder transfer + side panel, MobaXterm/PuTTY import, Macros, a status-bar monitor showing server CPU, RAM and disk, in-app Check for updates, RDP (opened in the Remote Desktop client of the system) and a master password. Not supported yet: VNC and a built-in X server. See <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>',
     faq_q7: "Is it affiliated with commercial tools?",
     faq_a7: "No. NexaTerm is an independent clean-room project written from scratch with Rust and TypeScript. It contains zero code or assets from other commercial software.",
 

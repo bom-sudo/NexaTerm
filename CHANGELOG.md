@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 — 2026-11-30
+
+### Added
+- Thai user interface. Settings > Appearance > Language: Same as system / ไทย / English; switches immediately. About 650 texts, including the messages shown for connection, SFTP and other errors.
+- RDP sessions. New session > RDP opens the computer in the system's Remote Desktop client (Remote Desktop Connection on Windows, FreeRDP on Linux) with screen size or full screen, shared clipboard and drives, all monitors and /admin. A saved password logs in automatically; it is handed over through Windows Credential Manager for the current sign-in only, never written to a file or a command line.
+- Master password (Settings > Security). Saved passwords and key passphrases are encrypted (Argon2id, AES-256-GCM) before they reach Credential Manager or the keyring. Lock screen at start-up, Lock now, automatic lock after idle time, change, turn off, and a reset for a forgotten password (deletes the saved passwords, keeps sessions).
+- Terminal font is chosen from a list of the monospace fonts installed on the computer, with a preview.
+
+### Fixed
+- An empty terminal font setting no longer leaves the terminal without a font.
+
 ## 1.1.1 — 2026-11-28
 
 ### Added

@@ -131,6 +131,28 @@ shows the final command and the target terminal before anything is sent.
 Ping, traceroute, DNS, reverse DNS, TCP port test, local interfaces and public IP. Each runs on
 demand, can be cancelled, and targets one host at a time.
 
+## Language
+
+Settings, Appearance, *Language*: *Same as system*, *ไทย* (Thai) or *English*. The change applies at once.
+
+## RDP (Remote Desktop)
+
+New session, **RDP**: host, port (3389), user name (`DOMAIN\user` or `user@domain` for domain
+accounts) and, optionally, the password. Choose a window size or full screen, and whether to share
+the clipboard, this PC's drives, all monitors, or to use the administrative session (`/admin`).
+Double-click the session: it opens in Remote Desktop Connection (Windows) or FreeRDP (Linux, install
+`freerdp3-x11` or `freerdp2-x11`). A saved password signs in automatically; NexaTerm hands it to
+Remote Desktop through Windows Credential Manager for the current sign-in only.
+
+## Master password
+
+Settings, Security, *Master password*, *Set master password*. Saved passwords and key passphrases are
+then encrypted with it before they are stored in Credential Manager / the keyring. NexaTerm asks for
+the master password when it starts, when you choose *Lock now*, and after the idle time set in *Lock
+automatically when idle* (open connections keep running while locked). *Change* and *Turn off* ask
+for the current master password. If you forget it, *Forgot the master password?* on the lock screen
+deletes the saved passwords (they cannot be decrypted without it); sessions and settings stay.
+
 ## Server monitor
 
 While an SSH pane connected to a Linux server is active, the status bar shows the server's CPU
