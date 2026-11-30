@@ -498,34 +498,43 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">
-          <span data-i18n-html="hero_eyebrow">NexaTerm 1.2.0 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span>
-            Windows 10/11 และ Linux</span>
-        </p>
-        <div class="hero-rule" aria-hidden="true"></div>
-        <h1 data-i18n-html="hero_title"><span class="l"><span class="li">หนึ่งพื้นที่ทำงาน</span></span><span
-            class="l"><span class="li grad">ครบทุกการเชื่อมต่อระยะไกล</span></span></h1>
-        <p class="lead" data-i18n="hero_lead">
-          เทอร์มินัล, SSH, SFTP, SSH tunnel และเครื่องมือตรวจสอบเครือข่ายสำหรับผู้ดูแลระบบ รวมอยู่ในโปรแกรมเดียวบน
-          Windows
-          ไม่ต้องสมัครบัญชี ไม่มีรุ่นเสียเงิน และไม่ส่งข้อมูลการใช้งานออกจากเครื่อง
-        </p>
-        <div class="cta">
-          <a class="btn btn-hero" href="downloads/NexaTerm-Setup-x64-web.exe" download>
-            <span data-i18n="hero_cta_download">ดาวน์โหลดสำหรับ Windows</span>
-          </a>
-          <a class="hero-discover" href="#features">
-            <span data-i18n="hero_cta_guide">ดูความสามารถทั้งหมด</span>
-            <svg class="arrow" viewBox="0 0 11 12.6" fill="none" stroke="currentColor" stroke-width="1.45"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5.5 .4V12M1 7.5L5.5 12L10 7.5" />
-            </svg>
-          </a>
+      <div class="hero-stage">
+        <div class="wrap hero-copy">
+          <p class="eyebrow">
+            <span data-i18n-html="hero_eyebrow">NexaTerm 1.2.0 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span>
+              Windows 10/11 และ Linux</span>
+          </p>
+          <div class="hero-rule" aria-hidden="true"></div>
+          <h1 data-i18n-html="hero_title"><span class="l"><span class="li">หนึ่งพื้นที่ทำงาน</span></span><span
+              class="l"><span class="li grad">ครบทุกการเชื่อมต่อระยะไกล</span></span></h1>
+          <p class="lead" data-i18n="hero_lead">
+            เทอร์มินัล, SSH, SFTP, SSH tunnel และเครื่องมือตรวจสอบเครือข่ายสำหรับผู้ดูแลระบบ รวมอยู่ในโปรแกรมเดียวบน
+            Windows
+            ไม่ต้องสมัครบัญชี ไม่มีรุ่นเสียเงิน และไม่ส่งข้อมูลการใช้งานออกจากเครื่อง
+          </p>
+          <div class="cta">
+            <a class="btn btn-hero" href="downloads/NexaTerm-Setup-x64-web.exe" download>
+              <span data-i18n="hero_cta_download">ดาวน์โหลดสำหรับ Windows</span>
+            </a>
+            <a class="hero-discover" href="#features">
+              <span data-i18n="hero_cta_guide">ดูความสามารถทั้งหมด</span>
+              <svg class="arrow" viewBox="0 0 11 12.6" fill="none" stroke="currentColor" stroke-width="1.45"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5.5 .4V12M1 7.5L5.5 12L10 7.5" />
+              </svg>
+            </a>
+          </div>
+          <p class="hero-note" data-i18n="hero_note">ติดตั้งแบบรายผู้ใช้ ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ
+            หรือใช้รุ่นพกพาที่ไม่ต้องติดตั้งเลย</p>
         </div>
-        <p class="hero-note" data-i18n="hero_note">ติดตั้งแบบรายผู้ใช้ ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ
-          หรือใช้รุ่นพกพาที่ไม่ต้องติดตั้งเลย</p>
 
+        <div class="hero-field" aria-hidden="true">
+          <video class="hero-waves" autoplay muted loop playsinline preload="auto"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261005_182549_18378239-da8f-48a7-9666-d6e0a6a88561.mp4"></video>
+        </div>
+      </div>
+
+      <div class="wrap hero-preview">
         <figure class="shot shot-hero">
           <button class="shot-btn" type="button" data-full="images/workspace.png" data-cap-key="shot_hero_cap"
             data-caption="PowerShell บนเครื่อง (ซ้าย) และ SSH ไปยังเซิร์ฟเวอร์ (ขวา) ในแท็บเดียว พร้อมรายการ session ที่จัดเป็นโฟลเดอร์">
@@ -1485,14 +1494,20 @@
   <script src="i18n.js"></script>
 
   <script>
-    // Hero entrance choreography (runs once after fonts ready, respects reduced motion)
+    // Hero entrance choreography (runs once after fonts and wave video ready, capped at 900ms)
     document.addEventListener('DOMContentLoaded', async () => {
       const root = document.documentElement;
       if (!root.classList.contains('intro')) return;
+      const vid = document.querySelector('.hero-waves');
+      const waitVid = vid && vid.readyState < 2
+        ? new Promise((res) => {
+            vid.addEventListener('loadeddata', res, { once: true });
+            vid.addEventListener('error', res, { once: true });
+          })
+        : Promise.resolve();
+      const waitFonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
       try {
-        if (document.fonts && document.fonts.ready) {
-          await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))]);
-        }
+        await Promise.race([Promise.all([waitFonts, waitVid]), new Promise((r) => setTimeout(r, 900))]);
       } catch (e) {}
 
       const quint = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -1513,6 +1528,7 @@
       anim(document.querySelector('.hero .hero-discover'), [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 840, easing: quint });
       anim(document.querySelector('.hero .hero-discover .arrow'), [{ transform: 'translateY(-5px)' }, { transform: 'none' }], { duration: 780, delay: 920, easing: expo });
       anim(document.querySelector('.hero .hero-note'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 750, delay: 880, easing: quint });
+      anim(document.querySelector('.hero .hero-field'), [{ opacity: 0 }, { opacity: 1 }], { duration: 1100, delay: 300, easing: quint });
       anim(document.querySelector('.hero .shot-hero'), [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 950, delay: 920, easing: expo });
 
       Promise.all(anims.map((a) => a.finished)).finally(() => {
@@ -1525,7 +1541,7 @@
     // Lightbox for screenshots
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
-    const lbCap = domenementById('lightbox-cap');
+    const lbCap = document.getElementById('lightbox-cap');
     document.querySelectorAll('.shot-btn').forEach((b) => {
       b.addEventListener('click', () => {
         const lang = document.documentElement.lang || 'th';
