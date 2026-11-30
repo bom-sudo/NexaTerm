@@ -17,6 +17,7 @@ pub mod state;
 pub mod terminal;
 pub mod tunnels;
 pub mod updater;
+pub mod vault;
 pub mod x11;
 
 use std::sync::Arc;
@@ -82,6 +83,13 @@ pub fn run() {
             app::app_info,
             app::settings_get,
             app::settings_set,
+            app::vault_status,
+            app::vault_enable,
+            app::vault_unlock,
+            app::vault_lock,
+            app::vault_change,
+            app::vault_disable,
+            app::vault_reset,
             app::db_backup,
             app::db_restore,
             app::history_list,

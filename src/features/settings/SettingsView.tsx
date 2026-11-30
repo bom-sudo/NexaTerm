@@ -10,6 +10,9 @@ import { Button, confirmDialog } from "../../components/ui";
 import { openUpdateDialog } from "../update/UpdateDialog";
 import type { AppInfo } from "../../types";
 import { secretStoreShort } from "../../utils/platform";
+import { useVault } from "../../store/vault";
+import { MasterPasswordControl, masterPasswordHint } from "../vault/MasterPasswordDialogs";
+import { FontPicker } from "./FontPicker";
 import { useT } from "../../i18n";
 
 interface Row {
@@ -24,6 +27,7 @@ export function SettingsView() {
   const { settings, set } = useSettings();
   const shells = useSessions((s) => s.shells);
   const t = useT();
+  const vaultEnabled = useVault((s) => s.enabled);
   const [q, setQ] = useState("");
   const [info, setInfo] = useState<AppInfo | null>(null);
   useEffect(() => {
@@ -46,7 +50,7 @@ export function SettingsView() {
     { section: "Appearance", label: t("Language"), control: sel("language", [["system", t("Same as system")], ["th", "ไทย"], ["en", "English"]]) },
     { section: "Appearance", label: t("Application theme"), control: sel("theme", [["dark", t("Dark (default)")], ["light", t("Light")]]) },
     { section: "Appearance", label: t("Terminal color theme"), control: sel("terminalTheme", Object.entries(TERMINAL_THEMES).map(([k, v]) => [k, v.name])) },
-    { section: "Terminal", label: t("Font family"), hint: t("Any installed monospace font, CSS syntax."), control: <input className="field !w-80 font-mono" value={settings.fontFamily} onChange={(e) => set("fontFamily", e.target.value)} /> },
+    { section: "Terminal", label: t("Font family"), hint: t("Monospace fonts installed on this computer. Choose Custom to type a CSS font list."), control: <FontPicker value={settings.fontFamily} onChange={(v) => set("fontFamily", v)} /> },
     { section: "Terminal", label: t("Font size"), hint: "Ctrl+Plus / Ctrl+Minus / Ctrl+0", control: num("fontSize", 8, 32) },
     { section: "Terminal", label: t("Line height"), control: num("lineHeight", 1, 2, 0.05) },
     { section: "Terminal", label: t("Cursor style"), control: sel("cursorStyle", [["block", t("Block")], ["bar", t("Bar")], ["underline", t("Underline")]]) },
@@ -60,6 +64,25 @@ export function SettingsView() {
     { section: "Terminal", label: t("Send Ctrl+W / Ctrl+T to the shell"), hint: t("When on, use Ctrl+Shift+W / Ctrl+Shift+T for tabs while a terminal has focus (bash uses Ctrl+W to delete a word)."), control: chk("shellKeysPassThrough") },
     { section: "Local shells", label: t("Default shell"), control: sel("defaultShellId", shells.map((s) => [s.id, s.name])) },
     { section: "Connections", label: t("Confirm before closing connected SSH tabs"), control: chk("confirmCloseConnected") },
+    { section: "Security", label: t("Master password"), hint: masterPasswordHint(vaultEnabled), control: <MasterPasswordControl /> },
+    ...(vaultEnabled
+      ? [
+          {
+            section: "Security",
+            label: t("Lock automatically when idle"),
+            hint: t("NexaTerm asks for the master password again after this time without keyboard or mouse use. Open connections keep running."),
+            control: (
+              <select className="field !w-64" value={settings.autoLockMinutes} onChange={(e) => set("autoLockMinutes", Number(e.target.value))}>
+                <option value={0}>{t("Never")}</option>
+                {[5, 15, 30].map((n) => (
+                  <option key={n} value={n}>{t("After {n} minutes", { n })}</option>
+                ))}
+                <option value={60}>{t("After 1 hour")}</option>
+              </select>
+            ),
+          },
+        ]
+      : []),
     {
       section: "Data",
       label: t("Back up database"),

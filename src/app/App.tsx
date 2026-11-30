@@ -15,6 +15,8 @@ import { installShortcuts, registerShortcutHandlers } from "./shortcuts";
 import { newLocalTerminal, newSessionDialog } from "./actions";
 import { Onboarding } from "./Onboarding";
 import { installKbdPromptListener } from "../features/ssh/KbdPromptDialog";
+import { installAutoLock, useVault } from "../store/vault";
+import { LockScreen } from "../features/vault/LockScreen";
 import { currentLang, useT } from "../i18n";
 
 export function App() {
@@ -24,10 +26,12 @@ export function App() {
   const multi = useWorkspace((s) => s.multiExec.enabled);
   const [fatal, setFatal] = useState<string | null>(null);
   const language = useSettings((s) => s.settings.language);
+  const vaultLoaded = useVault((s) => s.loaded);
+  const locked = useVault((s) => s.enabled && !s.unlocked);
   const t = useT();
 
   useEffect(() => {
-    Promise.all([useSettings.getState().load(), useSessions.getState().refresh(), useSessions.getState().loadShells()])
+    Promise.all([useSettings.getState().load(), useVault.getState().refresh(), useSessions.getState().refresh(), useSessions.getState().loadShells()])
       .then(async () => {
         // Dev builds only: README screenshot scenes (tree-shaken from release bundles).
         if (import.meta.env.DEV) {
@@ -41,6 +45,7 @@ export function App() {
     registerShortcutHandlers({ newSession: () => newSessionDialog(), newTerminal: () => newLocalTerminal() });
     const off = installShortcuts();
     const offPrompts = installKbdPromptListener();
+    const offAutoLock = installAutoLock();
     const noCtx = (e: MouseEvent) => {
       // Native browser context menu is never useful in the app; inputs keep it for copy/paste.
       const t = e.target as HTMLElement;
@@ -50,6 +55,7 @@ export function App() {
     return () => {
       off();
       offPrompts();
+      offAutoLock();
       window.removeEventListener("contextmenu", noCtx);
     };
   }, []);
@@ -90,7 +96,8 @@ export function App() {
       <StatusBar />
       <DialogHost />
       <Toasts />
-      {loaded && !onboarded && <Onboarding />}
+      {loaded && !onboarded && !locked && <Onboarding />}
+      {vaultLoaded && locked && <LockScreen />}
     </div>
   );
 }

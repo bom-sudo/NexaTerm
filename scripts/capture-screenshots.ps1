@@ -8,7 +8,11 @@ param(
   [string]$Out = (Join-Path (Split-Path -Parent $PSScriptRoot) "docs\images"),
   [string]$Work = "$env:TEMP\nexaterm-showcase",
   [int]$Port = 2299,
-  [string[]]$Scenes = @("workspace", "sftp", "multiexec", "tunnels", "keys", "hostkey", "light", "snippets")
+  [string[]]$Scenes = @(
+    "workspace", "sftp", "sftpdock", "multiexec", "tunnels", "keys", "hostkey", "snippets",
+    "macros", "highlight", "monitor", "twofa", "serial", "rdp", "network-tools-light",
+    "light", "settings", "update", "lock"
+  )
 )
 $ErrorActionPreference = "Stop"
 # Allow -Scenes "a,b" when called through powershell -File (arrives as one string).
@@ -45,11 +49,17 @@ try {
     Start-Sleep 1
   }
 
-  $wait = @{ workspace = 10; light = 10; sftp = 9; multiexec = 12; tunnels = 9; keys = 6; hostkey = 7; snippets = 8 }
+  $wait = @{
+    workspace = 10; light = 10; "network-tools-light" = 7; sftp = 9; sftpdock = 10; multiexec = 13;
+    tunnels = 9; keys = 6; hostkey = 7; snippets = 8; macros = 8; highlight = 8;
+    monitor = 13; twofa = 9; serial = 7; rdp = 8; settings = 7; update = 10; lock = 8
+  }
   foreach ($scene in $Scenes) {
     $env:NEXATERM_DATA_DIR = $data
     $env:NEXATERM_SHOWCASE = $scene
     $env:NEXATERM_REPO = $root
+    # Own WebView2 profile, so captures also work while the installed NexaTerm is open.
+    $env:WEBVIEW2_USER_DATA_FOLDER = "$Work\webview2"
     $app = Start-Process "$dbg\nexaterm.exe" -PassThru -NoNewWindow -RedirectStandardOutput "$Work\app-$scene.log" -RedirectStandardError "$Work\app-$scene.err"
     $w = Wait-ProcWindow @($app.Id) "NexaTerm" 60
     if (-not $w) { throw "no window for scene $scene" }
@@ -60,8 +70,9 @@ try {
     if (-not $app.WaitForExit(15000)) { $app.Kill() }
     Start-Sleep 1
   }
-} finally {
-  Remove-Item Env:NEXATERM_DATA_DIR, Env:NEXATERM_SHOWCASE, Env:NEXATERM_REPO -ErrorAction SilentlyContinue
+}
+finally {
+  Remove-Item Env:NEXATERM_DATA_DIR, Env:NEXATERM_SHOWCASE, Env:NEXATERM_REPO, Env:WEBVIEW2_USER_DATA_FOLDER -ErrorAction SilentlyContinue
   foreach ($procId in $started) {
     # stop the process tree we started (cmd -> node for vite)
     Get-CimInstance Win32_Process | Where-Object { $_.ParentProcessId -eq $procId } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }

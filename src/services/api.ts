@@ -54,7 +54,10 @@ async function call<T>(cmd: string, args?: Record<string, unknown>): Promise<T> 
   try {
     return await invoke<T>(cmd, args);
   } catch (e) {
-    throw toApiError(e);
+    const err = toApiError(e);
+    // The master password is needed again: the lock screen listens for this.
+    if (err.kind === "locked" && typeof window !== "undefined") window.dispatchEvent(new Event("nexaterm-locked"));
+    throw err;
   }
 }
 
@@ -113,6 +116,13 @@ export const api = {
   openSession: (req: { sessionId: string; cols: number; rows: number }, h: TermChannels) =>
     call<string>("terminal_open_session", { ...req, ...termChannels(h) }),
   serialPorts: () => call<PortInfo[]>("serial_ports"),
+  vaultStatus: () => call<{ enabled: boolean; unlocked: boolean }>("vault_status"),
+  vaultEnable: (password: string) => call<void>("vault_enable", { password }),
+  vaultUnlock: (password: string) => call<void>("vault_unlock", { password }),
+  vaultLock: () => call<void>("vault_lock"),
+  vaultChange: (oldPassword: string, newPassword: string) => call<void>("vault_change", { oldPassword, newPassword }),
+  vaultDisable: (password: string) => call<void>("vault_disable", { password }),
+  vaultReset: () => call<number>("vault_reset"),
   /** Opens an RDP session in the system's Remote Desktop client. */
   rdpOpen: (sessionId: string) => call<void>("rdp_open", { sessionId }),
   /** Asks GitHub for the latest release (only when the user clicks). */

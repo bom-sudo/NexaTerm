@@ -13,6 +13,8 @@ pub type PendingPrompts = Arc<Mutex<HashMap<String, tokio::sync::oneshot::Sender
 pub struct AppState {
     pub db: Db,
     pub secrets: Arc<dyn SecretStore>,
+    /// Master-password layer in front of the OS credential store (also reachable as `secrets`).
+    pub vault: Arc<crate::vault::Vault>,
     pub terminals: TerminalManager,
     pub sftp: crate::sftp::SftpManager,
     pub tunnels: crate::tunnels::TunnelManager,
@@ -37,9 +39,15 @@ impl AppState {
     }
 
     pub fn with_connection(conn: rusqlite::Connection, data_dir: PathBuf, secrets: Arc<dyn SecretStore>) -> Self {
+        let meta = crate::database::repo::get_settings(&conn)
+            .ok()
+            .and_then(|m| m.get(crate::vault::META_KEY).cloned())
+            .and_then(|v| serde_json::from_value(v).ok());
+        let vault = Arc::new(crate::vault::Vault::new(secrets, meta));
         Self {
             db: Arc::new(Mutex::new(conn)),
-            secrets,
+            secrets: vault.clone(),
+            vault,
             terminals: TerminalManager::default(),
             sftp: Default::default(),
             tunnels: Default::default(),

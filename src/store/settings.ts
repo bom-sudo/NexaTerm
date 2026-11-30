@@ -25,6 +25,8 @@ export interface Settings {
   serverMonitor: boolean;
   /** UI language: "system" follows Windows / the desktop language. */
   language: "system" | "en" | "th";
+  /** Lock after this many idle minutes when a master password is set (0 = never). */
+  autoLockMinutes: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -46,6 +48,7 @@ export const DEFAULT_SETTINGS: Settings = {
   confirmMultilinePaste: true,
   serverMonitor: true,
   language: "system",
+  autoLockMinutes: 15,
 };
 
 interface SettingsStore {

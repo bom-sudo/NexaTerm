@@ -161,6 +161,7 @@ export interface AppErrorPayload {
     | "secretRequired"
     | "sftp"
     | "cancelled"
+    | "locked"
     | "other";
   message: string;
   details: HostKeyInfo | null;

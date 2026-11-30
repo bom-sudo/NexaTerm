@@ -6,7 +6,7 @@ import { Unicode11Addon } from "@xterm/addon-unicode11";
 import { readText, writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { ChevronDown, ChevronUp, Loader2, PlugZap, RotateCw, X } from "lucide-react";
 import { api } from "../../services/api";
-import { useSettings, TERMINAL_THEMES } from "../../store/settings";
+import { DEFAULT_SETTINGS, useSettings, TERMINAL_THEMES } from "../../store/settings";
 import { useWorkspace, type Pane } from "../../store/workspace";
 import { describeError, withSshPrompts } from "../ssh/connect";
 import { terminals } from "./registry";
@@ -45,7 +45,7 @@ export function TerminalPane({ tabId, pane, active, visible }: Props) {
     const s = useSettings.getState().settings;
     const term = new Terminal({
       allowProposedApi: true,
-      fontFamily: s.fontFamily,
+      fontFamily: s.fontFamily.trim() || DEFAULT_SETTINGS.fontFamily,
       fontSize: s.fontSize,
       lineHeight: s.lineHeight,
       cursorStyle: s.cursorStyle,
@@ -287,7 +287,7 @@ export function TerminalPane({ tabId, pane, active, visible }: Props) {
   useEffect(() => {
     const t = termRef.current;
     if (!t) return;
-    t.options.fontFamily = settings.fontFamily;
+    t.options.fontFamily = settings.fontFamily.trim() || DEFAULT_SETTINGS.fontFamily;
     t.options.fontSize = settings.fontSize;
     t.options.lineHeight = settings.lineHeight;
     t.options.cursorStyle = settings.cursorStyle;

@@ -281,4 +281,32 @@ mod tests {
         assert!(!repo::get_session(&db, &s.id).unwrap().has_password);
         assert_eq!(store.get(&credentials::target(&s.id, "password")).unwrap(), None);
     }
+
+    /// With a master password, the OS credential store only ever receives ciphertext.
+    #[test]
+    fn master_password_encrypts_what_reaches_the_os_store() {
+        use std::sync::Arc;
+        let db = crate::database::open_in_memory().unwrap();
+        let os_store: Arc<dyn credentials::SecretStore> = Arc::new(credentials::MemoryStore::default());
+        let vault = crate::vault::Vault::new(os_store.clone(), None);
+        vault.enable_with_cost("my master password", &[], 256, 1).unwrap();
+        let input = SessionInput {
+            name: "a".into(),
+            protocol: "ssh".into(),
+            host: Some("h".into()),
+            port: Some(22),
+            username: Some("u".into()),
+            auth_method: Some("password".into()),
+            password: Some("TopSecret!".into()),
+            ..Default::default()
+        };
+        let s = repo::insert_session(&db, &input, None).unwrap();
+        apply_secrets(&db, &vault, &s.id, &input).unwrap();
+        let key = credentials::target(&s.id, "password");
+        let raw = os_store.get(&key).unwrap().unwrap();
+        assert!(raw.starts_with("nxv1:") && !raw.contains("TopSecret"), "OS store holds ciphertext only");
+        assert_eq!(vault.get(&key).unwrap().as_deref(), Some("TopSecret!"));
+        vault.lock();
+        assert!(matches!(vault.get(&key), Err(crate::error::AppError::Locked)));
+    }
 }

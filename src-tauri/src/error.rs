@@ -36,6 +36,9 @@ pub enum AppError {
     Sftp(String),
     #[error("Cancelled")]
     Cancelled,
+    /// The master password is set and NexaTerm is locked.
+    #[error("NexaTerm is locked. Enter the master password first.")]
+    Locked,
     #[error("{0}")]
     Other(String),
 }
@@ -70,6 +73,7 @@ impl AppError {
             AppError::SecretRequired(_) => "secretRequired",
             AppError::Sftp(_) => "sftp",
             AppError::Cancelled => "cancelled",
+            AppError::Locked => "locked",
             AppError::Other(_) => "other",
         }
     }

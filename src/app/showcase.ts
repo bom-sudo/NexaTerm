@@ -51,6 +51,9 @@ export async function runShowcase(scene: string) {
     case "light":
       useSettings.setState((s) => ({ settings: { ...s.settings, theme: "light", terminalTheme: "daylight" } }));
       return workspace();
+    case "network-tools-light":
+      useSettings.setState((s) => ({ settings: { ...s.settings, theme: "light", terminalTheme: "daylight" } }));
+      return ws.openTool("network", "Network Tools");
     case "sftp": {
       const web = useSessions.getState().sessions.find((s) => s.name === "web-01")!;
       ws.openTerminal(ssh("web-01"));
@@ -70,7 +73,7 @@ export async function runShowcase(scene: string) {
     case "tunnels": {
       ws.openTool("tunnels", "SSH Tunnels");
       const t = (await api.tunnelsList()).find((x) => x.kind === "dynamic");
-      if (t) await api.tunnelStart(t.id).catch(() => {});
+      if (t) await api.tunnelStart(t.id).catch(() => { });
       return;
     }
     case "keys":
@@ -117,10 +120,21 @@ export async function runShowcase(scene: string) {
       await wait(2500);
       return;
     }
+    case "lock": {
+      const { api } = await import("../services/api");
+      const { useVault } = await import("../store/vault");
+      await api.vaultEnable("showcase-master-password");
+      await useVault.getState().refresh();
+      await useVault.getState().lock();
+      await wait(1500);
+      return;
+    }
     case "update": {
+      ws.openTool("settings", "Settings");
+      await wait(300);
       const { openUpdateDialog } = await import("../features/update/UpdateDialog");
       void openUpdateDialog();
-      await wait(4000);
+      await wait(4500);
       return;
     }
     case "monitor": {

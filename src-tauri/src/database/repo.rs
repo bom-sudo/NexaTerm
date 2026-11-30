@@ -321,6 +321,11 @@ pub fn get_settings(conn: &Connection) -> AppResult<serde_json::Map<String, serd
     Ok(map)
 }
 
+pub fn delete_setting(conn: &Connection, key: &str) -> AppResult<()> {
+    conn.execute("DELETE FROM application_settings WHERE key = ?1", params![key])?;
+    Ok(())
+}
+
 pub fn set_setting(conn: &Connection, key: &str, value: &serde_json::Value) -> AppResult<()> {
     if key.is_empty() || key.len() > 100 {
         return Err(AppError::Validation("Invalid setting key".into()));
