@@ -1,4 +1,4 @@
-# Development Status — NexaTerm 1.2.1 (2026-11-30)
+# Development Status — NexaTerm 1.2.2 (2026-11-30)
 
 Legend: **Done** = built and tested · **Partial** = implemented and covered by automated tests, not yet tried on real hardware or servers · **Not started** = not implemented
 

@@ -1,7 +1,7 @@
 {
   "name": "nexaterm",
   "private": true,
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "NexaTerm - One Workspace. Every Remote Connection.",
   "license": "MIT",
   "type": "module",

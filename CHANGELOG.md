@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2 — 2026-11-30
+
+### Added
+- Layout menu: 2 panes side by side, 2 panes stacked, a 4-pane grid, or one more pane. New panes start empty and list local shells and saved SSH, Telnet, Serial and RDP sessions (with search, quick connect and new session), so each pane can open something different. RDP still opens in its own Remote Desktop window.
+- A pane whose session ended or failed has an "Open other…" button to open a different session in the same place.
+
 ## 1.2.1 — 2026-11-30
 
 ### Changed

@@ -19,7 +19,7 @@ const translations = {
     nav_menu: "เมนู",
 
     // Hero
-    hero_eyebrow: 'NexaTerm 1.2.1 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span> Windows 10/11 และ Linux',
+    hero_eyebrow: 'NexaTerm 1.2.2 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span> Windows 10/11 และ Linux',
     hero_title: '<span class="l"><span class="li">หนึ่งพื้นที่ทำงาน</span></span><span class="l"><span class="li grad">ครบทุกการเชื่อมต่อระยะไกล</span></span>',
     hero_lead: "เทอร์มินัล, SSH, SFTP, SSH tunnel และเครื่องมือตรวจสอบเครือข่ายสำหรับผู้ดูแลระบบ รวมอยู่ในโปรแกรมเดียวบน Windows ไม่ต้องสมัครบัญชี ไม่มีรุ่นเสียเงิน และไม่ส่งข้อมูลการใช้งานออกจากเครื่อง",
     hero_cta_download: "ดาวน์โหลดสำหรับ Windows",
@@ -64,7 +64,7 @@ const translations = {
     feat4_t3: "เปิด-ปิดได้ในหน้า Settings และทุกช่องที่แบ่งหน้าจอมีปุ่มปิด (x) แยกอิสระ",
 
     feat5_title: "ตรวจและอัปเดตเวอร์ชันในโปรแกรม",
-    feat5_desc: 'คลิกเลขเวอร์ชัน <code>NexaTerm 1.2.1</code> ที่มุมขวาล่าง หรือกด <code>Check for updates</code> ในหน้า Settings เพื่อตรวจรุ่นล่าสุดจาก GitHub',
+    feat5_desc: 'คลิกเลขเวอร์ชัน <code>NexaTerm 1.2.2</code> ที่มุมขวาล่าง หรือกด <code>Check for updates</code> ในหน้า Settings เพื่อตรวจรุ่นล่าสุดจาก GitHub',
     feat5_t1: "เช็กเฉพาะตอนกด ไม่เชื่อมต่อเบื้องหลังตอนเปิดโปรแกรม",
     feat5_t2: 'Windows (รุ่นติดตั้ง): โหลดตัวติดตั้ง ตรวจค่าแฮช <code>SHA-256</code> จาก <code>SHA256SUMS.txt</code> แล้วติดตั้งอัปเดตและเปิดโปรแกรมกลับมาให้เองโดยข้อมูล session และรหัสผ่านอยู่ครบ',
     feat5_t3: "รุ่นพกพา (Portable) และ Linux แสดงรุ่นล่าสุดพร้อมปุ่ม Open download page และลิงก์ What's new",
@@ -113,7 +113,7 @@ const translations = {
     guide_step4_desc: 'ระหว่างอยู่ในเทอร์มินัล SSH กดปุ่ม SFTP บนแถบเครื่องมือ ลากไฟล์จากเครื่องมาวางเพื่ออัปโหลด ดับเบิลคลิกไฟล์ข้อความเพื่อแก้แล้วบันทึกกลับ',
     guide_shot_caption: "หน้าต่างยืนยัน host key ตอนเชื่อมต่อเซิร์ฟเวอร์ครั้งแรก",
     guide_more: 'tunnel, สั่งหลายเครื่องพร้อมกัน, Serial, X11 และการตั้งค่าอื่น ๆ อยู่ใน<a href="guide.html">คู่มือฉบับเต็ม</a>',
-    guide_update_tip: 'ต้องการตรวจสอบเวอร์ชันใหม่? กดเลข <code>NexaTerm 1.2.1</code> ที่มุมขวาล่างของแถบสถานะ หรือไปที่ <code>Settings → Check for updates</code> (ดูวิธีใน <a href="guide.html#update">คู่มืออัปเดตโปรแกรม</a>)',
+    guide_update_tip: 'ต้องการตรวจสอบเวอร์ชันใหม่? กดเลข <code>NexaTerm 1.2.2</code> ที่มุมขวาล่างของแถบสถานะ หรือไปที่ <code>Settings → Check for updates</code> (ดูวิธีใน <a href="guide.html#update">คู่มืออัปเดตโปรแกรม</a>)',
 
     // More screens
     gal_kicker: "หน้าจออื่น ๆ",
@@ -178,7 +178,7 @@ const translations = {
 
     // Downloads
     dl_kicker: "ดาวน์โหลด",
-    dl_heading: "ดาวน์โหลด NexaTerm 1.2.1",
+    dl_heading: "ดาวน์โหลด NexaTerm 1.2.2",
     dl_sub: "ฟรีทุกฟังก์ชัน ไม่ต้องสมัครบัญชี ใช้ได้กับ Windows 10 / 11 และ Linux (64 บิต)",
     dl_badge_rec: "แนะนำ",
     dl_web_title: "ตัวติดตั้งสำหรับ Windows",
@@ -263,7 +263,7 @@ const translations = {
     nav_menu: "Menu",
 
     // Hero
-    hero_eyebrow: 'NexaTerm 1.2.1 <span>·</span> Free &amp; Open Source (MIT) <span>·</span> Windows 10/11 and Linux',
+    hero_eyebrow: 'NexaTerm 1.2.2 <span>·</span> Free &amp; Open Source (MIT) <span>·</span> Windows 10/11 and Linux',
     hero_title: '<span class="l"><span class="li">One Workspace.</span></span><span class="l"><span class="li grad">Every Remote Connection.</span></span>',
     hero_lead: "A tabbed terminal, SSH client, SFTP file manager, SSH tunnels, and network tools for system administrators, in one Windows desktop app. No account required, no paid tier, and zero telemetry.",
     hero_cta_download: "Download for Windows",
@@ -308,7 +308,7 @@ const translations = {
     feat4_t3: "Toggleable in Settings; every split pane also has its own close (x) button",
 
     feat5_title: "Check for updates in the app",
-    feat5_desc: 'Click <code>NexaTerm 1.2.1</code> in the bottom-right corner or <code>Check for updates</code> in Settings to check GitHub Releases.',
+    feat5_desc: 'Click <code>NexaTerm 1.2.2</code> in the bottom-right corner or <code>Check for updates</code> in Settings to check GitHub Releases.',
     feat5_t1: "Checks only when clicked; nothing connects in the background on startup",
     feat5_t2: 'Windows Installer builds download the new installer, verify its <code>SHA-256</code> hash against <code>SHA256SUMS.txt</code>, and update & relaunch while keeping all sessions and credentials intact',
     feat5_t3: "Portable and Linux builds show the latest release version with quick links to Open download page and What's new",
@@ -357,7 +357,7 @@ const translations = {
     guide_step4_desc: 'From an SSH terminal, click SFTP on the toolbar. Drag files in to upload; double-click a text file to edit it and save it back.',
     guide_shot_caption: "The host key check on the first connection to a server",
     guide_more: 'Tunnels, running a command on many servers, serial ports, X11 and every setting are covered in the <a href="guide-en.html">full guide</a>.',
-    guide_update_tip: 'Want to check for newer releases? Click <code>NexaTerm 1.2.1</code> at the bottom-right corner of the status bar or open <code>Settings → Check for updates</code> (<a href="guide-en.html#update">update guide</a>).',
+    guide_update_tip: 'Want to check for newer releases? Click <code>NexaTerm 1.2.2</code> at the bottom-right corner of the status bar or open <code>Settings → Check for updates</code> (<a href="guide-en.html#update">update guide</a>).',
 
     // More screens
     gal_kicker: "More screens",
@@ -422,7 +422,7 @@ const translations = {
 
     // Downloads
     dl_kicker: "Download",
-    dl_heading: "Download NexaTerm 1.2.1",
+    dl_heading: "Download NexaTerm 1.2.2",
     dl_sub: "Every feature free, no account. For Windows 10 / 11 and Linux (64-bit).",
     dl_badge_rec: "Recommended",
     dl_web_title: "Windows installer",

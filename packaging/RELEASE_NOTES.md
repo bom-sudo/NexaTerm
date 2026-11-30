@@ -22,6 +22,12 @@ this repository by GitHub Actions after the full test suite passes.
 shows this for programs that are not code-signed yet and that few people have downloaded. The
 files are built from this repository and can be checked against `SHA256SUMS.txt`.
 
+## New in 1.2.2
+
+* **Each pane opens its own connection:** Layout > 4-pane grid (or 2 side by side / stacked) adds
+  empty panes; pick a local shell or a saved SSH, Telnet, Serial or RDP session in each one.
+  RDP opens in its own Remote Desktop window.
+
 ## New in 1.2.1
 
 * **Button names under the icons** in the toolbar and the left rail (Thai or English), so every
