@@ -1,0 +1,20 @@
+name: Feature request / ขอฟีเจอร์
+description: Suggest something NexaTerm should do. / เสนอสิ่งที่อยากให้ NexaTerm ทำได้
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do? / อยากทำอะไร
+      description: Describe the task, not only the solution. / เล่างานที่ต้องทำ ไม่ใช่แค่วิธีแก้
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could NexaTerm help? / อยากให้ NexaTerm ช่วยอย่างไร
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today? / ตอนนี้ทำอย่างไรอยู่
+      description: Another program, a workaround, ... / ใช้โปรแกรมอื่น หรือวิธีอ้อม

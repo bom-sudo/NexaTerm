@@ -22,6 +22,11 @@ this repository by GitHub Actions after the full test suite passes.
 shows this for programs that are not code-signed yet and that few people have downloaded. The
 files are built from this repository and can be checked against `SHA256SUMS.txt`.
 
+## New in 1.2.1
+
+* **Button names under the icons** in the toolbar and the left rail (Thai or English), so every
+  button says what it does. Turn it off in Settings > Appearance to get icons only.
+
 ## New in 1.2.0
 
 * **ภาษาไทย / Thai interface:** Settings > Appearance > Language (Same as system / ไทย / English).

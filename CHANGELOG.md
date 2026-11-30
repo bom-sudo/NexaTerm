@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.1 — 2026-11-30
+
+### Changed
+- Toolbar and left rail show each button's name under its icon (Thai or English). Layout options and the less used terminal actions are grouped in two drop-down buttons so the toolbar fits. Settings > Appearance > Show button names in the toolbar switches back to icons only.
+
+### Added
+- Contribution guide, code of conduct, issue and pull request templates.
+
 ## 1.2.0 — 2026-11-30
 
 ### Added

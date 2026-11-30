@@ -1,0 +1,44 @@
+name: Bug report / แจ้งปัญหา
+description: Something does not work as described. / มีอะไรทำงานไม่ถูกต้อง
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Never paste passwords, private keys or server addresses you do not want to make public.
+        ขอบคุณที่แจ้งปัญหา ห้ามใส่รหัสผ่าน private key หรือที่อยู่เซิร์ฟเวอร์ที่ไม่อยากเปิดเผย
+  - type: input
+    id: version
+    attributes:
+      label: NexaTerm version / เวอร์ชัน
+      description: Shown at the bottom right of the window. / ดูได้ที่มุมขวาล่างของโปรแกรม
+      placeholder: "1.2.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system / ระบบปฏิบัติการ
+      options: [Windows 11, Windows 10, Linux (deb), Linux (rpm), Linux (AppImage), Other]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do? / ทำอะไรไปบ้าง
+      placeholder: "1. Open ...\n2. Click ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened, and what did you expect? / เกิดอะไรขึ้น และคาดว่าควรเป็นอย่างไร
+      description: Include the exact error message or a screenshot. / แนบข้อความ error หรือภาพหน้าจอ
+    validations:
+      required: true
+  - type: textarea
+    id: selftest
+    attributes:
+      label: Self-test output (optional) / ผล self-test (ไม่บังคับ)
+      description: "Windows: NexaTerm.exe --self-test  ·  Linux: nexaterm --self-test"
+      render: text

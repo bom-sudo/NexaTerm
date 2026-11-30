@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem / ช่องโหว่ด้านความปลอดภัย
+    url: https://github.com/bom-sudo/NexaTerm/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue. / แจ้งช่องโหว่แบบส่วนตัว ไม่ใช่ใน issue สาธารณะ
+  - name: User guide / คู่มือ
+    url: https://nexaterm.pages.dev/guide.html
+    about: Step-by-step guide and fixes for common problems. / คู่มือทีละขั้นตอนและวิธีแก้ปัญหาที่พบบ่อย

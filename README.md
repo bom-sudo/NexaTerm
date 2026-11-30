@@ -6,18 +6,20 @@
 <p align="center"><strong>One Workspace. Every Remote Connection.</strong></p>
 
 <p align="center">
+  <a href="https://nexaterm.pages.dev/"><b>Website</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/bom-sudo/NexaTerm/releases/latest"><b>Download</b></a> &nbsp;|&nbsp;
   <a href="docs/USER_GUIDE.md">User guide</a> &nbsp;|&nbsp;
   <a href="docs/INSTALL.md">Installation</a> &nbsp;|&nbsp;
   <a href="docs/DEVELOPER.md">Build from source</a> &nbsp;|&nbsp;
-  <a href="SECURITY.md">Security</a>
+  <a href="SECURITY.md">Security</a> &nbsp;|&nbsp;
+  <a href="https://github.com/sponsors/bom-sudo">Sponsor</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/bom-sudo/NexaTerm/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/bom-sudo/NexaTerm/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Platform: Windows 10/11 x64, Linux x64" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux%20x64-0b1930">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-35bdf2">
-  <img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-477bff">
+  <img alt="Version 1.2.1" src="https://img.shields.io/badge/version-1.2.1-477bff">
   <img alt="Built with Tauri 2 and Rust" src="https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-142a49">
 </p>
 
@@ -105,7 +107,7 @@ setup in [docs/DEVELOPER.md](docs/DEVELOPER.md)). On Linux (Ubuntu 22.04+):
 then `npx tauri build` produces deb/rpm/AppImage in `src-tauri/target/release/bundle/`.
 
 ```powershell
-git clone <your-repo-url> NexaTerm
+git clone https://github.com/bom-sudo/NexaTerm.git
 cd NexaTerm
 npm ci                            # install exact dependency versions
 npm run tauri dev                 # run in development mode
