@@ -12,6 +12,7 @@ import { KnownHostsView } from "../features/settings/KnownHostsView";
 import { Button } from "../components/ui";
 import { useSettings } from "../store/settings";
 import { newLocalTerminal, newSessionDialog, quickConnectDialog } from "../app/actions";
+import { useT } from "../i18n";
 
 type Rect = [number, number, number, number]; // x, y, w, h (fractions)
 
@@ -35,6 +36,7 @@ function TerminalTabView({ tab, visible }: { tab: Extract<Tab, { kind: "terminal
   // SFTP side panel uses the active pane's SSH connection (or the first connected SSH pane).
   const sshPanes = tab.panes.filter((p) => p.spec.kind === "ssh" && p.status === "connected" && p.terminalId);
   const dockPane = sshPanes.find((p) => p.id === tab.activePane) ?? sshPanes[0];
+  const t = useT();
 
   const drag = (axis: "col" | "row") => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -70,10 +72,10 @@ function TerminalTabView({ tab, visible }: { tab: Extract<Tab, { kind: "terminal
           className="absolute z-10 w-[6px] -translate-x-1/2 cursor-col-resize hover:bg-accent/40"
           style={{ left: `${col * 100}%`, top: 0, height: n === 3 ? `${row * 100}%` : "100%" }}
           onMouseDown={drag("col")}
-          title="Drag to resize"
+          title={t("Drag to resize")}
         />
       )}
-      {showH && <div className="absolute z-10 h-[6px] w-full -translate-y-1/2 cursor-row-resize hover:bg-accent/40" style={{ top: `${row * 100}%`, left: 0 }} onMouseDown={drag("row")} title="Drag to resize" />}
+      {showH && <div className="absolute z-10 h-[6px] w-full -translate-y-1/2 cursor-row-resize hover:bg-accent/40" style={{ top: `${row * 100}%`, left: 0 }} onMouseDown={drag("row")} title={t("Drag to resize")} />}
     </div>
     {tab.sftpDock && (
       <div className="h-full w-[min(440px,42%)] min-w-[300px] shrink-0 p-[3px]">
@@ -81,7 +83,7 @@ function TerminalTabView({ tab, visible }: { tab: Extract<Tab, { kind: "terminal
           <SftpBrowser key={dockPane.terminalId} tabId={tab.id} terminalId={dockPane.terminalId} followPath={dockPane.cwd} compact />
         ) : (
           <div className="flex h-full items-center justify-center rounded-lg border border-line bg-panel p-6 text-center text-[12.5px] text-dim">
-            Connect an SSH session in this tab to browse its files here.
+            {t("Connect an SSH session in this tab to browse its files here.")}
           </div>
         )}
       </div>
@@ -92,27 +94,28 @@ function TerminalTabView({ tab, visible }: { tab: Extract<Tab, { kind: "terminal
 
 function Welcome() {
   const theme = useSettings((s) => s.settings.theme);
+  const t = useT();
   return (
     <div className="flex h-full items-center justify-center">
       <div className="w-[520px] text-center">
-        <img src={theme === "light" ? "/nexaterm-wordmark-light.svg" : "/nexaterm-wordmark-dark.svg"} alt="NexaTerm — Remote Administration Workstation" className="mx-auto mb-2 h-[104px]" />
-        <div className="mb-6 text-dim">One Workspace. Every Remote Connection.</div>
+        <img src={theme === "light" ? "/nexaterm-wordmark-light.svg" : "/nexaterm-wordmark-dark.svg"} alt={t("NexaTerm — Remote Administration Workstation")} className="mx-auto mb-2 h-[104px]" />
+        <div className="mb-6 text-dim">{t("One Workspace. Every Remote Connection.")}</div>
         <div className="grid grid-cols-3 gap-3">
           <Button className="flex-col !py-4" onClick={() => newLocalTerminal()}>
-            <Monitor size={20} className="text-accent" /> Local terminal
+            <Monitor size={20} className="text-accent" /> {t("Local terminal")}
             <span className="text-[11px] text-faint">Ctrl+T</span>
           </Button>
           <Button className="flex-col !py-4" onClick={() => newSessionDialog()}>
-            <Plus size={20} className="text-accent" /> New session
+            <Plus size={20} className="text-accent" /> {t("New session")}
             <span className="text-[11px] text-faint">Ctrl+Shift+N</span>
           </Button>
           <Button className="flex-col !py-4" onClick={() => quickConnectDialog()}>
-            <Zap size={20} className="text-accent" /> Quick connect
+            <Zap size={20} className="text-accent" /> {t("Quick connect")}
             <span className="text-[11px] text-faint">user@host</span>
           </Button>
         </div>
         <div className="mt-6 flex items-center justify-center gap-2 text-[12px] text-faint">
-          <Server size={13} /> Double-click a saved session in the sidebar to connect.
+          <Server size={13} /> {t("Double-click a saved session in the sidebar to connect.")}
         </div>
       </div>
     </div>

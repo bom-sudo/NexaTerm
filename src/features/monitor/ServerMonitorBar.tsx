@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, Clock, Cpu, HardDrive, MemoryStick } from "lucide-r
 import type { ReactNode } from "react";
 import { formatKb, formatRate, formatUptime, level, type MonitorView } from "./serverStats";
 import type { MonitorState } from "./useServerMonitor";
+import { t, useT } from "../../i18n";
 
 const barColor = { ok: "bg-ok", warn: "bg-warn", err: "bg-err" } as const;
 
@@ -19,7 +20,7 @@ function Meter({ icon, label, pct, text, title }: { icon: ReactNode; label: stri
 }
 
 function Details(v: MonitorView) {
-  const memTitle = `Memory used ${formatKb(v.memUsedKb)} of ${formatKb(v.memTotalKb)}` + (v.swapTotalKb > 0 ? ` · swap ${formatKb(v.swapUsedKb)} of ${formatKb(v.swapTotalKb)}` : "");
+  const memTitle = t("Memory used {used} of {total}", { used: formatKb(v.memUsedKb), total: formatKb(v.memTotalKb) }) + (v.swapTotalKb > 0 ? ` · ${t("swap {used} of {total}", { used: formatKb(v.swapUsedKb), total: formatKb(v.swapTotalKb) })}` : "");
   return (
     <>
       <Meter
@@ -27,23 +28,23 @@ function Details(v: MonitorView) {
         label="CPU"
         pct={v.cpuPct}
         text={v.cpuPct == null ? "…" : `${Math.round(v.cpuPct)}%`}
-        title={`CPU usage across ${v.cpus || "?"} core(s) · load average ${v.load1.toFixed(2)}`}
+        title={t("CPU usage across {n} core(s) · load average {load}", { n: v.cpus || "?", load: v.load1.toFixed(2) })}
       />
       <Meter icon={<MemoryStick size={12} />} label="RAM" pct={v.memPct} text={`${formatKb(v.memUsedKb)} / ${formatKb(v.memTotalKb)}`} title={memTitle} />
       <Meter
         icon={<HardDrive size={12} />}
-        label="Disk /"
+        label={t("Disk /")}
         pct={v.diskPct}
         text={`${Math.round(v.diskPct)}%`}
-        title={`Root file system: ${formatKb(v.diskUsedKb)} used of ${formatKb(v.diskTotalKb)}`}
+        title={t("Root file system: {used} used of {total}", { used: formatKb(v.diskUsedKb), total: formatKb(v.diskTotalKb) })}
       />
-      <div className="flex items-center gap-1.5 border-l border-line px-2.5 tabular-nums text-dim" title="Network traffic of the server (all interfaces except loopback)">
+      <div className="flex items-center gap-1.5 border-l border-line px-2.5 tabular-nums text-dim" title={t("Network traffic of the server (all interfaces except loopback)")}>
         <ArrowDown size={12} className="text-faint" />
         {v.rxPerSec == null ? "…" : formatRate(v.rxPerSec)}
         <ArrowUp size={12} className="text-faint" />
         {v.txPerSec == null ? "…" : formatRate(v.txPerSec)}
       </div>
-      <div className="flex items-center gap-1.5 border-l border-line px-2.5 text-dim" title="Time since the server started">
+      <div className="flex items-center gap-1.5 border-l border-line px-2.5 text-dim" title={t("Time since the server started")}>
         <Clock size={12} className="text-faint" />
         {formatUptime(v.uptimeSecs)}
       </div>
@@ -52,12 +53,13 @@ function Details(v: MonitorView) {
 }
 
 export function ServerMonitorBar({ state }: { state: MonitorState }) {
+  useT(); // re-render on language change
   if (state.kind === "off") return null;
-  if (state.kind === "loading") return <div className="border-l border-line px-2.5 text-faint">Reading server stats…</div>;
+  if (state.kind === "loading") return <div className="border-l border-line px-2.5 text-faint">{t("Reading server stats…")}</div>;
   if (state.kind === "unsupported")
     return (
-      <div className="border-l border-line px-2.5 text-faint" title="The resource monitor reads /proc, which only Linux servers provide.">
-        Monitor: not available on {state.os || "this server"}
+      <div className="border-l border-line px-2.5 text-faint" title={t("The resource monitor reads /proc, which only Linux servers provide.")}>
+        {t("Monitor: not available on {os}", { os: state.os || t("this server") })}
       </div>
     );
   return Details(state.view);

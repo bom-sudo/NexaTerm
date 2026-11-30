@@ -13,13 +13,18 @@ import { Button, IconButton, Modal, confirmDialog, promptDialog, useContextMenu,
 import { connectSession, editSessionDialog, newSessionDialog } from "../../app/actions";
 import type { ImportReport, Session } from "../../types";
 import { secretStoreShort } from "../../utils/platform";
+import { t as translate, useT } from "../../i18n";
 
 type Sort = "name" | "recent" | "host";
 
 /** Summarise an import: what came in and why entries were skipped. */
 function reportImport(r: ImportReport, source: string) {
   const reasons = r.skipped.slice(0, 4).map(([n, why]) => `${n}: ${why}`).join("; ");
-  toast(r.imported ? "success" : "warn", `Imported ${r.imported} session(s) from ${source}.${r.skipped.length ? ` Skipped ${r.skipped.length}${reasons ? ` (${reasons}${r.skipped.length > 4 ? "; ..." : ""})` : ""}.` : ""}`, r.skipped.length ? 0 : undefined);
+  const t = translate;
+  const more = r.skipped.length > 4 ? "; ..." : "";
+  const skipped = !r.skipped.length ? "" : reasons ? t("Skipped {n} ({reasons}).", { n: r.skipped.length, reasons: reasons + more }) : t("Skipped {n}.", { n: r.skipped.length });
+  const text = t("Imported {n} session(s) from {source}.", { n: r.imported, source });
+  toast(r.imported ? "success" : "warn", skipped ? `${text} ${skipped}` : text, r.skipped.length ? 0 : undefined);
 }
 
 function matches(s: Session, q: string) {
@@ -34,6 +39,7 @@ function sortFn(sort: Sort) {
 }
 
 export function SessionsPanel() {
+  const t = useT();
   const { sessions, groups, refresh } = useSessions();
   const focusReq = useUi((s) => s.sessionSearchFocus);
   const [q, setQ] = useState("");
@@ -62,31 +68,32 @@ export function SessionsPanel() {
   };
 
   const sessionMenu = (s: Session): MenuItem[] => [
-    { label: "Connect", icon: <Play size={13} />, onClick: () => connectSession(s) },
-    { label: "Connect in split pane", icon: <Columns2 size={13} />, onClick: () => connectSession(s, { split: true }) },
-    ...(s.protocol === "ssh" ? [{ label: "Open SFTP browser", icon: <FolderSync size={13} />, onClick: () => useWorkspace.getState().openSftp({ sessionId: s.id, title: `SFTP · ${s.name}` }) }] : []),
+    { label: t("Connect"), icon: <Play size={13} />, onClick: () => connectSession(s) },
+    { label: t("Connect in split pane"), icon: <Columns2 size={13} />, onClick: () => connectSession(s, { split: true }) },
+    ...(s.protocol === "ssh" ? [{ label: t("Open SFTP browser"), icon: <FolderSync size={13} />, onClick: () => useWorkspace.getState().openSftp({ sessionId: s.id, title: `SFTP · ${s.name}` }) }] : []),
     { separator: true, label: "", onClick: () => {} },
-    { label: "Edit…", icon: <Pencil size={13} />, onClick: () => editSessionDialog(s) },
-    { label: "Duplicate", icon: <Copy size={13} />, onClick: () => act(() => api.sessionDuplicate(s.id), "Session duplicated (secrets are not copied)") },
-    { label: s.favorite ? "Remove from favorites" : "Add to favorites", icon: s.favorite ? <StarOff size={13} /> : <Star size={13} />, onClick: () => act(() => api.sessionSetFavorite(s.id, !s.favorite)) },
-    { label: "Move to folder…", icon: <Folder size={13} />, onClick: () => moveDialog(s) },
+    { label: t("Edit…"), icon: <Pencil size={13} />, onClick: () => editSessionDialog(s) },
+    { label: t("Duplicate"), icon: <Copy size={13} />, onClick: () => act(() => api.sessionDuplicate(s.id), t("Session duplicated (secrets are not copied)")) },
+    { label: s.favorite ? t("Remove from favorites") : t("Add to favorites"), icon: s.favorite ? <StarOff size={13} /> : <Star size={13} />, onClick: () => act(() => api.sessionSetFavorite(s.id, !s.favorite)) },
+    { label: t("Move to folder…"), icon: <Folder size={13} />, onClick: () => moveDialog(s) },
     { separator: true, label: "", onClick: () => {} },
     {
-      label: "Delete",
+      label: t("Delete"),
       icon: <Trash2 size={13} />,
       danger: true,
       onClick: async () => {
-        if (await confirmDialog({ title: "Delete session", message: <>Delete <b>{s.name}</b>? Its saved password/passphrase is removed from {secretStoreShort} too.</>, confirmText: "Delete", danger: true }))
-          act(() => api.sessionDelete(s.id), "Session deleted");
+        const [before, after = ""] = t("Delete {name}? Its saved password/passphrase is removed from {store} too.", { store: t(secretStoreShort) }).split("{name}");
+        if (await confirmDialog({ title: t("Delete session"), message: <>{before}<b>{s.name}</b>{after}</>, confirmText: t("Delete"), danger: true }))
+          act(() => api.sessionDelete(s.id), t("Session deleted"));
       },
     },
   ];
 
   const moveDialog = (s: Session) =>
     openDialog<null>((close) => (
-      <Modal title={`Move "${s.name}"`} onClose={() => close(null)} width={380}>
+      <Modal title={t("Move \"{name}\"", { name: s.name })} onClose={() => close(null)} width={380}>
         <div className="flex flex-col gap-1">
-          {[{ id: null as string | null, name: "(no folder)" }, ...groups].map((g) => (
+          {[{ id: null as string | null, name: t("(no folder)") }, ...groups].map((g) => (
             <button
               key={g.id ?? "root"}
               className={`rounded-md px-3 py-2 text-left hover:bg-hover ${s.groupId === g.id ? "text-accent" : ""}`}
@@ -103,21 +110,21 @@ export function SessionsPanel() {
     ));
 
   const groupMenu = (id: string, name: string): MenuItem[] => [
-    { label: "New session here…", icon: <Plus size={13} />, onClick: () => newSessionDialog({ groupId: id }) },
+    { label: t("New session here…"), icon: <Plus size={13} />, onClick: () => newSessionDialog({ groupId: id }) },
     {
-      label: "Rename…",
+      label: t("Rename…"),
       icon: <Pencil size={13} />,
       onClick: async () => {
-        const r = await promptDialog({ title: "Rename folder", label: "Folder name", initial: name });
+        const r = await promptDialog({ title: t("Rename folder"), label: t("Folder name"), initial: name });
         if (r?.value) act(() => api.groupRename(id, r.value));
       },
     },
     {
-      label: "Delete folder",
+      label: t("Delete folder"),
       icon: <Trash2 size={13} />,
       danger: true,
       onClick: async () => {
-        if (await confirmDialog({ title: "Delete folder", message: `Delete folder "${name}"? Sessions inside are kept and moved to the top level.`, confirmText: "Delete folder", danger: true }))
+        if (await confirmDialog({ title: t("Delete folder"), message: t("Delete folder \"{name}\"? Sessions inside are kept and moved to the top level.", { name }), confirmText: t("Delete folder"), danger: true }))
           act(() => api.groupDelete(id));
       },
     },
@@ -126,53 +133,53 @@ export function SessionsPanel() {
   const importMenu = (e: React.MouseEvent) =>
     menu.open(e, [
       {
-        label: "Import OpenSSH config (~/.ssh/config)",
+        label: t("Import OpenSSH config (~/.ssh/config)"),
         icon: <FileInput size={13} />,
-        onClick: () => act(async () => toast("success", `Imported ${await api.importOpenSshConfig(null)} host(s)`)),
+        onClick: () => act(async () => toast("success", t("Imported {n} host(s)", { n: await api.importOpenSshConfig(null) }))),
       },
       {
-        label: "Import OpenSSH config from file…",
+        label: t("Import OpenSSH config from file…"),
         icon: <FileInput size={13} />,
         onClick: async () => {
-          const p = await open({ title: "OpenSSH config file" });
-          if (typeof p === "string") act(async () => toast("success", `Imported ${await api.importOpenSshConfig(p)} host(s)`));
+          const p = await open({ title: t("OpenSSH config file") });
+          if (typeof p === "string") act(async () => toast("success", t("Imported {n} host(s)", { n: await api.importOpenSshConfig(p) })));
         },
       },
       {
-        label: "Import from MobaXterm (.mxtsessions / MobaXterm.ini)…",
+        label: t("Import from MobaXterm (.mxtsessions / MobaXterm.ini)…"),
         icon: <FileInput size={13} />,
         onClick: async () => {
-          const p = await open({ title: "MobaXterm sessions file", filters: [{ name: "MobaXterm sessions", extensions: ["mxtsessions", "ini"] }] });
+          const p = await open({ title: t("MobaXterm sessions file"), filters: [{ name: t("MobaXterm sessions"), extensions: ["mxtsessions", "ini"] }] });
           if (typeof p === "string") act(async () => reportImport(await api.importMobaXterm(p), "MobaXterm"));
         },
       },
       {
-        label: "Import from PuTTY (this PC)",
+        label: t("Import from PuTTY (this PC)"),
         icon: <FileInput size={13} />,
         onClick: () => act(async () => reportImport(await api.importPutty(null), "PuTTY")),
       },
       {
-        label: "Import from PuTTY export (.reg)…",
+        label: t("Import from PuTTY export (.reg)…"),
         icon: <FileInput size={13} />,
         onClick: async () => {
-          const p = await open({ title: "PuTTY registry export", filters: [{ name: "Registry file", extensions: ["reg"] }] });
+          const p = await open({ title: t("PuTTY registry export"), filters: [{ name: t("Registry file"), extensions: ["reg"] }] });
           if (typeof p === "string") act(async () => reportImport(await api.importPutty(p), "PuTTY"));
         },
       },
       {
-        label: "Import NexaTerm sessions (.json)…",
+        label: t("Import NexaTerm sessions (.json)…"),
         icon: <Upload size={13} />,
         onClick: async () => {
-          const p = await open({ title: "Import sessions", filters: [{ name: "NexaTerm sessions", extensions: ["json"] }] });
-          if (typeof p === "string") act(async () => toast("success", `Imported ${await api.sessionsImport(p)} session(s)`));
+          const p = await open({ title: t("Import sessions"), filters: [{ name: t("NexaTerm sessions"), extensions: ["json"] }] });
+          if (typeof p === "string") act(async () => toast("success", t("Imported {n} session(s)", { n: await api.sessionsImport(p) })));
         },
       },
       {
-        label: "Export sessions (.json, no secrets)…",
+        label: t("Export sessions (.json, no secrets)…"),
         icon: <Download size={13} />,
         onClick: async () => {
-          const p = await save({ title: "Export sessions", defaultPath: "nexaterm-sessions.json", filters: [{ name: "JSON", extensions: ["json"] }] });
-          if (p) act(async () => toast("success", `Exported ${await api.sessionsExport(p)} session(s). Passwords are not included.`));
+          const p = await save({ title: t("Export sessions"), defaultPath: "nexaterm-sessions.json", filters: [{ name: "JSON", extensions: ["json"] }] });
+          if (p) act(async () => toast("success", t("Exported {n} session(s). Passwords are not included.", { n: await api.sessionsExport(p) })));
         },
       },
     ]);
@@ -186,7 +193,7 @@ export function SessionsPanel() {
       onContextMenu={(e) => menu.open(e, sessionMenu(s))}
       className="group flex cursor-default items-center gap-2 rounded-md px-2 py-1 hover:bg-hover"
       style={{ paddingLeft: 8 + indent * 14 }}
-      title={`${s.name}${s.host ? `\n${s.username}@${s.host}:${s.port}` : ""}${s.tags.length ? `\nTags: ${s.tags.join(", ")}` : ""}\nDouble-click to connect`}
+      title={`${s.name}${s.host ? `\n${s.username}@${s.host}:${s.port}` : ""}${s.tags.length ? `\n${t("Tags: {tags}", { tags: s.tags.join(", ") })}` : ""}\n${t("Double-click to connect")}`}
     >
       {s.protocol === "ssh" ? (
         <Server size={14} className="shrink-0 text-accent" />
@@ -202,7 +209,7 @@ export function SessionsPanel() {
         {s.host && <div className="truncate text-[11px] text-faint">{s.username}@{s.host}{s.port !== 22 ? `:${s.port}` : ""}</div>}
       </div>
       {s.favorite && <Star size={11} className="shrink-0 fill-warn text-warn" />}
-      <button className="hidden shrink-0 text-dim group-hover:block hover:text-accent" title="Connect" onClick={() => connectSession(s)}>
+      <button className="hidden shrink-0 text-dim group-hover:block hover:text-accent" title={t("Connect")} onClick={() => connectSession(s)}>
         <Play size={13} />
       </button>
     </div>
@@ -243,45 +250,58 @@ export function SessionsPanel() {
       <div className="space-y-2 p-2">
         <div className="relative">
           <Search size={13} className="absolute top-2.5 left-2.5 text-faint" />
-          <input ref={searchRef} className="field !pl-8" placeholder="Search sessions (Ctrl+Shift+F)" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input ref={searchRef} className="field !pl-8" placeholder={t("Search sessions ({shortcut})", { shortcut: "Ctrl+Shift+F" })} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <div className="flex items-center gap-1">
           <Button variant="primary" className="!px-2" onClick={() => newSessionDialog()}>
-            <Plus size={14} /> New
+            <Plus size={14} /> {t("New")}
           </Button>
           <IconButton
-            title="New folder"
+            title={t("New folder")}
             onClick={async () => {
-              const r = await promptDialog({ title: "New folder", label: "Folder name" });
+              const r = await promptDialog({ title: t("New folder"), label: t("Folder name") });
               if (r?.value) act(() => api.groupCreate(r.value));
             }}
           >
             <FolderPlus size={15} />
           </IconButton>
-          <IconButton title="Import / export" onClick={importMenu}>
+          <IconButton title={t("Import / export")} onClick={importMenu}>
             <FileInput size={15} />
           </IconButton>
-          <select className="field ml-auto !w-auto !py-1 !text-[11.5px]" value={sort} onChange={(e) => setSort(e.target.value as Sort)} title="Sort sessions">
-            <option value="name">Name</option>
-            <option value="recent">Recent</option>
-            <option value="host">Host</option>
+          <select className="field ml-auto !w-auto !py-1 !text-[11.5px]" value={sort} onChange={(e) => setSort(e.target.value as Sort)} title={t("Sort sessions")}>
+            <option value="name">{t("Name")}</option>
+            <option value="recent">{t("Recent")}</option>
+            <option value="host">{t("Host")}</option>
           </select>
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-auto px-1 pb-2">
         {sessions.length === 0 ? (
           <div className="p-4 text-center text-[12px] text-dim">
-            No saved sessions yet.
+            {t("No saved sessions yet.")}
             <br />
-            Create one with <b>New</b>, or import your <code>~/.ssh/config</code>.
+            {(() => {
+              // Keep "New" bold and the path as code inside the translated sentence.
+              const [a, rest = ""] = t("Create one with {new}, or import your {file}.").split("{new}");
+              const [b, c = ""] = rest.split("{file}");
+              return (
+                <>
+                  {a}
+                  <b>{t("New")}</b>
+                  {b}
+                  <code>~/.ssh/config</code>
+                  {c}
+                </>
+              );
+            })()}
           </div>
         ) : (
           <>
-            {!q && favorites.length > 0 && section("fav", <><Star size={11} /> Favorites</>, favorites)}
-            {!q && recent.length > 0 && section("recent", "Recent", recent)}
+            {!q && favorites.length > 0 && section("fav", <><Star size={11} /> {t("Favorites")}</>, favorites)}
+            {!q && recent.length > 0 && section("recent", t("Recent"), recent)}
             {groups.map((g) => section(`g:${g.id}`, <><Folder size={11} /> {g.name}</>, filtered.filter((s) => s.groupId === g.id), { groupId: g.id, menu: groupMenu(g.id, g.name) }))}
-            {section("root", groups.length ? "Ungrouped" : "Sessions", filtered.filter((s) => !s.groupId || !groups.some((g) => g.id === s.groupId)), { groupId: "" })}
-            {q && filtered.length === 0 && <div className="p-4 text-center text-[12px] text-dim">No sessions match “{q}”.</div>}
+            {section("root", groups.length ? t("Ungrouped") : t("Sessions"), filtered.filter((s) => !s.groupId || !groups.some((g) => g.id === s.groupId)), { groupId: "" })}
+            {q && filtered.length === 0 && <div className="p-4 text-center text-[12px] text-dim">{t("No sessions match “{q}”.", { q })}</div>}
           </>
         )}
       </div>

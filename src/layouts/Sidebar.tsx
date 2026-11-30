@@ -6,6 +6,7 @@ import { HistoryPanel } from "../features/sessions/HistoryPanel";
 import { SnippetsPanel } from "../features/snippets/SnippetsPanel";
 import { MacrosPanel } from "../features/macros/MacrosPanel";
 import { quickConnectDialog } from "../app/actions";
+import { useT } from "../i18n";
 
 function RailButton({ title, active, onClick, children }: { title: string; active?: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -24,41 +25,42 @@ function RailButton({ title, active, onClick, children }: { title: string; activ
 export function Sidebar() {
   const { sidebarView, setSidebarView } = useUi();
   const openTool = useWorkspace((s) => s.openTool);
-  const titles = { sessions: "Sessions", snippets: "Command Snippets", history: "Recent Connections", macros: "Macros" };
+  const t = useT();
+  const titles = { sessions: t("Sessions"), snippets: t("Command Snippets"), history: t("Recent Connections"), macros: t("Macros") };
   return (
     <div className="flex h-full shrink-0">
       <div className="flex w-[52px] flex-col items-center gap-1 border-r border-line bg-elev py-2">
         <img src="/nexaterm-icon.svg" alt="NexaTerm" className="mb-2 h-9 w-9" title="NexaTerm" />
-        <RailButton title="Quick connect" onClick={() => quickConnectDialog()}>
+        <RailButton title={t("Quick connect")} onClick={() => quickConnectDialog()}>
           <Zap size={18} />
         </RailButton>
-        <RailButton title="Sessions, favorites and folders" active={sidebarView === "sessions"} onClick={() => setSidebarView("sessions")}>
+        <RailButton title={t("Sessions, favorites and folders")} active={sidebarView === "sessions"} onClick={() => setSidebarView("sessions")}>
           <Server size={18} />
         </RailButton>
-        <RailButton title="Recent connections" active={sidebarView === "history"} onClick={() => setSidebarView("history")}>
+        <RailButton title={t("Recent connections")} active={sidebarView === "history"} onClick={() => setSidebarView("history")}>
           <History size={18} />
         </RailButton>
-        <RailButton title="Command snippets" active={sidebarView === "snippets"} onClick={() => setSidebarView("snippets")}>
+        <RailButton title={t("Command snippets")} active={sidebarView === "snippets"} onClick={() => setSidebarView("snippets")}>
           <SquareCode size={18} />
         </RailButton>
-        <RailButton title="Macros (record and replay keystrokes)" active={sidebarView === "macros"} onClick={() => setSidebarView("macros")}>
+        <RailButton title={t("Macros (record and replay keystrokes)")} active={sidebarView === "macros"} onClick={() => setSidebarView("macros")}>
           <Clapperboard size={18} />
         </RailButton>
         <div className="my-1 h-px w-6 bg-line" />
-        <RailButton title="SSH tunnels" onClick={() => openTool("tunnels", "SSH Tunnels")}>
+        <RailButton title={t("SSH tunnels")} onClick={() => openTool("tunnels", "SSH Tunnels")}>
           <Waypoints size={18} />
         </RailButton>
-        <RailButton title="SSH keys" onClick={() => openTool("keys", "SSH Keys")}>
+        <RailButton title={t("SSH keys")} onClick={() => openTool("keys", "SSH Keys")}>
           <KeyRound size={18} />
         </RailButton>
-        <RailButton title="Network tools" onClick={() => openTool("network", "Network Tools")}>
+        <RailButton title={t("Network tools")} onClick={() => openTool("network", "Network Tools")}>
           <Network size={18} />
         </RailButton>
-        <RailButton title="Known hosts" onClick={() => openTool("knownHosts", "Known Hosts")}>
+        <RailButton title={t("Known hosts")} onClick={() => openTool("knownHosts", "Known Hosts")}>
           <ShieldCheck size={18} />
         </RailButton>
         <div className="flex-1" />
-        <RailButton title="Settings" onClick={() => openTool("settings", "Settings")}>
+        <RailButton title={t("Settings")} onClick={() => openTool("settings", "Settings")}>
           <Settings size={18} />
         </RailButton>
       </div>

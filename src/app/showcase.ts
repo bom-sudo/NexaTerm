@@ -39,6 +39,11 @@ async function workspace() {
 
 export async function runShowcase(scene: string) {
   await wait(800);
+  // "<scene>-th" shows the scene with the Thai UI (not saved to the settings database).
+  if (scene.endsWith("-th")) {
+    scene = scene.slice(0, -3);
+    useSettings.setState((s) => ({ settings: { ...s.settings, language: "th" } }));
+  }
   const ws = useWorkspace.getState();
   switch (scene) {
     case "workspace":

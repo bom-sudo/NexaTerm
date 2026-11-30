@@ -15,6 +15,7 @@ import { installShortcuts, registerShortcutHandlers } from "./shortcuts";
 import { newLocalTerminal, newSessionDialog } from "./actions";
 import { Onboarding } from "./Onboarding";
 import { installKbdPromptListener } from "../features/ssh/KbdPromptDialog";
+import { currentLang, useT } from "../i18n";
 
 export function App() {
   const theme = useSettings((s) => s.settings.theme);
@@ -22,6 +23,8 @@ export function App() {
   const onboarded = useSettings((s) => s.settings.onboarded);
   const multi = useWorkspace((s) => s.multiExec.enabled);
   const [fatal, setFatal] = useState<string | null>(null);
+  const language = useSettings((s) => s.settings.language);
+  const t = useT();
 
   useEffect(() => {
     Promise.all([useSettings.getState().load(), useSessions.getState().refresh(), useSessions.getState().loadShells()])
@@ -55,11 +58,16 @@ export function App() {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  // Keep <html lang> in sync with the UI language (screen readers, Thai line breaking, fonts).
+  useEffect(() => {
+    document.documentElement.lang = currentLang();
+  }, [language]);
+
   if (fatal) {
     return (
       <div className="flex h-full items-center justify-center p-8">
         <div className="max-w-lg rounded-xl border border-err/40 bg-panel p-6">
-          <div className="mb-2 text-[15px] font-semibold text-err">NexaTerm could not start</div>
+          <div className="mb-2 text-[15px] font-semibold text-err">{t("NexaTerm could not start")}</div>
           <div className="text-[13px] text-dim select-text">{fatal}</div>
         </div>
       </div>

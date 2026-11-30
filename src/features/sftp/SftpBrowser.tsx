@@ -10,6 +10,7 @@ import { formatBytes, formatUnixTime, uid } from "../../utils/commands";
 import { withSshPrompts } from "../ssh/connect";
 import { PermissionsDialog } from "./PermissionsDialog";
 import { openDialog } from "../../store/ui";
+import { useT } from "../../i18n";
 import type { RemoteEntry } from "../../types";
 
 interface Transfer {
@@ -26,6 +27,7 @@ interface Transfer {
 type SortKey = "name" | "size" | "modified";
 
 export function SftpBrowser({ tabId, terminalId, sessionId, followPath, compact }: { tabId: string; terminalId?: string; sessionId?: string; followPath?: string; compact?: boolean }) {
+  const t = useT();
   const [sftpId, setSftpId] = useState<string | null>(null);
   const [connErr, setConnErr] = useState<string | null>(null);
   const [path, setPath] = useState("/");
@@ -58,14 +60,14 @@ export function SftpBrowser({ tabId, terminalId, sessionId, followPath, compact 
       const r = terminalId && !sessionId
         ? await api.sftpOpen({ terminalId })
         : await withSshPrompts(sessionId!, (s) => api.sftpOpen({ terminalId, sessionId, password: s.password, passphrase: s.passphrase }));
-      if (!r) return setConnErr("Connection cancelled");
+      if (!r) return setConnErr(t("Connection cancelled"));
       setSftpId(r.sftpId);
       setPath(r.home);
       setPathInput(r.home);
     } catch (e) {
       setConnErr(toApiError(e).message);
     }
-  }, [terminalId, sessionId]);
+  }, [terminalId, sessionId, t]);
 
   useEffect(() => {
     connect();
@@ -118,16 +120,16 @@ export function SftpBrowser({ tabId, terminalId, sessionId, followPath, compact 
     running.current = true;
     try {
       for (;;) {
-        const next = queue.current.find((t) => t.state === "queued");
+        const next = queue.current.find((x) => x.state === "queued");
         if (!next) break;
-        setTransfers((ts) => ts.map((t) => (t.id === next.id ? { ...t, state: "running" } : t)));
-        const t = next;
+        setTransfers((ts) => ts.map((x) => (x.id === next.id ? { ...x, state: "running" } : x)));
+        const job = next;
         try {
-          await t.run();
-          setTransfers((ts) => ts.map((x) => (x.id === t.id ? { ...x, state: "done", done: x.total || x.done } : x)));
+          await job.run();
+          setTransfers((ts) => ts.map((x) => (x.id === job.id ? { ...x, state: "done", done: x.total || x.done } : x)));
         } catch (e) {
           const err = toApiError(e);
-          setTransfers((ts) => ts.map((x) => (x.id === t.id ? { ...x, state: err.kind === "cancelled" ? "cancelled" : "failed", error: err.message } : x)));
+          setTransfers((ts) => ts.map((x) => (x.id === job.id ? { ...x, state: err.kind === "cancelled" ? "cancelled" : "failed", error: err.message } : x)));
         }
       }
     } finally {
@@ -136,7 +138,7 @@ export function SftpBrowser({ tabId, terminalId, sessionId, followPath, compact 
     }
   }, [load, path]);
 
-  const progress = (id: string) => (done: number, total: number) => setTransfers((ts) => ts.map((t) => (t.id === id ? { ...t, done, total } : t)));
+  const progress = (id: string) => (done: number, total: number) => setTransfers((ts) => ts.map((x) => (x.id === id ? { ...x, done, total } : x)));
 
   const enqueueUploads = async (files: string[]) => {
     if (!sftpId) return;
@@ -148,9 +150,11 @@ export function SftpBrowser({ tabId, terminalId, sessionId, followPath, compact 
       let overwrite = false;
       if (exists) {
         overwrite = await confirmDialog({
-          title: isDir ? "Folder exists" : "File exists",
-          message: isDir ? <>Folder “{name}” already exists in {dir}. Merge into it and overwrite files with the same names?</> : <>“{name}” already exists in {dir}. Overwrite it?</>,
-          confirmText: isDir ? "Merge and overwrite" : "Overwrite",
+          title: isDir ? t("Folder exists") : t("File exists"),
+          message: isDir
+            ? t("Folder “{name}” already exists in {dir}. Merge into it and overwrite files with the same names?", { name, dir })
+            : t("“{name}” already exists in {dir}. Overwrite it?", { name, dir }),
+          confirmText: isDir ? t("Merge and overwrite") : t("Overwrite"),
           danger: true,
         });
         if (!overwrite) continue;
@@ -164,15 +168,17 @@ export function SftpBrowser({ tabId, terminalId, sessionId, followPath, compact 
 
   const enqueueDownload = async (e: RemoteEntry) => {
     if (!sftpId) return;
-    const dir = await open({ title: "Download to folder", directory: true, defaultPath: await api.downloadsDir() });
+    const dir = await open({ title: t("Download to folder"), directory: true, defaultPath: await api.downloadsDir() });
     if (typeof dir !== "string") return;
     const sep = dir.endsWith("\\") ? "" : "\\";
     let overwrite = false;
     if (await api.localExists(dir + sep + e.name)) {
       overwrite = await confirmDialog({
-        title: e.isDir ? "Folder exists" : "File exists",
-        message: e.isDir ? <>Folder “{e.name}” already exists in {dir}. Merge into it and overwrite files with the same names?</> : <>“{e.name}” already exists in {dir}. Overwrite it?</>,
-        confirmText: e.isDir ? "Merge and overwrite" : "Overwrite",
+        title: e.isDir ? t("Folder exists") : t("File exists"),
+        message: e.isDir
+          ? t("Folder “{name}” already exists in {dir}. Merge into it and overwrite files with the same names?", { name: e.name, dir })
+          : t("“{name}” already exists in {dir}. Overwrite it?", { name: e.name, dir }),
+        confirmText: e.isDir ? t("Merge and overwrite") : t("Overwrite"),
         danger: true,
       });
       if (!overwrite) return;
@@ -219,52 +225,58 @@ export function SftpBrowser({ tabId, terminalId, sessionId, followPath, compact 
   };
 
   const del = async (e: RemoteEntry) => {
+    // Split the translated sentence around {path} so the path itself can be shown in bold.
+    const [before, after = ""] = (e.isDir
+      ? t("Permanently delete {path} and everything inside it on the server? This cannot be undone.")
+      : t("Permanently delete {path} on the server? This cannot be undone.")
+    ).split("{path}");
     const ok = await confirmDialog({
-      title: `Delete ${e.isDir ? "folder" : "file"}`,
+      title: e.isDir ? t("Delete folder") : t("Delete file"),
       danger: true,
-      confirmText: "Delete permanently",
+      confirmText: t("Delete permanently"),
       message: (
         <>
-          Permanently delete <b className="font-mono">{e.path}</b>
-          {e.isDir ? " and everything inside it" : ""} on the server? This cannot be undone.
+          {before}
+          <b className="font-mono">{e.path}</b>
+          {after}
         </>
       ),
     });
-    if (ok) run(() => api.sftpDelete(sftpId!, e.path), "Deleted");
+    if (ok) run(() => api.sftpDelete(sftpId!, e.path), t("Deleted"));
   };
 
   const entryMenu = (e: RemoteEntry) => [
-    ...(e.isDir ? [{ label: "Open", icon: <Folder size={13} />, onClick: () => navigate(e.path) }] : [{ label: "Edit", icon: <FileEdit size={13} />, onClick: () => useWorkspace.getState().openEditor(sftpId!, e.path) }]),
-    { label: e.isDir ? "Download folder…" : "Download…", icon: <Download size={13} />, onClick: () => enqueueDownload(e) },
+    ...(e.isDir ? [{ label: t("Open"), icon: <Folder size={13} />, onClick: () => navigate(e.path) }] : [{ label: t("Edit"), icon: <FileEdit size={13} />, onClick: () => useWorkspace.getState().openEditor(sftpId!, e.path) }]),
+    { label: e.isDir ? t("Download folder…") : t("Download…"), icon: <Download size={13} />, onClick: () => enqueueDownload(e) },
     {
-      label: "Permissions and owner…",
+      label: t("Permissions and owner…"),
       icon: <ShieldCheck size={13} />,
       onClick: async () => {
         if (await openDialog<boolean>((close) => <PermissionsDialog sftpId={sftpId!} entry={e} onClose={close} />)) load(path);
       },
     },
     {
-      label: "Rename…",
+      label: t("Rename…"),
       icon: <Pencil size={13} />,
       onClick: async () => {
-        const r = await promptDialog({ title: "Rename", label: "New name", initial: e.name });
+        const r = await promptDialog({ title: t("Rename"), label: t("New name"), initial: e.name });
         if (r?.value && r.value !== e.name) run(() => api.sftpRename(sftpId!, e.path, r.value));
       },
     },
-    { label: "Delete…", icon: <Trash2 size={13} />, danger: true, onClick: () => del(e) },
+    { label: t("Delete…"), icon: <Trash2 size={13} />, danger: true, onClick: () => del(e) },
   ];
 
   if (connErr) {
     return (
-      <EmptyState icon={<X size={32} />} title="SFTP connection failed">
+      <EmptyState icon={<X size={32} />} title={t("SFTP connection failed")}>
         <div className="mb-3 select-text">{connErr}</div>
         <Button variant="primary" onClick={connect}>
-          Retry
+          {t("Retry")}
         </Button>
       </EmptyState>
     );
   }
-  if (!sftpId) return <EmptyState icon={<Loader2 size={28} className="animate-spin" />} title="Opening SFTP session…" />;
+  if (!sftpId) return <EmptyState icon={<Loader2 size={28} className="animate-spin" />} title={t("Opening SFTP session…")} />;
 
   const sortHeader = (key: SortKey, label: string, cls = "") => (
     <th className={`cursor-pointer px-2 py-1.5 font-medium select-none hover:text-fg ${cls}`} onClick={() => setSort((s) => ({ key, asc: s.key === key ? !s.asc : true }))}>
@@ -272,52 +284,62 @@ export function SftpBrowser({ tabId, terminalId, sessionId, followPath, compact 
     </th>
   );
 
-  const activeTransfers = transfers.filter((t) => t.state === "running" || t.state === "queued").length;
+  const activeTransfers = transfers.filter((x) => x.state === "running" || x.state === "queued").length;
+  const stateLabel = (st: Transfer["state"]) =>
+    ({ queued: t("queued"), running: t("running"), done: t("done"), failed: t("failed"), cancelled: t("cancelled") })[st];
+  const newFolder = async () => {
+    const r = await promptDialog({ title: t("New folder"), label: t("Folder name") });
+    if (r?.value) run(() => api.sftpMkdir(sftpId, path, r.value));
+  };
+  const newFile = async () => {
+    const r = await promptDialog({ title: t("New file"), label: t("File name") });
+    if (r?.value) run(() => api.sftpCreateFile(sftpId, path, r.value));
+  };
 
   return (
     <div ref={rootRef} className={`flex h-full flex-col rounded-lg border bg-panel ${dragOver ? "border-accent" : "border-line"}`}>
       <div className={`flex items-center gap-1 border-b border-line p-2 ${compact ? "flex-wrap" : ""}`}>
-        <IconButton title="Back" disabled={!back.length} onClick={() => { const b = back[back.length - 1]; setBack(back.slice(0, -1)); setFwd([path, ...fwd]); setPath(b); }}>
+        <IconButton title={t("Back")} disabled={!back.length} onClick={() => { const b = back[back.length - 1]; setBack(back.slice(0, -1)); setFwd([path, ...fwd]); setPath(b); }}>
           <ArrowLeft size={15} />
         </IconButton>
-        <IconButton title="Forward" disabled={!fwd.length} onClick={() => { const f = fwd[0]; setFwd(fwd.slice(1)); setBack([...back, path]); setPath(f); }}>
+        <IconButton title={t("Forward")} disabled={!fwd.length} onClick={() => { const f = fwd[0]; setFwd(fwd.slice(1)); setBack([...back, path]); setPath(f); }}>
           <ArrowRight size={15} />
         </IconButton>
-        <IconButton title="Parent folder" disabled={path === "/"} onClick={() => navigate(parent)}>
+        <IconButton title={t("Parent folder")} disabled={path === "/"} onClick={() => navigate(parent)}>
           <ArrowUp size={15} />
         </IconButton>
-        <IconButton title="Home folder" onClick={async () => navigate(await api.sftpRealpath(sftpId, "."))}>
+        <IconButton title={t("Home folder")} onClick={async () => navigate(await api.sftpRealpath(sftpId, "."))}>
           <Home size={15} />
         </IconButton>
         <form className={compact ? "order-last w-full basis-full" : "flex-1"} onSubmit={(e) => { e.preventDefault(); navigate(pathInput.trim() || "/"); }}>
           <input className="field font-mono !py-1" value={pathInput} onChange={(e) => setPathInput(e.target.value)} />
         </form>
-        <IconButton title="Refresh" onClick={() => load(path)}>
+        <IconButton title={t("Refresh")} onClick={() => load(path)}>
           <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
         </IconButton>
-        {!compact && <input className="field !w-40 !py-1" placeholder="Filter…" value={filter} onChange={(e) => setFilter(e.target.value)} />}
+        {!compact && <input className="field !w-40 !py-1" placeholder={t("Filter…")} value={filter} onChange={(e) => setFilter(e.target.value)} />}
         <div className="mx-1 h-5 w-px bg-line" />
-        <IconButton title="Upload a folder…" onClick={async () => { const d = await open({ title: "Upload folder", directory: true }); if (typeof d === "string") enqueueUploads([d]); }}>
+        <IconButton title={t("Upload a folder…")} onClick={async () => { const d = await open({ title: t("Upload folder"), directory: true }); if (typeof d === "string") enqueueUploads([d]); }}>
           <FolderUp size={15} />
         </IconButton>
-        <IconButton title="Upload files…" onClick={async () => { const f = await open({ title: "Upload files", multiple: true }); if (Array.isArray(f) && f.length) enqueueUploads(f); else if (typeof f === "string") enqueueUploads([f]); }}>
+        <IconButton title={t("Upload files…")} onClick={async () => { const f = await open({ title: t("Upload files"), multiple: true }); if (Array.isArray(f) && f.length) enqueueUploads(f); else if (typeof f === "string") enqueueUploads([f]); }}>
           <Upload size={15} />
         </IconButton>
-        <IconButton title="Download selected" disabled={!selected} onClick={() => { const e = entries.find((x) => x.path === selected); if (e) enqueueDownload(e); }}>
+        <IconButton title={t("Download selected")} disabled={!selected} onClick={() => { const e = entries.find((x) => x.path === selected); if (e) enqueueDownload(e); }}>
           <Download size={15} />
         </IconButton>
-        <IconButton title="New folder" onClick={async () => { const r = await promptDialog({ title: "New folder", label: "Folder name" }); if (r?.value) run(() => api.sftpMkdir(sftpId, path, r.value)); }}>
+        <IconButton title={t("New folder")} onClick={newFolder}>
           <FolderPlus size={15} />
         </IconButton>
-        <IconButton title="New file" onClick={async () => { const r = await promptDialog({ title: "New file", label: "File name" }); if (r?.value) run(() => api.sftpCreateFile(sftpId, path, r.value)); }}>
+        <IconButton title={t("New file")} onClick={newFile}>
           <FilePlus size={15} />
         </IconButton>
       </div>
 
       <div className="min-h-0 flex-1 overflow-auto" onContextMenu={(e) => menu.open(e, [
-        { label: "Refresh", onClick: () => load(path) },
-        { label: "New folder…", onClick: async () => { const r = await promptDialog({ title: "New folder", label: "Folder name" }); if (r?.value) run(() => api.sftpMkdir(sftpId, path, r.value)); } },
-        { label: "New file…", onClick: async () => { const r = await promptDialog({ title: "New file", label: "File name" }); if (r?.value) run(() => api.sftpCreateFile(sftpId, path, r.value)); } },
+        { label: t("Refresh"), onClick: () => load(path) },
+        { label: t("New folder…"), onClick: newFolder },
+        { label: t("New file…"), onClick: newFile },
       ])}>
         {listErr ? (
           <div className="p-6 text-center text-[12.5px] text-err select-text">{listErr}</div>
@@ -325,11 +347,11 @@ export function SftpBrowser({ tabId, terminalId, sessionId, followPath, compact 
           <table className="w-full border-collapse text-[12.5px]">
             <thead className="sticky top-0 z-10 bg-panel-2 text-left text-[11.5px] text-dim">
               <tr>
-                {sortHeader("name", "Name", "w-full")}
-                {sortHeader("size", "Size", "text-right whitespace-nowrap")}
-                {sortHeader("modified", "Modified", "whitespace-nowrap")}
-                {!compact && <th className="px-2 py-1.5 font-medium">Permissions</th>}
-                {!compact && <th className="px-2 py-1.5 font-medium">Owner</th>}
+                {sortHeader("name", t("Name"), "w-full")}
+                {sortHeader("size", t("Size"), "text-right whitespace-nowrap")}
+                {sortHeader("modified", t("Modified"), "whitespace-nowrap")}
+                {!compact && <th className="px-2 py-1.5 font-medium">{t("Permissions")}</th>}
+                {!compact && <th className="px-2 py-1.5 font-medium">{t("Owner")}</th>}
               </tr>
             </thead>
             <tbody>
@@ -364,39 +386,39 @@ export function SftpBrowser({ tabId, terminalId, sessionId, followPath, compact 
             </tbody>
           </table>
         )}
-        {!listErr && !loading && visible.length === 0 && <div className="p-6 text-center text-[12px] text-dim">{filter ? "No files match the filter." : "This folder is empty. Drop files here to upload."}</div>}
+        {!listErr && !loading && visible.length === 0 && <div className="p-6 text-center text-[12px] text-dim">{filter ? t("No files match the filter.") : t("This folder is empty. Drop files here to upload.")}</div>}
       </div>
 
       <div className="border-t border-line">
         <div className="flex items-center gap-2 px-3 py-1.5 text-[11.5px] text-dim">
-          <span>{visible.length} item(s)</span>
+          <span>{t("{n} item(s)", { n: visible.length })}</span>
           <span className="flex-1" />
-          <span>Transfers: {activeTransfers} active · {transfers.length} total</span>
-          {transfers.some((t) => !["queued", "running"].includes(t.state)) && (
-            <button className="text-accent hover:underline" onClick={() => setTransfers((ts) => ts.filter((t) => t.state === "queued" || t.state === "running"))}>
-              Clear finished
+          <span>{t("Transfers: {active} active · {total} total", { active: activeTransfers, total: transfers.length })}</span>
+          {transfers.some((x) => !["queued", "running"].includes(x.state)) && (
+            <button className="text-accent hover:underline" onClick={() => setTransfers((ts) => ts.filter((x) => x.state === "queued" || x.state === "running"))}>
+              {t("Clear finished")}
             </button>
           )}
         </div>
         {transfers.length > 0 && (
           <div className="max-h-36 overflow-auto px-2 pb-2">
-            {transfers.slice().reverse().map((t) => {
-              const pct = t.total ? Math.min(100, Math.round((t.done / t.total) * 100)) : t.state === "done" ? 100 : 0;
+            {transfers.slice().reverse().map((tr) => {
+              const pct = tr.total ? Math.min(100, Math.round((tr.done / tr.total) * 100)) : tr.state === "done" ? 100 : 0;
               return (
-                <div key={t.id} className="flex items-center gap-2 rounded px-1 py-0.5 text-[11.5px]">
-                  {t.kind === "upload" ? <Upload size={12} /> : <Download size={12} />}
-                  <span className="w-48 truncate" title={t.name}>{t.name}</span>
+                <div key={tr.id} className="flex items-center gap-2 rounded px-1 py-0.5 text-[11.5px]">
+                  {tr.kind === "upload" ? <Upload size={12} /> : <Download size={12} />}
+                  <span className="w-48 truncate" title={tr.name}>{tr.name}</span>
                   <div className="h-1.5 flex-1 overflow-hidden rounded bg-panel-2">
-                    <div className={`h-full ${t.state === "failed" ? "bg-err" : t.state === "done" ? "bg-ok" : "bg-accent"}`} style={{ width: `${pct}%` }} />
+                    <div className={`h-full ${tr.state === "failed" ? "bg-err" : tr.state === "done" ? "bg-ok" : "bg-accent"}`} style={{ width: `${pct}%` }} />
                   </div>
-                  <span className="w-36 text-right text-dim">{formatBytes(t.done)}{t.total ? ` / ${formatBytes(t.total)}` : ""}</span>
-                  <Badge tone={t.state === "done" ? "ok" : t.state === "failed" ? "err" : t.state === "running" ? "accent" : "neutral"}>{t.state}</Badge>
-                  {(t.state === "running" || t.state === "queued") && (
-                    <button title="Cancel transfer" className="text-dim hover:text-err" onClick={() => (t.state === "queued" ? setTransfers((ts) => ts.map((x) => (x.id === t.id ? { ...x, state: "cancelled" } : x))) : api.jobCancel(t.id))}>
+                  <span className="w-36 text-right text-dim">{formatBytes(tr.done)}{tr.total ? ` / ${formatBytes(tr.total)}` : ""}</span>
+                  <Badge tone={tr.state === "done" ? "ok" : tr.state === "failed" ? "err" : tr.state === "running" ? "accent" : "neutral"}>{stateLabel(tr.state)}</Badge>
+                  {(tr.state === "running" || tr.state === "queued") && (
+                    <button title={t("Cancel transfer")} className="text-dim hover:text-err" onClick={() => (tr.state === "queued" ? setTransfers((ts) => ts.map((x) => (x.id === tr.id ? { ...x, state: "cancelled" } : x))) : api.jobCancel(tr.id))}>
                       <Ban size={13} />
                     </button>
                   )}
-                  {t.error && <span className="max-w-60 truncate text-err" title={t.error}>{t.error}</span>}
+                  {tr.error && <span className="max-w-60 truncate text-err" title={tr.error}>{tr.error}</span>}
                 </div>
               );
             })}

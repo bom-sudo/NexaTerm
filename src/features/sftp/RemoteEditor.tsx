@@ -4,12 +4,14 @@ import { api, toApiError } from "../../services/api";
 import { toast } from "../../store/ui";
 import { useWorkspace } from "../../store/workspace";
 import { Button, EmptyState, confirmDialog } from "../../components/ui";
+import { useT } from "../../i18n";
 
 /**
  * Basic remote text editor. Saving uploads to a temporary file next to the original, copies the
  * original permissions onto it, and atomically renames it into place (see sftp::write_text_atomic).
  */
 export function RemoteEditor({ tabId, sftpId, path }: { tabId: string; sftpId: string; path: string }) {
+  const t = useT();
   const [original, setOriginal] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [mode, setMode] = useState<number | null>(null);
@@ -41,34 +43,34 @@ export function RemoteEditor({ tabId, sftpId, path }: { tabId: string; sftpId: s
     try {
       await api.sftpWriteText(sftpId, path, text);
       setOriginal(text);
-      toast("success", `Saved ${path}`);
+      toast("success", t("Saved {path}", { path }));
     } catch (e) {
-      toast("error", `Save failed — the original file was not modified. ${toApiError(e).message}`);
+      toast("error", t("Save failed — the original file was not modified. {error}", { error: toApiError(e).message }));
     } finally {
       setSaving(false);
     }
   };
 
-  if (err) return <EmptyState icon={<RotateCw size={28} />} title="Cannot open file"><div className="mb-3 select-text">{err}</div><Button onClick={load}>Retry</Button></EmptyState>;
-  if (original === null) return <EmptyState icon={<Loader2 size={28} className="animate-spin" />} title={`Loading ${name}…`} />;
+  if (err) return <EmptyState icon={<RotateCw size={28} />} title={t("Cannot open file")}><div className="mb-3 select-text">{err}</div><Button onClick={load}>{t("Retry")}</Button></EmptyState>;
+  if (original === null) return <EmptyState icon={<Loader2 size={28} className="animate-spin" />} title={t("Loading {name}…", { name })} />;
 
   return (
     <div className="flex h-full flex-col rounded-lg border border-line bg-panel">
       <div className="flex items-center gap-2 border-b border-line px-3 py-2">
         <div className="min-w-0 flex-1 truncate font-mono text-[12px] text-dim" title={path}>
           {path}
-          {mode != null && <span className="ml-2 text-faint">mode {(mode & 0o7777).toString(8)}</span>}
+          {mode != null && <span className="ml-2 text-faint">{t("mode {mode}", { mode: (mode & 0o7777).toString(8) })}</span>}
         </div>
         <Button
           variant="ghost"
           onClick={async () => {
-            if (!dirty || (await confirmDialog({ title: "Discard changes?", message: "Reload the file from the server and lose your edits?", confirmText: "Reload", danger: true }))) load();
+            if (!dirty || (await confirmDialog({ title: t("Discard changes?"), message: t("Reload the file from the server and lose your edits?"), confirmText: t("Reload"), danger: true }))) load();
           }}
         >
-          <RotateCw size={13} /> Reload
+          <RotateCw size={13} /> {t("Reload")}
         </Button>
         <Button variant="primary" disabled={!dirty || saving} onClick={save}>
-          <Save size={13} /> {saving ? "Saving…" : "Save (Ctrl+S)"}
+          <Save size={13} /> {saving ? t("Saving…") : t("Save (Ctrl+S)")}
         </Button>
       </div>
       <textarea
@@ -83,10 +85,10 @@ export function RemoteEditor({ tabId, sftpId, path }: { tabId: string; sftpId: s
           }
           if (e.key === "Tab") {
             e.preventDefault();
-            const t = e.currentTarget;
-            const { selectionStart: a, selectionEnd: b } = t;
+            const ta = e.currentTarget;
+            const { selectionStart: a, selectionEnd: b } = ta;
             setText(text.slice(0, a) + "\t" + text.slice(b));
-            requestAnimationFrame(() => (t.selectionStart = t.selectionEnd = a + 1));
+            requestAnimationFrame(() => (ta.selectionStart = ta.selectionEnd = a + 1));
           }
         }}
       />

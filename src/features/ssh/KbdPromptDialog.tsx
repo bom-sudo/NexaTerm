@@ -5,14 +5,16 @@ import { api } from "../../services/api";
 import { openDialog } from "../../store/ui";
 import { Button, Field, Modal } from "../../components/ui";
 import type { KbdPrompt } from "../../types";
+import { useT } from "../../i18n";
 
 function Body({ req, close }: { req: KbdPrompt; close: (v: string[] | null) => void }) {
+  const t = useT();
   const [values, setValues] = useState<string[]>(req.prompts.map(() => ""));
   return (
     <Modal
       title={
         <span className="flex items-center gap-2">
-          <KeyRound size={16} className="text-accent" /> {req.name || "Additional authentication"}
+          <KeyRound size={16} className="text-accent" /> {req.name || t("Additional authentication")}
         </span>
       }
       onClose={() => close(null)}
@@ -30,7 +32,7 @@ function Body({ req, close }: { req: KbdPrompt; close: (v: string[] | null) => v
           {req.instructions && <div className="mt-1 whitespace-pre-wrap text-fg">{req.instructions}</div>}
         </div>
         {req.prompts.map((p, i) => (
-          <Field key={i} label={p.text.trim() || `Answer ${i + 1}`}>
+          <Field key={i} label={p.text.trim() || t("Answer {n}", { n: i + 1 })}>
             <input
               className="field font-mono"
               autoFocus={i === 0}
@@ -43,10 +45,10 @@ function Body({ req, close }: { req: KbdPrompt; close: (v: string[] | null) => v
         ))}
         <div className="flex justify-end gap-2">
           <Button type="button" onClick={() => close(null)}>
-            Cancel login
+            {t("Cancel login")}
           </Button>
           <Button variant="primary" type="submit">
-            Continue
+            {t("Continue")}
           </Button>
         </div>
       </form>

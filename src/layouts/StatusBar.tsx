@@ -6,9 +6,11 @@ import { useSettings } from "../store/settings";
 import { useServerMonitor } from "../features/monitor/useServerMonitor";
 import { ServerMonitorBar } from "../features/monitor/ServerMonitorBar";
 import { openUpdateDialog } from "../features/update/UpdateDialog";
+import { useT } from "../i18n";
 
 export function StatusBar() {
   const ws = useWorkspace();
+  const t = useT();
   const [info, setInfo] = useState<AppInfo | null>(null);
   useEffect(() => {
     api.appInfo().then(setInfo).catch(() => {});
@@ -23,7 +25,7 @@ export function StatusBar() {
   const compact = monitor.kind !== "off";
 
   const stateColor = !pane ? "bg-faint" : pane.status === "connected" ? "bg-ok" : pane.status === "connecting" ? "bg-warn" : pane.status === "exited" ? "bg-faint" : "bg-err";
-  const stateText = !pane ? "No active terminal" : { connected: "Connected", connecting: "Connecting…", exited: "Exited", lost: "Connection lost", error: "Error" }[pane.status];
+  const stateText = !pane ? t("No active terminal") : { connected: t("Connected"), connecting: t("Connecting…"), exited: t("Exited"), lost: t("Connection lost"), error: t("Error") }[pane.status];
 
   const item = (label: string, value: React.ReactNode, title?: string) => (
     <div className="flex items-center gap-1 border-l border-line px-2.5" title={title}>
@@ -40,23 +42,23 @@ export function StatusBar() {
       </div>
       {pane && pane.spec.kind === "ssh" && (
         <>
-          {item("Host", pane.host ?? "—", [pane.connectMs != null ? `Connected in ${pane.connectMs} ms` : "", pane.status === "connected" ? "SSH host key verified" : ""].filter(Boolean).join(" · "))}
-          {item("User", pane.username ?? "—")}
-          {!compact && pane.connectMs != null && item("Connect", `${pane.connectMs} ms`, "Time to establish and authenticate the SSH connection")}
-          {!compact && pane.status === "connected" && item("SSH", "host key verified")}
+          {item(t("Host"), pane.host ?? "—", [pane.connectMs != null ? t("Connected in {ms} ms", { ms: pane.connectMs }) : "", pane.status === "connected" ? t("SSH host key verified") : ""].filter(Boolean).join(" · "))}
+          {item(t("User"), pane.username ?? "—")}
+          {!compact && pane.connectMs != null && item(t("Connect"), `${pane.connectMs} ms`, t("Time to establish and authenticate the SSH connection"))}
+          {!compact && pane.status === "connected" && item("SSH", t("host key verified"))}
           <ServerMonitorBar state={monitor} />
         </>
       )}
-      {pane && pane.spec.kind === "local" && item("Shell", pane.spec.label)}
-      {pane?.logging && item("Logging", "on", pane.logging)}
-      {ws.multiExec.enabled && <div className="border-l border-line bg-warn/20 px-2.5 font-semibold text-warn">MULTI-EXEC ({ws.multiExec.selected.length})</div>}
+      {pane && pane.spec.kind === "local" && item(t("Shell"), pane.spec.label)}
+      {pane?.logging && item(t("Logging"), t("on"), pane.logging)}
+      {ws.multiExec.enabled && <div className="border-l border-line bg-warn/20 px-2.5 font-semibold text-warn">{t("MULTI-EXEC ({n})", { n: ws.multiExec.selected.length })}</div>}
       <div className="flex-1" />
-      {item("Sessions", `${connected.length} active · ${sshCount} SSH`)}
-      {!compact && item("Encoding", "UTF-8")}
+      {item(t("Sessions"), t("{n} active · {m} SSH", { n: connected.length, m: sshCount }))}
+      {!compact && item(t("Encoding"), "UTF-8")}
       {info && (
-        <button type="button" className="flex items-center border-l border-line px-2.5 text-dim hover:bg-hover hover:text-fg" title="Check for updates" onClick={() => void openUpdateDialog()}>
+        <button type="button" className="flex items-center border-l border-line px-2.5 text-dim hover:bg-hover hover:text-fg" title={t("Check for updates")} onClick={() => void openUpdateDialog()}>
           NexaTerm {info.version}
-          {info.portable ? " (portable)" : ""}
+          {info.portable ? ` (${t("portable")})` : ""}
         </button>
       )}
     </div>

@@ -9,6 +9,7 @@ import { terminals, bufferText } from "../features/terminal/registry";
 import type { Session, ShellProfile } from "../types";
 import { SessionDialog } from "../features/sessions/SessionDialog";
 import { QuickConnectDialog } from "../features/sessions/QuickConnect";
+import { t } from "../i18n";
 
 export function shellSpec(shell: ShellProfile, cwd: string | null = null): PaneSpec {
   return { kind: "local", program: shell.path, args: shell.args, cwd, label: shell.name, sessionId: null };
@@ -22,11 +23,11 @@ export function defaultShell(): ShellProfile | undefined {
 
 export function newLocalTerminal(opts: { split?: boolean; shell?: ShellProfile } = {}) {
   const shell = opts.shell ?? defaultShell();
-  if (!shell) return toast("error", "No local shell was detected on this system.");
+  if (!shell) return toast("error", t("No local shell was detected on this system."));
   const spec = shellSpec(shell);
   const ws = useWorkspace.getState();
   if (opts.split) {
-    if (!ws.splitActive(spec)) toast("warn", "A tab can hold at most 4 panes.");
+    if (!ws.splitActive(spec)) toast("warn", t("A tab can hold at most 4 panes."));
   } else ws.openTerminal(spec);
 }
 
@@ -44,10 +45,10 @@ export function sessionSpec(s: Session): PaneSpec | null {
 
 export function connectSession(s: Session, opts: { split?: boolean } = {}) {
   const spec = sessionSpec(s);
-  if (!spec) return toast("warn", `${s.protocol.toUpperCase()} sessions are not implemented yet in this version.`);
+  if (!spec) return toast("warn", t("{protocol} sessions are not implemented yet in this version.", { protocol: s.protocol.toUpperCase() }));
   const ws = useWorkspace.getState();
   if (opts.split) {
-    if (!ws.splitActive(spec)) toast("warn", "A tab can hold at most 4 panes.");
+    if (!ws.splitActive(spec)) toast("warn", t("A tab can hold at most 4 panes."));
   } else ws.openTerminal(spec);
   setTimeout(() => useSessions.getState().refresh().catch(() => {}), 1500);
 }
@@ -72,7 +73,7 @@ export function openSftpForActivePane() {
   const p = ws.activePane();
   if (p?.spec.kind === "ssh" && p.terminalId && p.status === "connected") {
     ws.openSftp({ terminalId: p.terminalId, sessionId: p.spec.sessionId, title: `SFTP · ${p.spec.label}` });
-  } else toast("info", "Select a connected SSH terminal first, or right-click an SSH session → Open SFTP.");
+  } else toast("info", t("Select a connected SSH terminal first, or right-click an SSH session → Open SFTP browser."));
 }
 
 function activeHandle() {
@@ -87,24 +88,24 @@ export const terminalActions = {
   scrollBottom: () => activeHandle()?.term.scrollToBottom(),
   async exportOutput() {
     const h = activeHandle();
-    if (!h) return toast("info", "No active terminal.");
-    const path = await save({ title: "Export terminal output", defaultPath: "terminal-output.txt", filters: [{ name: "Text", extensions: ["txt", "log"] }] });
+    if (!h) return toast("info", t("No active terminal."));
+    const path = await save({ title: t("Export terminal output"), defaultPath: "terminal-output.txt", filters: [{ name: t("Text"), extensions: ["txt", "log"] }] });
     if (!path) return;
     await api.writeTextFile(path, bufferText(h.term));
-    toast("success", `Saved ${path}`);
+    toast("success", t("Saved {path}", { path }));
   },
   async toggleLogging() {
     const ws = useWorkspace.getState();
     const p = ws.activePane();
-    if (!p?.terminalId) return toast("info", "No active terminal.");
+    if (!p?.terminalId) return toast("info", t("No active terminal."));
     if (p.logging) {
       const path = await api.logStop(p.terminalId);
       ws.updatePane(p.id, { logging: null });
-      toast("success", `Logging stopped${path ? `: ${path}` : ""}`);
+      toast("success", path ? t("Logging stopped: {path}", { path }) : t("Logging stopped"));
     } else {
       const path = await api.logStart(p.terminalId);
       ws.updatePane(p.id, { logging: path });
-      toast("success", `Logging to ${path}`);
+      toast("success", t("Logging to {path}", { path }));
     }
   },
   fontSize(delta: number) {
@@ -117,7 +118,7 @@ export const terminalActions = {
 export async function sendToActiveTerminal(text: string) {
   const p = useWorkspace.getState().activePane();
   if (!p?.terminalId || p.status !== "connected") {
-    toast("info", "Open or select a connected terminal first.");
+    toast("info", t("Open or select a connected terminal first."));
     return false;
   }
   await api.write(p.terminalId, text);

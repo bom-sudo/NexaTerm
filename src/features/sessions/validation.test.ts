@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { fieldForServerError, validateFields } from "./validation";
 import type { SessionInput } from "../../types";
+import { useSettings } from "../../store/settings";
+
+// The messages are checked in English; do not follow the machine language.
+beforeAll(() => useSettings.setState((s) => ({ settings: { ...s.settings, language: "en" } })));
 
 const ssh = (over: Partial<SessionInput> = {}): SessionInput =>
   ({ name: "", protocol: "ssh", host: "10.0.0.5", port: 22, username: "root", authMethod: "password", keyPath: null, tags: [], options: {}, ...over }) as unknown as SessionInput;

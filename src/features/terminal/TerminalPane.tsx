@@ -15,6 +15,8 @@ import { handleGlobalShortcut } from "../../app/shortcuts";
 import { OutputHighlighter } from "./highlight";
 import { useMacroRecorder } from "../../store/macros";
 import { confirmDialog } from "../../components/ui";
+import { useT } from "../../i18n";
+import { translateError } from "../../i18n/errors";
 
 interface Props {
   tabId: string;
@@ -24,6 +26,7 @@ interface Props {
 }
 
 export function TerminalPane({ tabId, pane, active, visible }: Props) {
+  const t = useT();
   const host = useRef<HTMLDivElement>(null);
   const termRef = useRef<Terminal | null>(null);
   const fitRef = useRef<FitAddon | null>(null);
@@ -80,14 +83,14 @@ export function TerminalPane({ tabId, pane, active, visible }: Props) {
       const lines = text.replace(/\r\n/g, "\n").replace(/\n+$/, "").split("\n");
       if (lines.length > 1 && useSettings.getState().settings.confirmMultilinePaste) {
         const ok = await confirmDialog({
-          title: `Paste ${lines.length} lines?`,
-          confirmText: "Paste",
+          title: t("Paste {n} lines?", { n: lines.length }),
+          confirmText: t("Paste"),
           message: (
             <div className="space-y-2">
-              <p>The text contains line breaks, so each line may run as a separate command.</p>
+              <p>{t("The text contains line breaks, so each line may run as a separate command.")}</p>
               <pre className="max-h-48 overflow-auto rounded-lg border border-line bg-elev p-2 font-mono text-[12px] whitespace-pre-wrap select-text">
                 {lines.slice(0, 20).join("\n")}
-                {lines.length > 20 ? `\n... (${lines.length - 20} more lines)` : ""}
+                {lines.length > 20 ? "\n" + t("... ({n} more lines)", { n: lines.length - 20 }) : ""}
               </pre>
             </div>
           ),
@@ -326,7 +329,7 @@ export function TerminalPane({ tabId, pane, active, visible }: Props) {
   const closeThisPane = async () => {
     const live = pane.spec.kind === "ssh" && pane.status === "connected";
     if (live && useSettings.getState().settings.confirmCloseConnected) {
-      const ok = await confirmDialog({ title: "Close pane", message: `Disconnect ${pane.spec.label} and close this pane?`, confirmText: "Close", danger: true });
+      const ok = await confirmDialog({ title: t("Close pane"), message: t("Disconnect {name} and close this pane?", { name: pane.spec.label }), confirmText: t("Close"), danger: true });
       if (!ok) return;
     }
     closePane(tabId, pane.id);
@@ -340,15 +343,15 @@ export function TerminalPane({ tabId, pane, active, visible }: Props) {
       style={{ background: bg }}
       onMouseDown={() => setActivePane(tabId, pane.id)}
     >
-      {selected && <div className="absolute top-1 right-9 z-10 rounded bg-warn px-1.5 text-[10px] font-bold text-black">MULTI-EXEC</div>}
+      {selected && <div className="absolute top-1 right-9 z-10 rounded bg-warn px-1.5 text-[10px] font-bold text-black">{t("MULTI-EXEC")}</div>}
       {paneCount > 1 && (
         <button
           type="button"
           className={`absolute top-1.5 right-1.5 z-20 rounded-md border border-line-strong bg-panel/90 p-1 text-dim shadow hover:border-err hover:text-err ${
             active ? "opacity-100" : "opacity-0 group-hover/pane:opacity-100"
           }`}
-          title="Close this pane"
-          aria-label="Close this pane"
+          title={t("Close this pane")}
+          aria-label={t("Close this pane")}
           onMouseDown={(e) => e.stopPropagation()}
           onClick={() => void closeThisPane()}
         >
@@ -360,7 +363,7 @@ export function TerminalPane({ tabId, pane, active, visible }: Props) {
           <input
             autoFocus
             className="field !w-56 !py-1"
-            placeholder="Search terminal…"
+            placeholder={t("Search terminal…")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
@@ -372,15 +375,15 @@ export function TerminalPane({ tabId, pane, active, visible }: Props) {
               }
             }}
           />
-          <button className="p-1 text-dim hover:text-fg" title="Previous (Shift+Enter)" onClick={() => find(-1)}>
+          <button className="p-1 text-dim hover:text-fg" title={t("Previous (Shift+Enter)")} onClick={() => find(-1)}>
             <ChevronUp size={15} />
           </button>
-          <button className="p-1 text-dim hover:text-fg" title="Next (Enter)" onClick={() => find(1)}>
+          <button className="p-1 text-dim hover:text-fg" title={t("Next (Enter)")} onClick={() => find(1)}>
             <ChevronDown size={15} />
           </button>
           <button
             className="p-1 text-dim hover:text-fg"
-            title="Close (Esc)"
+            title={t("Close (Esc)")}
             onClick={() => {
               setSearchOpen(false);
               searchRef.current?.clearDecorations();
@@ -393,20 +396,20 @@ export function TerminalPane({ tabId, pane, active, visible }: Props) {
       <div ref={host} className="min-h-0 flex-1" />
       {pane.status === "connecting" && pane.spec.kind === "ssh" && (
         <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 rounded-md bg-panel/90 px-2 py-1 text-[12px] text-dim">
-          <Loader2 size={14} className="animate-spin" /> Connecting…
+          <Loader2 size={14} className="animate-spin" /> {t("Connecting…")}
         </div>
       )}
       {(pane.status === "error" || pane.status === "lost" || pane.status === "exited") && (
         <div className="absolute right-3 bottom-3 flex items-center gap-2 rounded-lg border border-line-strong bg-panel px-3 py-2 shadow-xl">
           <PlugZap size={15} className={pane.status === "exited" ? "text-dim" : "text-err"} />
-          <span className="max-w-[320px] truncate text-[12px] text-dim" title={pane.error}>
-            {pane.status === "exited" ? "Session ended" : pane.status === "lost" ? "Connection lost" : pane.error}
+          <span className="max-w-[320px] truncate text-[12px] text-dim" title={pane.error && translateError(pane.error)}>
+            {pane.status === "exited" ? t("Session ended") : pane.status === "lost" ? t("Connection lost") : pane.error && translateError(pane.error)}
           </span>
           <Button variant="primary" className="!px-2 !py-1" onClick={() => reconnectPane(pane.id)}>
-            <RotateCw size={13} /> {pane.spec.kind === "ssh" ? "Reconnect" : "Restart"}
+            <RotateCw size={13} /> {pane.spec.kind === "ssh" ? t("Reconnect") : t("Restart")}
           </Button>
           <Button variant="ghost" className="!px-2 !py-1" onClick={() => closePane(tabId, pane.id)}>
-            Close
+            {t("Close")}
           </Button>
         </div>
       )}

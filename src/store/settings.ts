@@ -23,6 +23,8 @@ export interface Settings {
   confirmMultilinePaste: boolean;
   /** Show the SSH server's CPU, memory, disk and network in the status bar. */
   serverMonitor: boolean;
+  /** UI language: "system" follows Windows / the desktop language. */
+  language: "system" | "en" | "th";
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -43,6 +45,7 @@ export const DEFAULT_SETTINGS: Settings = {
   highlightOutput: true,
   confirmMultilinePaste: true,
   serverMonitor: true,
+  language: "system",
 };
 
 interface SettingsStore {

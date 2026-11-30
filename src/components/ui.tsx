@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type ButtonHTMLAttributes } from "react";
 import { AlertTriangle, CheckCircle2, Info, X, XCircle } from "lucide-react";
 import { openDialog, useUi } from "../store/ui";
+import { t, useT } from "../i18n";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
@@ -33,6 +34,7 @@ export function IconButton({ title, active, className = "", ...p }: ButtonHTMLAt
 }
 
 export function Modal({ title, onClose, children, footer, width = 520 }: { title: ReactNode; onClose: () => void; children: ReactNode; footer?: ReactNode; width?: number }) {
+  useT(); // re-render on language change
   useEffect(() => {
     const h = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", h);
@@ -43,7 +45,7 @@ export function Modal({ title, onClose, children, footer, width = 520 }: { title
       <div className="flex max-h-[90vh] w-full flex-col rounded-xl border border-line-strong bg-panel shadow-2xl" style={{ maxWidth: width }} role="dialog" aria-modal>
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
           <div className="text-[14px] font-semibold">{title}</div>
-          <IconButton title="Close" onClick={onClose}>
+          <IconButton title={t("Close")} onClick={onClose}>
             <X size={16} />
           </IconButton>
         </div>
@@ -61,9 +63,9 @@ export function confirmDialog(opts: { title: string; message: ReactNode; confirm
       onClose={() => close(false)}
       footer={
         <>
-          <Button onClick={() => close(false)}>Cancel</Button>
+          <Button onClick={() => close(false)}>{t("Cancel")}</Button>
           <Button variant={opts.danger ? "danger" : "primary"} onClick={() => close(true)} autoFocus>
-            {opts.confirmText ?? "OK"}
+            {opts.confirmText ?? t("OK")}
           </Button>
         </>
       }
@@ -74,6 +76,7 @@ export function confirmDialog(opts: { title: string; message: ReactNode; confirm
 }
 
 function PromptBody({ label, initial, secret, close, checkbox }: { label: string; initial: string; secret?: boolean; checkbox?: string; close: (v: { value: string; checked: boolean } | null) => void }) {
+  useT();
   const [v, setV] = useState(initial);
   const [checked, setChecked] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
@@ -94,10 +97,10 @@ function PromptBody({ label, initial, secret, close, checkbox }: { label: string
       )}
       <div className="mt-4 flex justify-end gap-2">
         <Button type="button" onClick={() => close(null)}>
-          Cancel
+          {t("Cancel")}
         </Button>
         <Button variant="primary" type="submit">
-          OK
+          {t("OK")}
         </Button>
       </div>
     </form>
@@ -125,14 +128,15 @@ export function DialogHost() {
 
 export function Toasts() {
   const { toasts, dismiss } = useUi();
+  useT();
   const icon = { info: <Info size={16} className="text-accent" />, success: <CheckCircle2 size={16} className="text-ok" />, error: <XCircle size={16} className="text-err" />, warn: <AlertTriangle size={16} className="text-warn" /> };
   return (
     <div className="pointer-events-none fixed right-4 bottom-10 z-[60] flex w-[360px] flex-col gap-2">
-      {toasts.map((t) => (
-        <div key={t.id} className="pointer-events-auto flex items-start gap-2 rounded-lg border border-line-strong bg-panel px-3 py-2.5 shadow-xl">
-          <div className="mt-0.5">{icon[t.kind]}</div>
-          <div className="flex-1 text-[12.5px] leading-snug break-words select-text">{t.text}</div>
-          <button className="text-faint hover:text-fg" onClick={() => dismiss(t.id)} aria-label="Dismiss">
+      {toasts.map((item) => (
+        <div key={item.id} className="pointer-events-auto flex items-start gap-2 rounded-lg border border-line-strong bg-panel px-3 py-2.5 shadow-xl">
+          <div className="mt-0.5">{icon[item.kind]}</div>
+          <div className="flex-1 text-[12.5px] leading-snug break-words select-text">{item.text}</div>
+          <button className="text-faint hover:text-fg" onClick={() => dismiss(item.id)} aria-label={t("Dismiss")}>
             <X size={14} />
           </button>
         </div>

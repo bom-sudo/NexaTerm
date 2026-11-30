@@ -8,10 +8,14 @@ import { Button, Field, IconButton, Modal, confirmDialog, useContextMenu } from 
 import { applyVariables, dangerReasons, parseVariables } from "../../utils/commands";
 import { sendToActiveTerminal } from "../../app/actions";
 import type { Snippet } from "../../types";
+import { useT } from "../../i18n";
+import { translateError } from "../../i18n/errors";
+import { withNodes } from "../ssh/connect";
 
 const CATEGORIES = ["General", "Linux Administration", "Windows Administration", "Network", "Docker", "Database", "Service Management", "Logs", "Security Diagnostics"];
 
 function SnippetEditor({ snippet, onClose }: { snippet?: Snippet; onClose: (saved: boolean) => void }) {
+  const t = useT();
   const [f, setF] = useState({ name: snippet?.name ?? "", category: snippet?.category ?? "General", command: snippet?.command ?? "", description: snippet?.description ?? "" });
   const [err, setErr] = useState<string | null>(null);
   const save = async () => {
@@ -19,29 +23,29 @@ function SnippetEditor({ snippet, onClose }: { snippet?: Snippet; onClose: (save
       await api.snippetSave(snippet?.id ?? null, { ...f, description: f.description || null });
       onClose(true);
     } catch (e) {
-      setErr(toApiError(e).message);
+      setErr(translateError(toApiError(e).message));
     }
   };
   return (
     <Modal
-      title={snippet ? "Edit snippet" : "New snippet"}
+      title={snippet ? t("Edit snippet") : t("New snippet")}
       onClose={() => onClose(false)}
       width={560}
       footer={
         <>
           {err && <span className="mr-auto self-center text-[12px] text-err">{err}</span>}
-          <Button onClick={() => onClose(false)}>Cancel</Button>
+          <Button onClick={() => onClose(false)}>{t("Cancel")}</Button>
           <Button variant="primary" onClick={save}>
-            Save
+            {t("Save")}
           </Button>
         </>
       }
     >
       <div className="space-y-3">
-        <Field label="Name">
+        <Field label={t("Name")}>
           <input className="field" autoFocus value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
         </Field>
-        <Field label="Category">
+        <Field label={t("Category")}>
           <input className="field" list="snippet-cats" value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })} />
           <datalist id="snippet-cats">
             {CATEGORIES.map((c) => (
@@ -49,10 +53,16 @@ function SnippetEditor({ snippet, onClose }: { snippet?: Snippet; onClose: (save
             ))}
           </datalist>
         </Field>
-        <Field label="Command" hint={<>Variables: <code>{"{{name}}"}</code> or <code>{"{{name:default}}"}</code> — you are asked for values when running.</>}>
+        <Field
+          label={t("Command")}
+          hint={withNodes(t("Variables: {plain} or {withDefault} — you are asked for values when running."), {
+            plain: <code>{"{{name}}"}</code>,
+            withDefault: <code>{"{{name:default}}"}</code>,
+          })}
+        >
           <textarea className="field font-mono" rows={4} value={f.command} onChange={(e) => setF({ ...f, command: e.target.value })} />
         </Field>
-        <Field label="Description">
+        <Field label={t("Description")}>
           <input className="field" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} />
         </Field>
       </div>
@@ -61,6 +71,7 @@ function SnippetEditor({ snippet, onClose }: { snippet?: Snippet; onClose: (save
 }
 
 function RunDialog({ snippet, onClose }: { snippet: Snippet; onClose: (cmd: string | null) => void }) {
+  const t = useT();
   const vars = parseVariables(snippet.command);
   const [values, setValues] = useState<Record<string, string>>(Object.fromEntries(vars.map((v) => [v.name, v.defaultValue])));
   const [enter, setEnter] = useState(true);
@@ -70,14 +81,14 @@ function RunDialog({ snippet, onClose }: { snippet: Snippet; onClose: (cmd: stri
   const remote = pane?.spec.kind === "ssh";
   return (
     <Modal
-      title={`Run “${snippet.name}”`}
+      title={t("Run “{name}”", { name: snippet.name })}
       onClose={() => onClose(null)}
       width={560}
       footer={
         <>
-          <Button onClick={() => onClose(null)}>Cancel</Button>
+          <Button onClick={() => onClose(null)}>{t("Cancel")}</Button>
           <Button variant={danger.length ? "danger" : "primary"} onClick={() => onClose(cmd + (enter ? "\r" : ""))} disabled={!pane}>
-            <Play size={13} /> Run in {pane ? pane.spec.label : "—"}
+            <Play size={13} /> {t("Run in {name}", { name: pane ? pane.spec.label : "—" })}
           </Button>
         </>
       }
@@ -89,18 +100,22 @@ function RunDialog({ snippet, onClose }: { snippet: Snippet; onClose: (cmd: stri
           </Field>
         ))}
         <div>
-          <div className="label">This will be sent to {remote ? <b className="text-warn">remote server {pane?.host ?? pane?.spec.label}</b> : "the active terminal"}:</div>
+          <div className="label">
+            {withNodes(t("This will be sent to {target}:"), {
+              target: remote ? <b className="text-warn">{t("remote server {host}", { host: pane?.host ?? pane?.spec.label ?? "" })}</b> : t("the active terminal"),
+            })}
+          </div>
           <pre className="max-h-40 overflow-auto rounded-lg border border-line bg-elev p-3 font-mono text-[12px] whitespace-pre-wrap select-text">{cmd}</pre>
         </div>
         {danger.length > 0 && (
           <div className="flex gap-2 rounded-lg border border-err/40 bg-err/10 p-3 text-[12.5px]">
             <AlertTriangle size={16} className="shrink-0 text-err" />
-            <div>Potentially destructive: {danger.join("; ")}.</div>
+            <div>{t("Potentially destructive: {reasons}.", { reasons: danger.join("; ") })}</div>
           </div>
         )}
-        {!pane && <div className="text-[12px] text-err">Open or select a terminal first.</div>}
+        {!pane && <div className="text-[12px] text-err">{t("Open or select a terminal first.")}</div>}
         <label className="flex items-center gap-2 text-[12.5px]">
-          <input type="checkbox" checked={enter} onChange={(e) => setEnter(e.target.checked)} /> Press Enter after inserting
+          <input type="checkbox" checked={enter} onChange={(e) => setEnter(e.target.checked)} /> {t("Press Enter after inserting")}
         </label>
       </div>
     </Modal>
@@ -113,11 +128,12 @@ export async function runSnippet(s: Snippet) {
 }
 
 export function SnippetsPanel() {
+  const t = useT();
   const [snippets, setSnippets] = useState<Snippet[]>([]);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const menu = useContextMenu();
-  const load = () => api.snippetsList().then(setSnippets).catch((e) => toast("error", toApiError(e).message));
+  const load = () => api.snippetsList().then(setSnippets).catch((e) => toast("error", translateError(toApiError(e).message)));
   useEffect(() => {
     load();
   }, []);
@@ -130,7 +146,7 @@ export function SnippetsPanel() {
     if (await openDialog<boolean>((close) => <SnippetEditor snippet={s} onClose={close} />)) load();
   };
   const del = async (s: Snippet) => {
-    if (await confirmDialog({ title: "Delete snippet", message: `Delete “${s.name}”?`, confirmText: "Delete", danger: true })) {
+    if (await confirmDialog({ title: t("Delete snippet"), message: t("Delete “{name}”?", { name: s.name }), confirmText: t("Delete"), danger: true })) {
       await api.snippetDelete(s.id);
       load();
     }
@@ -141,14 +157,14 @@ export function SnippetsPanel() {
       <div className="space-y-2 p-2">
         <div className="relative">
           <Search size={13} className="absolute top-2.5 left-2.5 text-faint" />
-          <input className="field !pl-8" placeholder="Search commands" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="field !pl-8" placeholder={t("Search commands")} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <div className="flex gap-1">
           <Button variant="primary" className="!px-2" onClick={() => edit()}>
-            <Plus size={14} /> New
+            <Plus size={14} /> {t("New")}
           </Button>
           <select className="field !py-1 !text-[11.5px]" value={cat} onChange={(e) => setCat(e.target.value)}>
-            <option value="">All categories</option>
+            <option value="">{t("All categories")}</option>
             {cats.map((c) => (
               <option key={c}>{c}</option>
             ))}
@@ -156,7 +172,7 @@ export function SnippetsPanel() {
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-auto px-1 pb-2">
-        {grouped.length === 0 && <div className="p-4 text-center text-[12px] text-dim">No snippets{q ? " match" : ""}.</div>}
+        {grouped.length === 0 && <div className="p-4 text-center text-[12px] text-dim">{q ? t("No snippets match.") : t("No snippets.")}</div>}
         {grouped.map(([c, items]) => (
           <div key={c} className="mb-2">
             <div className="px-2 py-1 text-[11px] font-semibold tracking-wide text-dim uppercase">{c}</div>
@@ -167,19 +183,19 @@ export function SnippetsPanel() {
                 onDoubleClick={() => runSnippet(s)}
                 onContextMenu={(e) =>
                   menu.open(e, [
-                    { label: "Run in active terminal…", icon: <SquareTerminal size={13} />, onClick: () => runSnippet(s) },
-                    { label: "Copy command", icon: <Copy size={13} />, onClick: () => writeText(s.command).then(() => toast("success", "Copied")) },
-                    { label: "Edit…", icon: <Pencil size={13} />, onClick: () => edit(s) },
-                    { label: "Delete", icon: <Trash2 size={13} />, danger: true, onClick: () => del(s) },
+                    { label: t("Run in active terminal…"), icon: <SquareTerminal size={13} />, onClick: () => runSnippet(s) },
+                    { label: t("Copy command"), icon: <Copy size={13} />, onClick: () => writeText(s.command).then(() => toast("success", t("Copied"))) },
+                    { label: t("Edit…"), icon: <Pencil size={13} />, onClick: () => edit(s) },
+                    { label: t("Delete"), icon: <Trash2 size={13} />, danger: true, onClick: () => del(s) },
                   ])
                 }
               >
                 <div className="flex items-center gap-1">
                   <div className="min-w-0 flex-1 truncate text-[12.5px]">{s.name}</div>
-                  <IconButton title="Run in active terminal" className="hidden !h-6 !w-6 group-hover:inline-flex" onClick={() => runSnippet(s)}>
+                  <IconButton title={t("Run in active terminal")} className="hidden !h-6 !w-6 group-hover:inline-flex" onClick={() => runSnippet(s)}>
                     <Play size={12} />
                   </IconButton>
-                  <IconButton title="Copy" className="hidden !h-6 !w-6 group-hover:inline-flex" onClick={() => writeText(s.command).then(() => toast("success", "Copied"))}>
+                  <IconButton title={t("Copy")} className="hidden !h-6 !w-6 group-hover:inline-flex" onClick={() => writeText(s.command).then(() => toast("success", t("Copied")))}>
                     <Copy size={12} />
                   </IconButton>
                 </div>
