@@ -44,6 +44,31 @@ export function sessionSpec(s: Session): PaneSpec | null {
   return null;
 }
 
+/** Open a saved session in an existing (empty) pane. Returns false when nothing was opened there. */
+export function connectSessionInPane(paneId: string, s: Session): boolean {
+  if (s.protocol === "rdp") {
+    // RDP เปิดในหน้าต่าง Remote Desktop ของ Windows เอง ช่องนี้จึงยังว่างไว้ให้เลือกอย่างอื่น
+    connectSession(s);
+    return false;
+  }
+  const spec = sessionSpec(s);
+  if (!spec) {
+    toast("warn", t("{protocol} sessions are not implemented yet in this version.", { protocol: s.protocol.toUpperCase() }));
+    return false;
+  }
+  useWorkspace.getState().replacePane(paneId, spec);
+  setTimeout(() => useSessions.getState().refresh().catch(() => {}), 1500);
+  return true;
+}
+
+/** Open the active tab as a grid of `count` panes; new panes start empty so each can open something different. */
+export function splitIntoEmptyPanes(count: number, layout?: "columns" | "rows" | "grid") {
+  const ws = useWorkspace.getState();
+  const tab = ws.tabs.find((x) => x.id === ws.activeTab);
+  if (!tab || tab.kind !== "terminal") ws.openTerminal({ kind: "empty", label: t("New tab") });
+  useWorkspace.getState().fillEmpty(count, layout);
+}
+
 export function connectSession(s: Session, opts: { split?: boolean } = {}) {
   if (s.protocol === "rdp") {
     // RDP opens in the system Remote Desktop window, not in a terminal pane.
@@ -74,8 +99,10 @@ export async function editSessionDialog(s: Session) {
   if (updated) await useSessions.getState().refresh();
 }
 
-export function quickConnectDialog() {
-  return openDialog<null>((close) => <QuickConnectDialog onClose={() => close(null)} />);
+export function quickConnectDialog(paneId?: string) {
+  return openDialog<null>((close) => (
+    <QuickConnectDialog onClose={() => close(null)} onConnect={paneId ? (s) => connectSessionInPane(paneId, s) : undefined} />
+  ));
 }
 
 export function openSftpForActivePane() {

@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Monitor, Plus, Server, Zap } from "lucide-react";
 import { useWorkspace, type Tab } from "../store/workspace";
 import { TerminalPane } from "../features/terminal/TerminalPane";
+import { PaneLauncher } from "../features/terminal/PaneLauncher";
 import { SftpBrowser } from "../features/sftp/SftpBrowser";
 import { RemoteEditor } from "../features/sftp/RemoteEditor";
 import { TunnelsView } from "../features/tunnels/TunnelsView";
@@ -63,7 +64,11 @@ function TerminalTabView({ tab, visible }: { tab: Extract<Tab, { kind: "terminal
         const [x, y, w, h] = rects[i];
         return (
           <div key={p.id} className="absolute p-[3px]" style={{ left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` }}>
-            <TerminalPane tabId={tab.id} pane={p} active={tab.activePane === p.id} visible={visible} />
+            {p.spec.kind === "empty" ? (
+              <PaneLauncher tabId={tab.id} pane={p} active={tab.activePane === p.id} />
+            ) : (
+              <TerminalPane tabId={tab.id} pane={p} active={tab.activePane === p.id} visible={visible} />
+            )}
           </div>
         );
       })}

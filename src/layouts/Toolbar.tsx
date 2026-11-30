@@ -10,7 +10,7 @@ import { useMacroRecorder } from "../store/macros";
 import { toggleMacroRecording } from "../features/macros/MacrosPanel";
 import { useContextMenu, type MenuItem } from "../components/ui";
 import { useT } from "../i18n";
-import { newLocalTerminal, newSessionDialog, openSftpForActivePane, quickConnectDialog, terminalActions } from "../app/actions";
+import { newLocalTerminal, newSessionDialog, openSftpForActivePane, quickConnectDialog, splitIntoEmptyPanes, terminalActions } from "../app/actions";
 
 /** Toolbar button: icon with its name underneath (or icon only, per Settings). */
 function ToolButton({
@@ -77,20 +77,29 @@ export function Toolbar() {
         : []),
     ]);
 
-  const two = !!term && term.panes.length === 2;
   const layoutMenu = (e: MouseEvent<HTMLButtonElement>) =>
     openMenu(e, [
-      { label: t("Layout: side by side"), icon: <Columns2 size={14} />, disabled: !two, onClick: () => term && ws.setLayout(term.id, "columns") },
-      { label: t("Layout: stacked"), icon: <Rows2 size={14} />, disabled: !two, onClick: () => term && ws.setLayout(term.id, "rows") },
+      // ช่องที่เพิ่มใหม่จะว่างไว้ ให้ผู้ใช้เลือกเปิด SSH / Local / Telnet / Serial / RDP แยกกันได้ทีละช่อง
       {
-        label: t("Four-pane grid: add panes until the tab has 4"),
-        icon: <Grid2x2 size={14} />,
-        disabled: !term || term.panes.length >= 4,
-        onClick: () => {
-          if (!term) return;
-          for (let i = term.panes.length; i < 4; i++) newLocalTerminal({ split: true });
-        },
+        label: t("Two panes side by side"),
+        icon: <Columns2 size={14} />,
+        disabled: !!term && term.panes.length > 2,
+        onClick: () => splitIntoEmptyPanes(2, "columns"),
       },
+      {
+        label: t("Two panes stacked"),
+        icon: <Rows2 size={14} />,
+        disabled: !!term && term.panes.length > 2,
+        onClick: () => splitIntoEmptyPanes(2, "rows"),
+      },
+      {
+        label: t("Four-pane grid (choose what opens in each pane)"),
+        icon: <Grid2x2 size={14} />,
+        disabled: !!term && term.panes.length >= 4,
+        onClick: () => splitIntoEmptyPanes(4, "grid"),
+      },
+      { label: "", separator: true, onClick: () => {} },
+      { label: t("Add an empty pane"), icon: <Plus size={14} />, disabled: !!term && term.panes.length >= 4, onClick: () => splitIntoEmptyPanes((term?.panes.length ?? 0) + 1) },
     ]);
 
   const terminalMenu = (e: MouseEvent<HTMLButtonElement>) =>
@@ -117,7 +126,7 @@ export function Toolbar() {
       <ToolButton labels={labels} icon={<TerminalSquare size={size} />} label={t("Shells")} title={t("Choose shell")} menu onClick={shellMenu} />
       <Sep labels={labels} />
       <ToolButton labels={labels} icon={<Columns2 size={size} />} label={t("Split")} title={t("Split: add a local terminal pane to this tab")} onClick={() => newLocalTerminal({ split: true })} />
-      <ToolButton labels={labels} icon={<LayoutPanelLeft size={size} />} label={t("Layout")} title={t("Layout")} menu disabled={!term} onClick={layoutMenu} />
+      <ToolButton labels={labels} icon={<LayoutPanelLeft size={size} />} label={t("Layout")} title={t("Layout")} menu onClick={layoutMenu} />
       <ToolButton labels={labels} icon={<Radio size={size} />} label={t("MultiExec")} title={t("Multi-execution: send input to several terminals")} active={ws.multiExec.enabled} onClick={() => ws.setMultiExec({ enabled: !ws.multiExec.enabled })} />
       <Sep labels={labels} />
       <ToolButton labels={labels} icon={<FolderSync size={size} />} label="SFTP" title={t("Open SFTP for the active SSH terminal")} disabled={pane?.spec.kind !== "ssh"} onClick={openSftpForActivePane} />

@@ -248,7 +248,7 @@ export function TerminalPane({ tabId, pane, active, visible }: Props) {
           if (disposed) return void api.close(id);
           idRef.current = id;
           updatePane(pane.id, { terminalId: id, status: "connected", error: undefined });
-        } else {
+        } else if (pane.spec.kind === "ssh") {
           const sessionId = pane.spec.sessionId;
           term.write(`\x1b[90mConnecting to ${pane.spec.label}…\x1b[0m\r\n`);
           const r = await withSshPrompts(sessionId, (s) => {
@@ -407,6 +407,9 @@ export function TerminalPane({ tabId, pane, active, visible }: Props) {
           </span>
           <Button variant="primary" className="!px-2 !py-1" onClick={() => reconnectPane(pane.id)}>
             <RotateCw size={13} /> {pane.spec.kind === "ssh" ? t("Reconnect") : t("Restart")}
+          </Button>
+          <Button variant="ghost" className="!px-2 !py-1" title={t("Open a different session in this pane")} onClick={() => useWorkspace.getState().replacePane(pane.id, { kind: "empty", label: "" })}>
+            {t("Open other…")}
           </Button>
           <Button variant="ghost" className="!px-2 !py-1" onClick={() => closePane(tabId, pane.id)}>
             {t("Close")}

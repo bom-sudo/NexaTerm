@@ -24,7 +24,7 @@ until the project has more public adoption; Windows shows the SmartScreen screen
 
 | Suite | Count |
 |---|---|
-| Frontend type check + Vitest | 43 tests |
+| Frontend type check + Vitest | 58 tests |
 | Rust unit tests | 80 (+2 network tests run by hand: live update check and installer download/checksum) |
 | SSH/SFTP/tunnel/monitor integration (bundled mock SSH server) | 15 |
 | Telnet integration (scripted server) | 2 |
@@ -45,7 +45,7 @@ forwarding against a server, real MobaXterm/PuTTY export files, the Linux packag
 
 | Module | Status |
 |---|---|
-| Terminal emulator, tabs, split panes (with per-pane close), local shells | Done |
+| Terminal emulator, tabs, split panes (with per-pane close; 2/4-pane layouts where each pane picks its own SSH, local, Telnet, Serial or RDP session), local shells | Done |
 | SSH client, host-key verification, session manager | Done |
 | SFTP, remote editor, folder transfer, permissions, side panel | Done (follow-folder needs bash/zsh on the server) |
 | Tunnels, multi-execution, key manager, network tools, snippets, macros | Done |

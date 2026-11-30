@@ -3,7 +3,7 @@ import { api, toApiError } from "../../services/api";
 import { useSessions } from "../../store/sessions";
 import { Button, Field, Modal } from "../../components/ui";
 import { connectSession } from "../../app/actions";
-import type { AuthMethod } from "../../types";
+import type { AuthMethod, Session } from "../../types";
 import { useT } from "../../i18n";
 
 /** Parses `user@host:port`, `host`, `host:port`, `user@[v6]:port`. */
@@ -16,7 +16,7 @@ export function parseTarget(text: string): { user: string; host: string; port: n
   return { user: m[1] ?? "", host: m[2].replace(/^\[|\]$/g, ""), port };
 }
 
-export function QuickConnectDialog({ onClose }: { onClose: () => void }) {
+export function QuickConnectDialog({ onClose, onConnect }: { onClose: () => void; onConnect?: (s: Session) => void }) {
   const t = useT();
   const [target, setTarget] = useState("");
   const [auth, setAuth] = useState<AuthMethod>("password");
@@ -43,7 +43,8 @@ export function QuickConnectDialog({ onClose }: { onClose: () => void }) {
       });
       await useSessions.getState().refresh();
       onClose();
-      connectSession(s);
+      if (onConnect) onConnect(s);
+      else connectSession(s);
     } catch (e) {
       setErr(toApiError(e).message);
     }

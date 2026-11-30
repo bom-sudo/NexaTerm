@@ -1,13 +1,15 @@
 import { create } from "zustand";
 import { uid } from "../utils/commands";
 
-export type PaneStatus = "connecting" | "connected" | "exited" | "lost" | "error";
+export type PaneStatus = "idle" | "connecting" | "connected" | "exited" | "lost" | "error";
 
 /** What a terminal pane should launch. */
 export type PaneSpec =
   | { kind: "local"; program: string; args: string[]; cwd: string | null; label: string; sessionId: string | null }
   | { kind: "ssh"; sessionId: string; label: string }
-  | { kind: "session"; sessionId: string; label: string; protocol: "telnet" | "serial" };
+  | { kind: "session"; sessionId: string; label: string; protocol: "telnet" | "serial" }
+  /** A pane waiting for the user to choose what to open in it. */
+  | { kind: "empty"; label: string };
 
 export interface Pane {
   id: string;
@@ -42,6 +44,10 @@ interface WorkspaceStore {
 
   openTerminal: (spec: PaneSpec) => void;
   splitActive: (spec: PaneSpec) => boolean;
+  /** Add empty panes to the active terminal tab until it has `count` panes. */
+  fillEmpty: (count: number, layout?: Layout) => void;
+  /** Launch `spec` in an existing pane (used by empty panes). */
+  replacePane: (paneId: string, spec: PaneSpec) => void;
   setLayout: (tabId: string, layout: Layout) => void;
   setRatios: (tabId: string, ratios: { col: number; row: number }) => void;
   closePane: (tabId: string, paneId: string) => void;
@@ -65,7 +71,7 @@ interface WorkspaceStore {
 const MAX_PANES = 4;
 
 function newPane(spec: PaneSpec): Pane {
-  return { id: uid(), spec, generation: 0, status: "connecting" };
+  return { id: uid(), spec, generation: 0, status: spec.kind === "empty" ? "idle" : "connecting" };
 }
 
 function layoutFor(n: number, current: Layout): Layout {
@@ -98,6 +104,29 @@ export const useWorkspace = create<WorkspaceStore>((set, get) => ({
     set({ tabs: get().tabs.map((x) => (x.id === t.id ? { ...t, panes, layout: layoutFor(panes.length, t.layout), activePane: pane.id } : x)) });
     return true;
   },
+
+  fillEmpty: (count, layout) => {
+    const t = get().tabs.find((x) => x.id === get().activeTab);
+    if (!t || t.kind !== "terminal") return;
+    const add = Math.max(0, Math.min(count, MAX_PANES) - t.panes.length);
+    const extra = Array.from({ length: add }, () => newPane({ kind: "empty", label: "" }));
+    const panes = [...t.panes, ...extra];
+    const next = layout ?? layoutFor(panes.length, t.layout);
+    set({ tabs: get().tabs.map((x) => (x.id === t.id ? { ...t, panes, layout: next, activePane: extra[0]?.id ?? t.activePane } : x)) });
+  },
+
+  replacePane: (paneId, spec) =>
+    set({
+      tabs: get().tabs.map((t) => {
+        if (t.kind !== "terminal") return t;
+        const old = t.panes.find((p) => p.id === paneId);
+        if (!old) return t;
+        const pane: Pane = { id: old.id, spec, generation: old.generation + 1, status: spec.kind === "empty" ? "idle" : "connecting" };
+        // ช่องแรกของแท็บกำหนดชื่อแท็บ ถ้าชื่อแท็บยังเป็นชื่อเดิมของช่องนั้น ให้เปลี่ยนตามสิ่งที่เปิดใหม่
+        const title = t.panes[0].id === paneId && spec.label && t.title === old.spec.label ? spec.label : t.title;
+        return { ...t, title, activePane: paneId, panes: t.panes.map((p) => (p.id === paneId ? pane : p)) };
+      }),
+    }),
 
   setLayout: (tabId, layout) => set({ tabs: get().tabs.map((t) => (t.id === tabId && t.kind === "terminal" ? { ...t, layout } : t)) }),
   setRatios: (tabId, ratios) => set({ tabs: get().tabs.map((t) => (t.id === tabId && t.kind === "terminal" ? { ...t, ratios } : t)) }),

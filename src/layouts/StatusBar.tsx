@@ -25,7 +25,7 @@ export function StatusBar() {
   const compact = monitor.kind !== "off";
 
   const stateColor = !pane ? "bg-faint" : pane.status === "connected" ? "bg-ok" : pane.status === "connecting" ? "bg-warn" : pane.status === "exited" ? "bg-faint" : "bg-err";
-  const stateText = !pane ? t("No active terminal") : { connected: t("Connected"), connecting: t("Connecting…"), exited: t("Exited"), lost: t("Connection lost"), error: t("Error") }[pane.status];
+  const stateText = !pane ? t("No active terminal") : { idle: t("Empty pane"), connected: t("Connected"), connecting: t("Connecting…"), exited: t("Exited"), lost: t("Connection lost"), error: t("Error") }[pane.status];
 
   const item = (label: string, value: React.ReactNode, title?: string) => (
     <div className="flex items-center gap-1 border-l border-line px-2.5" title={title}>

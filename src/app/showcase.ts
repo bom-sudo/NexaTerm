@@ -146,6 +146,15 @@ export async function runShowcase(scene: string) {
       await wait(9000);
       return;
     }
+    case "grid": {
+      // Four-pane grid: SSH and a local shell opened, the other two panes still choosing.
+      ws.openTerminal(ssh("web-01"));
+      ws.fillEmpty(4, "grid");
+      const tab = useWorkspace.getState().tabs.find((t) => t.id === useWorkspace.getState().activeTab);
+      if (tab?.kind === "terminal") ws.replacePane(tab.panes[1].id, localShell());
+      await wait(4000);
+      return;
+    }
     case "settings":
       return ws.openTool("settings", "Settings");
   }
