@@ -1,3 +1,7 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   X-Robots-Tag: index, follow
@@ -6,8 +10,29 @@
   Content-Type: text/plain; charset=utf-8
   X-Robots-Tag: index, follow
 
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+
+/site.webmanifest
+  Content-Type: application/manifest+json
+
 /*.html
   X-Robots-Tag: index, follow
 
 /
   X-Robots-Tag: index, follow
+
+/en/
+  X-Robots-Tag: index, follow
+
+/404.html
+  X-Robots-Tag: noindex
+
+/images/*
+  Cache-Control: public, max-age=604800
+
+/styles.css
+  Cache-Control: public, max-age=86400
+
+/i18n.js
+  Cache-Control: public, max-age=86400

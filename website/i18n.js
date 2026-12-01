@@ -4,8 +4,8 @@
 
 const translations = {
   th: {
-    page_title: "NexaTerm - โปรแกรมเทอร์มินัล SSH และ SFTP ฟรีสำหรับ Windows",
-    page_desc: "NexaTerm รวมเทอร์มินัล SSH, SFTP, SSH tunnel, การสั่งงานหลายเซิร์ฟเวอร์พร้อมกัน และเครื่องมือเครือข่ายไว้ในโปรแกรมเดียวสำหรับ Windows 10/11 ฟรีและโอเพนซอร์ส (MIT) ไม่ต้องสมัครบัญชี ไม่ส่งข้อมูลการใช้งานออกจากเครื่อง",
+    page_title: "NexaTerm - โปรแกรม SSH, SFTP และเทอร์มินัลฟรีสำหรับ Windows และ Linux",
+    page_desc: "NexaTerm รวมเทอร์มินัล SSH, SFTP, SSH tunnel, Telnet, Serial, RDP และเครื่องมือเครือข่ายไว้ในโปรแกรมเดียว แบ่งจอได้ 4 ช่อง หน้าจอภาษาไทย สำหรับ Windows 10/11 และ Linux ฟรีและโอเพนซอร์ส (MIT) ไม่ต้องสมัครบัญชี ไม่ส่งข้อมูลการใช้งานออกจากเครื่อง",
 
     // Navigation
     nav_brand: "NexaTerm",
@@ -21,7 +21,7 @@ const translations = {
     // Hero
     hero_eyebrow: 'NexaTerm 1.2.2 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span> Windows 10/11 และ Linux',
     hero_title: '<span class="l"><span class="li">หนึ่งพื้นที่ทำงาน</span></span><span class="l"><span class="li grad">ครบทุกการเชื่อมต่อระยะไกล</span></span>',
-    hero_lead: "เทอร์มินัล, SSH, SFTP, SSH tunnel และเครื่องมือตรวจสอบเครือข่ายสำหรับผู้ดูแลระบบ รวมอยู่ในโปรแกรมเดียวบน Windows ไม่ต้องสมัครบัญชี ไม่มีรุ่นเสียเงิน และไม่ส่งข้อมูลการใช้งานออกจากเครื่อง",
+    hero_lead: "เทอร์มินัล, SSH, SFTP, SSH tunnel และเครื่องมือตรวจสอบเครือข่ายสำหรับผู้ดูแลระบบ รวมอยู่ในโปรแกรมเดียวบน Windows และ Linux ไม่ต้องสมัครบัญชี ไม่มีรุ่นเสียเงิน และไม่ส่งข้อมูลการใช้งานออกจากเครื่อง",
     hero_cta_download: "ดาวน์โหลดสำหรับ Windows",
     hero_cta_guide: "ดูความสามารถทั้งหมด",
     hero_note: "ติดตั้งแบบรายผู้ใช้ ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ หรือใช้รุ่นพกพาที่ไม่ต้องติดตั้งเลย",
@@ -158,6 +158,7 @@ const translations = {
     sc_search_term: "ค้นหาข้อความในเทอร์มินัล",
     sc_search_session: "ค้นหา session",
     sc_copy_paste: "คัดลอก / วาง",
+    sc_when_selected: "(เมื่อเลือกข้อความ)",
     sc_font_size: "ขยาย / ย่อ / คืนขนาดตัวอักษร",
     sc_note: 'ขณะพิมพ์ในเทอร์มินัล <kbd>Ctrl</kbd> + <kbd>W</kbd> และ <kbd>Ctrl</kbd> + <kbd>T</kbd> จะถูกส่งให้ shell (bash ใช้ <kbd>Ctrl</kbd> + <kbd>W</kbd> ลบคำ) ให้ใช้ <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> และ <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> แทน หรือเปลี่ยนได้ในหน้าตั้งค่า',
 
@@ -210,7 +211,7 @@ const translations = {
     faq_q1: "ใช้ฟรีจริงไหม มีเงื่อนไขอะไรบ้าง",
     faq_a1: "ฟรีทุกฟังก์ชัน เผยแพร่ภายใต้สัญญาอนุญาต MIT ใช้งานส่วนตัวหรือในองค์กรได้ แก้ไขและนำไปแจกจ่ายต่อได้ ไม่มีรุ่นเสียเงินและไม่มีระยะทดลองใช้",
     faq_q2: "โปรแกรมส่งข้อมูลอะไรออกไปบ้าง",
-    faq_a2: 'ไม่ส่งข้อมูลการใช้งานใดๆ ไม่มี telemetry และไม่ตรวจหาอัปเดตเอง การเชื่อมต่อออกไปข้างนอกเกิดขึ้นเฉพาะเมื่อคุณเชื่อมต่อเซิร์ฟเวอร์ หรือกดปุ่ม "Public IP" ในหน้าเครื่องมือเครือข่าย',
+    faq_a2: 'ไม่ส่งข้อมูลการใช้งานใดๆ ไม่มี telemetry และไม่ตรวจหาอัปเดตเอง การเชื่อมต่อออกไปข้างนอกเกิดขึ้นเฉพาะเมื่อคุณเชื่อมต่อเซิร์ฟเวอร์ กดปุ่ม "Public IP" ในหน้าเครื่องมือเครือข่าย หรือกดปุ่ม "Check for updates" ด้วยตัวเอง',
     faq_q3: "ต้องใช้สิทธิ์ผู้ดูแลระบบไหม",
     faq_a3: 'ไม่ต้อง ตัวติดตั้งติดตั้งให้เฉพาะผู้ใช้ปัจจุบัน (ค่าเริ่มต้นคือ <code>%LOCALAPPDATA%\\NexaTerm</code>) ส่วนรุ่นพกพาไม่ต้องติดตั้งเลย',
     faq_q4: "WebView2 คืออะไร ต้องติดตั้งเพิ่มไหม",
@@ -221,6 +222,10 @@ const translations = {
     faq_a6: 'ตั้งแต่รุ่น 1.2 รองรับ <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (ไปยัง VcXsrv/Xming/X410 หรือ <code>$DISPLAY</code> บน Linux), 2FA, SSH agent forwarding, คีย์ <code>.ppk</code>, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros, แถบสถานะแสดง CPU/RAM/Disk ของเซิร์ฟเวอร์ ปุ่ม Check for updates, RDP (เปิดผ่าน Remote Desktop ของระบบ) และ Master Password แล้ว ส่วนที่ยังไม่รองรับคือ VNC และ X server ในตัว ดูรายละเอียดใน <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>',
     faq_q7: "เกี่ยวข้องกับโปรแกรมเชิงพาณิชย์ตัวอื่นไหม",
     faq_a7: "ไม่เกี่ยวข้อง NexaTerm เป็นโปรเจกต์อิสระที่เขียนขึ้นใหม่ทั้งหมดด้วย Rust และ TypeScript ไม่มีโค้ดหรือไฟล์ภาพจากโปรแกรมอื่น",
+    faq_q8: "ใช้แทน MobaXterm หรือ PuTTY ได้ไหม",
+    faq_a8: "ใช้แทนได้ในงานหลัก ทั้ง SSH แบบมีแท็บ, SFTP, tunnel, Telnet, Serial และสั่งหลายเครื่องพร้อมกัน นำเข้า session จาก MobaXterm (.mxtsessions) และ PuTTY ได้ และใช้คีย์ .ppk ได้เลย ส่วนที่ยังไม่มีคือ X server ในตัว, RDP ในแท็บ และ VNC ดู<a href=\"compare.html\">ตารางเทียบ NexaTerm กับ PuTTY, MobaXterm และ Windows Terminal</a>",
+    faq_q9: "แบ่งจอเป็น 4 ช่องแล้วเปิดคนละเครื่องได้ไหม",
+    faq_a9: "ได้ (ตั้งแต่รุ่น 1.2.2) กดปุ่ม การจัดวาง บนแถบเครื่องมือแล้วเลือก 4 ช่อง แต่ละช่องเลือกเปิดได้เองว่าจะเป็นเทอร์มินัลในเครื่อง, SSH, Telnet หรือ Serial ส่วน session RDP จะเปิดในหน้าต่าง Remote Desktop แยก",
 
     // Tech
     tech_kicker: "สำหรับนักพัฒนา",
@@ -244,12 +249,13 @@ const translations = {
     footer_issues: "แจ้งปัญหา",
     footer_license: "สัญญาอนุญาต MIT",
     footer_sponsor: "สนับสนุนผู้พัฒนา (Donate)",
+    footer_compare: "เทียบกับ PuTTY / MobaXterm",
     footer_copy: "© 2026 NexaTerm Project. โปรเจกต์อิสระ ไม่มีความเกี่ยวข้องกับผู้พัฒนาโปรแกรมเชิงพาณิชย์รายใด"
   },
 
   en: {
-    page_title: "NexaTerm - Free Open-Source SSH & SFTP Terminal for Windows",
-    page_desc: "NexaTerm combines a tabbed SSH terminal, SFTP file manager, SSH tunnels, multi-execution, and network tools into one Windows 10/11 workstation. Free & open source (MIT). No account required, zero telemetry.",
+    page_title: "NexaTerm - Free Open-Source SSH Client, SFTP and Terminal for Windows and Linux",
+    page_desc: "NexaTerm is a free, open-source (MIT) SSH client and terminal workspace for Windows 10/11 and Linux: SFTP file manager, SSH tunnels, Telnet, Serial, RDP launch, 4-pane split view and network tools. No account, no telemetry.",
 
     // Navigation
     nav_brand: "NexaTerm",
@@ -265,7 +271,7 @@ const translations = {
     // Hero
     hero_eyebrow: 'NexaTerm 1.2.2 <span>·</span> Free &amp; Open Source (MIT) <span>·</span> Windows 10/11 and Linux',
     hero_title: '<span class="l"><span class="li">One Workspace.</span></span><span class="l"><span class="li grad">Every Remote Connection.</span></span>',
-    hero_lead: "A tabbed terminal, SSH client, SFTP file manager, SSH tunnels, and network tools for system administrators, in one Windows desktop app. No account required, no paid tier, and zero telemetry.",
+    hero_lead: "A tabbed terminal, SSH client, SFTP file manager, SSH tunnels, and network tools for system administrators, in one desktop app for Windows and Linux. No account required, no paid tier, and zero telemetry.",
     hero_cta_download: "Download for Windows",
     hero_cta_guide: "Discover the features",
     hero_note: "Per-user installer, no admin rights needed. Or use the portable edition with zero installation.",
@@ -402,6 +408,7 @@ const translations = {
     sc_search_term: "Search in terminal buffer",
     sc_search_session: "Search saved sessions",
     sc_copy_paste: "Copy / paste clipboard",
+    sc_when_selected: "(with text selected)",
     sc_font_size: "Zoom in / out / reset font size",
     sc_note: 'While typing in a terminal, <kbd>Ctrl</kbd> + <kbd>W</kbd> and <kbd>Ctrl</kbd> + <kbd>T</kbd> go to the shell by default (bash uses <kbd>Ctrl</kbd> + <kbd>W</kbd> to delete a word). Use <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> and <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> instead, or configure in Settings.',
 
@@ -454,7 +461,7 @@ const translations = {
     faq_q1: "Is NexaTerm really 100% free?",
     faq_a1: "Yes, every feature is free and open source under the MIT License. Use it personally or in organizations, modify it, and distribute it. No paid tiers, no trial periods.",
     faq_q2: "What data does NexaTerm send out?",
-    faq_a2: 'Zero data. No telemetry, no usage tracking, and no automated update checks. Network connections only happen when you connect to a server or click "Public IP" in Network Tools.',
+    faq_a2: 'Zero data. No telemetry, no usage tracking, and no automated update checks. Network connections only happen when you connect to a server, click "Public IP" in Network Tools, or click "Check for updates" yourself.',
     faq_q3: "Do I need administrator rights?",
     faq_a3: 'No. The setup installer installs per-user (defaulting to <code>%LOCALAPPDATA%\\NexaTerm</code>), and the portable edition requires no installation at all.',
     faq_q4: "What is WebView2? Do I need to install it?",
@@ -465,6 +472,10 @@ const translations = {
     faq_a6: 'Since version 1.2 NexaTerm supports <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (via VcXsrv/Xming/X410 or Linux <code>$DISPLAY</code>), multi-prompt 2FA, SSH agent forwarding, <code>.ppk</code> keys, SFTP folder transfer + side panel, MobaXterm/PuTTY import, Macros, a status-bar monitor showing server CPU, RAM and disk, in-app Check for updates, RDP (opened in the Remote Desktop client of the system) and a master password. Not supported yet: VNC and a built-in X server. See <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>',
     faq_q7: "Is it affiliated with commercial tools?",
     faq_a7: "No. NexaTerm is an independent clean-room project written from scratch with Rust and TypeScript. It contains zero code or assets from other commercial software.",
+    faq_q8: "Can NexaTerm replace MobaXterm or PuTTY?",
+    faq_a8: "For the main jobs, yes: tabbed SSH, SFTP, tunnels, Telnet, Serial and typing into many servers at once. It imports sessions from MobaXterm (.mxtsessions) and PuTTY and uses .ppk keys directly. It does not have a built-in X server, RDP in a tab or VNC yet. See the <a href=\"compare.html\">comparison with PuTTY, MobaXterm and Windows Terminal</a>.",
+    faq_q9: "Can I split the window into 4 panes with a different server in each?",
+    faq_a9: "Yes (since 1.2.2). Click Layout on the toolbar and choose the 4-pane grid. Each pane lets you pick what to open: a local terminal, SSH, Telnet or Serial. RDP sessions open in their own Remote Desktop window.",
 
     // Tech
     tech_kicker: "For Developers",
@@ -488,6 +499,7 @@ const translations = {
     footer_issues: "Report Issue",
     footer_license: "MIT License",
     footer_sponsor: "Donate / Sponsor",
+    footer_compare: "Compare with PuTTY / MobaXterm",
     footer_copy: "© 2026 NexaTerm Project. An independent clean-room project with no affiliation to commercial vendors."
   }
 };
@@ -555,6 +567,17 @@ function setLanguage(lang) {
 
 // Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
+  // Pages built per language (/ and /en/) already contain their text, so search engines and
+  // AI crawlers index real Thai and English pages. The TH/EN buttons there are plain links.
+  if (document.documentElement.hasAttribute('data-static-lang')) {
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        try { localStorage.setItem('nexaterm_lang', btn.getAttribute('data-lang')); } catch (e) { }
+      });
+    });
+    return;
+  }
+
   // Determine preferred language: localStorage -> browser language -> default 'th'
   let savedLang = null;
   try {

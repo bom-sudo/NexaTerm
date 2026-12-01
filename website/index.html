@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-static-lang>
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>NexaTerm - โปรแกรมเทอร์มินัล SSH และ SFTP ฟรีสำหรับ Windows และ Linux</title>
+  <title>NexaTerm - โปรแกรม SSH, SFTP และเทอร์มินัลฟรีสำหรับ Windows และ Linux</title>
   <meta name="description"
-    content="NexaTerm รวมเทอร์มินัล SSH, SFTP, SSH tunnel, Telnet, Serial, X11, RDP และเครื่องมือเครือข่ายไว้ในโปรแกรมเดียวสำหรับ Windows 10/11 และ Linux ฟรีและโอเพนซอร์ส (MIT) ไม่ต้องสมัครบัญชี ไม่ส่งข้อมูลการใช้งานออกจากเครื่อง">
+    content="NexaTerm รวมเทอร์มินัล SSH, SFTP, SSH tunnel, Telnet, Serial, RDP และเครื่องมือเครือข่ายไว้ในโปรแกรมเดียว แบ่งจอได้ 4 ช่อง หน้าจอภาษาไทย สำหรับ Windows 10/11 และ Linux ฟรีและโอเพนซอร์ส (MIT) ไม่ต้องสมัครบัญชี ไม่ส่งข้อมูลการใช้งานออกจากเครื่อง">
   <meta name="keywords"
-    content="NexaTerm, SSH client Windows, SFTP client, เทอร์มินัล, SSH tunnel, Telnet, Serial COM, X11 forwarding, RDP, Open Source, MobaXterm alternative, PuTTY alternative, Linux terminal">
+    content="NexaTerm, โปรแกรม SSH, โปรแกรม SSH ฟรี, SSH client Windows, SFTP client, โปรแกรมรีโมทเซิร์ฟเวอร์, เทอร์มินัล, SSH tunnel, Telnet, Serial COM, RDP, ภาษาไทย, โอเพนซอร์ส, MobaXterm alternative, PuTTY alternative">
   <meta name="author" content="bom-sudo">
   <meta name="application-name" content="NexaTerm">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -18,13 +18,14 @@
 
   <link rel="canonical" href="https://nexaterm.pages.dev/">
   <link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/">
-  <link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/en/">
   <link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/">
   <link rel="alternate" type="text/plain" title="NexaTerm LLMs Context" href="https://nexaterm.pages.dev/llms.txt">
 
   <link rel="icon" type="image/x-icon" href="nexaterm.ico">
   <link rel="icon" type="image/svg+xml" href="images/nexaterm-icon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
@@ -34,7 +35,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="NexaTerm - หนึ่งพื้นที่ทำงาน ครบทุกการเชื่อมต่อระยะไกล">
   <meta property="og:description"
-    content="โปรแกรมเทอร์มินัล SSH, SFTP, SSH tunnel, Telnet, Serial, RDP และเครื่องมือเครือข่ายสำหรับ Windows และ Linux ฟรีและโอเพนซอร์ส (MIT)">
+    content="โปรแกรมเทอร์มินัล SSH, SFTP, SSH tunnel, Telnet, Serial, RDP และเครื่องมือเครือข่ายสำหรับ Windows และ Linux แบ่งจอได้ 4 ช่อง หน้าจอภาษาไทย ฟรีและโอเพนซอร์ส (MIT)">
   <meta property="og:image" content="https://nexaterm.pages.dev/images/og-cover.png">
   <meta property="og:image:secure_url" content="https://nexaterm.pages.dev/images/og-cover.png">
   <meta property="og:image:type" content="image/png">
@@ -46,7 +47,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NexaTerm - หนึ่งพื้นที่ทำงาน ครบทุกการเชื่อมต่อระยะไกล">
   <meta name="twitter:description"
-    content="เทอร์มินัล SSH, SFTP, SSH tunnel, Telnet, Serial, RDP และเครื่องมือเครือข่ายสำหรับ Windows และ Linux ฟรีและโอเพนซอร์ส">
+    content="โปรแกรมเทอร์มินัล SSH, SFTP, SSH tunnel, Telnet, Serial, RDP และเครื่องมือเครือข่ายสำหรับ Windows และ Linux แบ่งจอได้ 4 ช่อง หน้าจอภาษาไทย ฟรีและโอเพนซอร์ส (MIT)">
   <meta name="twitter:image" content="https://nexaterm.pages.dev/images/og-cover.png">
   <meta name="twitter:image:alt" content="NexaTerm - โปรแกรมเทอร์มินัล SSH, SFTP และเครื่องมือเครือข่ายฟรีและโอเพนซอร์ส">
 
@@ -76,9 +77,14 @@
         "@id": "https://nexaterm.pages.dev/#website",
         "name": "NexaTerm",
         "url": "https://nexaterm.pages.dev/",
-        "inLanguage": ["th", "en"],
+        "inLanguage": [
+          "th",
+          "en"
+        ],
         "description": "เว็บไซต์ทางการของ NexaTerm โปรแกรมเทอร์มินัล SSH, SFTP, SSH tunnel และเครื่องมือเครือข่ายโอเพนซอร์สฟรีสำหรับ Windows และ Linux",
-        "publisher": { "@id": "https://nexaterm.pages.dev/#author" }
+        "publisher": {
+          "@id": "https://nexaterm.pages.dev/#author"
+        }
       },
       {
         "@type": "Person",
@@ -94,14 +100,19 @@
         "@type": "SoftwareApplication",
         "@id": "https://nexaterm.pages.dev/#app",
         "name": "NexaTerm",
-        "alternateName": ["เน็กซ่าเทอร์ม"],
+        "alternateName": [
+          "เน็กซ่าเทอร์ม"
+        ],
         "url": "https://nexaterm.pages.dev/",
         "operatingSystem": "Windows 10 (1809+), Windows 11 (x64), Linux (x64)",
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "SSH Client, Terminal Emulator, SFTP Client, Network Utility",
         "softwareVersion": "1.2.2",
-        "dateModified": "2026-11-30",
-        "inLanguage": ["th", "en"],
+        "dateModified": "2026-12-01",
+        "inLanguage": [
+          "th",
+          "en"
+        ],
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
         "codeRepository": "https://github.com/bom-sudo/NexaTerm",
@@ -110,7 +121,9 @@
           "@type": "CreativeWork",
           "url": "https://nexaterm.pages.dev/guide.html"
         },
-        "author": { "@id": "https://nexaterm.pages.dev/#author" },
+        "author": {
+          "@id": "https://nexaterm.pages.dev/#author"
+        },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -143,7 +156,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "NexaTerm ใช้ฟรีจริงไหม มีเงื่อนไขอะไรบ้าง",
+            "name": "ใช้ฟรีจริงไหม มีเงื่อนไขอะไรบ้าง",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "ฟรีทุกฟังก์ชัน เผยแพร่ภายใต้สัญญาอนุญาต MIT ใช้งานส่วนตัวหรือในองค์กรได้ แก้ไขและนำไปแจกจ่ายต่อได้ ไม่มีรุ่นเสียเงินและไม่มีระยะทดลองใช้"
@@ -151,18 +164,18 @@
           },
           {
             "@type": "Question",
-            "name": "NexaTerm ส่งข้อมูลอะไรออกไปบ้าง",
+            "name": "โปรแกรมส่งข้อมูลอะไรออกไปบ้าง",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ไม่ส่งข้อมูลการใช้งานใดๆ ไม่มี telemetry และไม่ตรวจหาอัปเดตเอง การเชื่อมต่อออกไปข้างนอกเกิดขึ้นเฉพาะเมื่อคุณเชื่อมต่อเซิร์ฟเวอร์ กดปุ่ม Public IP ในหน้าเครื่องมือเครือข่าย หรือกดปุ่ม Check for updates ด้วยตัวเอง"
+              "text": "ไม่ส่งข้อมูลการใช้งานใดๆ ไม่มี telemetry และไม่ตรวจหาอัปเดตเอง การเชื่อมต่อออกไปข้างนอกเกิดขึ้นเฉพาะเมื่อคุณเชื่อมต่อเซิร์ฟเวอร์ กดปุ่ม \"Public IP\" ในหน้าเครื่องมือเครือข่าย หรือกดปุ่ม \"Check for updates\" ด้วยตัวเอง"
             }
           },
           {
             "@type": "Question",
-            "name": "ติดตั้ง NexaTerm ต้องใช้สิทธิ์ผู้ดูแลระบบไหม",
+            "name": "ต้องใช้สิทธิ์ผู้ดูแลระบบไหม",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ไม่ต้อง ตัวติดตั้งติดตั้งให้เฉพาะผู้ใช้ปัจจุบัน (ค่าเริ่มต้นคือ %LOCALAPPDATA%\\NexaTerm) ส่วนรุ่นพกพา (Portable ZIP) ไม่ต้องติดตั้งเลย"
+              "text": "ไม่ต้อง ตัวติดตั้งติดตั้งให้เฉพาะผู้ใช้ปัจจุบัน (ค่าเริ่มต้นคือ %LOCALAPPDATA%\\NexaTerm) ส่วนรุ่นพกพาไม่ต้องติดตั้งเลย"
             }
           },
           {
@@ -178,26 +191,58 @@
             "name": "ย้ายรุ่นพกพาไปเครื่องอื่น รหัสผ่านไปด้วยไหม",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ไม่ไป เพราะรหัสผ่านเก็บใน Windows Credential Manager ของผู้ใช้แต่ละคน Session, โฟลเดอร์, การตั้งค่า และ known hosts ย้ายไปพร้อมโฟลเดอร์ portable-data\\ แต่โปรแกรมจะถามรหัสผ่านใหม่บนเครื่องใหม่"
+              "text": "ไม่ไป เพราะรหัสผ่านเก็บใน Windows Credential Manager ของผู้ใช้แต่ละคน Session, โฟลเดอร์, การตั้งค่าและ known hosts ย้ายไปพร้อมโฟลเดอร์ portable-data\\ แต่โปรแกรมจะถามรหัสผ่านใหม่บนเครื่องใหม่"
             }
           },
           {
             "@type": "Question",
-            "name": "NexaTerm รองรับ Telnet, Serial, X11, RDP หรือ VNC ไหม",
+            "name": "รองรับ Telnet, Serial, X11, RDP หรือ VNC ไหม",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ตั้งแต่รุ่น 1.2 รองรับ Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding (VcXsrv/Xming/X410 หรือ $DISPLAY บน Linux), 2FA, SSH agent forwarding, คีย์ .ppk, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros, แถบสถานะ CPU/RAM/Disk, ปุ่ม Check for updates, RDP (เปิดผ่าน Remote Desktop ของระบบ) และ Master Password แล้ว ส่วนที่ยังไม่รองรับคือ VNC และ X server ในตัว"
+              "text": "ตั้งแต่รุ่น 1.2 รองรับ Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding (ไปยัง VcXsrv/Xming/X410 หรือ $DISPLAY บน Linux), 2FA, SSH agent forwarding, คีย์ .ppk, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros, แถบสถานะแสดง CPU/RAM/Disk ของเซิร์ฟเวอร์ ปุ่ม Check for updates, RDP (เปิดผ่าน Remote Desktop ของระบบ) และ Master Password แล้ว ส่วนที่ยังไม่รองรับคือ VNC และ X server ในตัว ดูรายละเอียดใน CHANGELOG.md"
             }
           },
           {
             "@type": "Question",
-            "name": "NexaTerm เกี่ยวข้องกับโปรแกรมเชิงพาณิชย์ตัวอื่นไหม",
+            "name": "เกี่ยวข้องกับโปรแกรมเชิงพาณิชย์ตัวอื่นไหม",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "ไม่เกี่ยวข้อง NexaTerm เป็นโปรเจกต์อิสระที่เขียนขึ้นใหม่ทั้งหมดด้วย Rust และ TypeScript ไม่มีโค้ดหรือไฟล์ภาพจากโปรแกรมอื่น"
             }
+          },
+          {
+            "@type": "Question",
+            "name": "ใช้แทน MobaXterm หรือ PuTTY ได้ไหม",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ใช้แทนได้ในงานหลัก ทั้ง SSH แบบมีแท็บ, SFTP, tunnel, Telnet, Serial และสั่งหลายเครื่องพร้อมกัน นำเข้า session จาก MobaXterm (.mxtsessions) และ PuTTY ได้ และใช้คีย์ .ppk ได้เลย ส่วนที่ยังไม่มีคือ X server ในตัว, RDP ในแท็บ และ VNC ดูตารางเทียบ NexaTerm กับ PuTTY, MobaXterm และ Windows Terminal"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "แบ่งจอเป็น 4 ช่องแล้วเปิดคนละเครื่องได้ไหม",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ได้ (ตั้งแต่รุ่น 1.2.2) กดปุ่ม การจัดวาง บนแถบเครื่องมือแล้วเลือก 4 ช่อง แต่ละช่องเลือกเปิดได้เองว่าจะเป็นเทอร์มินัลในเครื่อง, SSH, Telnet หรือ Serial ส่วน session RDP จะเปิดในหน้าต่าง Remote Desktop แยก"
+            }
           }
-        ]
+        ],
+        "inLanguage": "th"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://nexaterm.pages.dev/#webpage",
+        "url": "https://nexaterm.pages.dev/",
+        "name": "NexaTerm - โปรแกรม SSH, SFTP และเทอร์มินัลฟรีสำหรับ Windows และ Linux",
+        "inLanguage": "th",
+        "isPartOf": {
+          "@id": "https://nexaterm.pages.dev/#website"
+        },
+        "about": {
+          "@id": "https://nexaterm.pages.dev/#app"
+        },
+        "primaryImageOfPage": "https://nexaterm.pages.dev/images/og-cover.png",
+        "dateModified": "2026-12-01"
       }
     ]
   }
@@ -609,8 +654,8 @@
           <svg class="ico ico-sm" style="margin:0 4px 0 6px;color:var(--text-dim)" aria-hidden="true">
             <use href="#ico-globe" />
           </svg>
-          <button class="lang-btn active" type="button" data-lang="th" aria-pressed="true">TH</button>
-          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+          <a class="lang-btn active" href="/" data-lang="th" hreflang="th" lang="th" aria-current="true">TH</a>
+          <a class="lang-btn" href="/en/" data-lang="en" hreflang="en" lang="en">EN</a>
         </div>
         <a class="btn btn-ghost btn-sm" href="https://github.com/bom-sudo/NexaTerm" target="_blank"
           rel="noopener noreferrer">
@@ -646,17 +691,11 @@
 
       <div class="wrap hero-copy">
         <p class="eyebrow">
-          <span data-i18n-html="hero_eyebrow">NexaTerm 1.2.2 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span>
-            Windows 10/11 และ Linux</span>
+          <span data-i18n-html="hero_eyebrow">NexaTerm 1.2.2 <span>·</span> ฟรีและโอเพนซอร์ส (MIT) <span>·</span> Windows 10/11 และ Linux</span>
         </p>
         <div class="hero-rule" aria-hidden="true"></div>
-        <h1 data-i18n-html="hero_title"><span class="l"><span class="li">หนึ่งพื้นที่ทำงาน</span></span><span
-            class="l"><span class="li grad">ครบทุกการเชื่อมต่อระยะไกล</span></span></h1>
-        <p class="lead" data-i18n="hero_lead">
-          เทอร์มินัล, SSH, SFTP, SSH tunnel และเครื่องมือตรวจสอบเครือข่ายสำหรับผู้ดูแลระบบ รวมอยู่ในโปรแกรมเดียวบน
-          Windows
-          ไม่ต้องสมัครบัญชี ไม่มีรุ่นเสียเงิน และไม่ส่งข้อมูลการใช้งานออกจากเครื่อง
-        </p>
+        <h1 data-i18n-html="hero_title"><span class="l"><span class="li">หนึ่งพื้นที่ทำงาน</span></span><span class="l"><span class="li grad">ครบทุกการเชื่อมต่อระยะไกล</span></span></h1>
+        <p class="lead" data-i18n="hero_lead">เทอร์มินัล, SSH, SFTP, SSH tunnel และเครื่องมือตรวจสอบเครือข่ายสำหรับผู้ดูแลระบบ รวมอยู่ในโปรแกรมเดียวบน Windows และ Linux ไม่ต้องสมัครบัญชี ไม่มีรุ่นเสียเงิน และไม่ส่งข้อมูลการใช้งานออกจากเครื่อง</p>
         <div class="cta">
           <a class="btn btn-hero" href="downloads/NexaTerm-Setup-x64-web.exe" download>
             <span data-i18n="hero_cta_download">ดาวน์โหลดสำหรับ Windows</span>
@@ -669,8 +708,7 @@
             </svg>
           </a>
         </div>
-        <p class="hero-note" data-i18n="hero_note">ติดตั้งแบบรายผู้ใช้ ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ
-          หรือใช้รุ่นพกพาที่ไม่ต้องติดตั้งเลย</p>
+        <p class="hero-note" data-i18n="hero_note">ติดตั้งแบบรายผู้ใช้ ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ หรือใช้รุ่นพกพาที่ไม่ต้องติดตั้งเลย</p>
       </div>
 
       <div class="wrap hero-preview">
@@ -680,9 +718,7 @@
             <img src="images/workspace.png" width="1376" height="819"
               alt="หน้าจอ NexaTerm แสดง PowerShell และ SSH คู่กันในแท็บเดียว" loading="eager">
           </button>
-          <figcaption data-i18n="hero_shot_caption">PowerShell บนเครื่องและ SSH แสดงคู่กันในแท็บเดียว
-            รูปทั้งหมดในหน้านี้ถ่ายจากโปรแกรมจริง ส่วน SSH และ SFTP เชื่อมต่อกับเซิร์ฟเวอร์ทดสอบที่มาพร้อมซอร์สโค้ด
-            จึงเห็นที่อยู่เป็น 127.0.0.1</figcaption>
+          <figcaption data-i18n="hero_shot_caption">PowerShell บนเครื่องและ SSH แสดงคู่กันในแท็บเดียว รูปทั้งหมดในหน้านี้ถ่ายจากโปรแกรมจริง ส่วน SSH และ SFTP เชื่อมต่อกับเซิร์ฟเวอร์ทดสอบที่มาพร้อมซอร์สโค้ด จึงเห็นที่อยู่เป็น 127.0.0.1</figcaption>
         </figure>
       </div>
     </section>
@@ -697,8 +733,7 @@
               </svg></span>
             <h3 data-i18n="fact1_title">ใช้ได้ฟรีทุกฟังก์ชัน</h3>
           </div>
-          <p data-i18n="fact1_desc">สัญญาอนุญาต MIT ไม่มีรุ่นเสียเงิน ไม่มีคีย์ลิขสิทธิ์ และไม่จำกัดจำนวน session หรือ
-            tunnel</p>
+          <p data-i18n="fact1_desc">สัญญาอนุญาต MIT ไม่มีรุ่นเสียเงิน ไม่มีคีย์ลิขสิทธิ์ และไม่จำกัดจำนวน session หรือ tunnel</p>
         </div>
         <div class="fact">
           <div class="fact-head">
@@ -707,8 +742,7 @@
               </svg></span>
             <h3 data-i18n="fact2_title">ไม่เก็บข้อมูลการใช้งาน</h3>
           </div>
-          <p data-i18n="fact2_desc">ไม่มี telemetry และไม่เชื่อมต่ออินเทอร์เน็ตเองตอนเปิดโปรแกรม
-            ข้อมูลทุกอย่างอยู่ในเครื่องคุณ</p>
+          <p data-i18n="fact2_desc">ไม่มี telemetry และไม่เชื่อมต่ออินเทอร์เน็ตเองตอนเปิดโปรแกรม ข้อมูลทุกอย่างอยู่ในเครื่องคุณ</p>
         </div>
         <div class="fact">
           <div class="fact-head">
@@ -717,8 +751,7 @@
               </svg></span>
             <h3 data-i18n="fact3_title">รหัสผ่านอยู่ใน Windows</h3>
           </div>
-          <p data-i18n="fact3_desc">เก็บใน Windows Credential Manager ไม่อยู่ในฐานข้อมูลของโปรแกรม ไฟล์ log หรือไฟล์ที่
-            export ออกไป</p>
+          <p data-i18n="fact3_desc">เก็บใน Windows Credential Manager ไม่อยู่ในฐานข้อมูลของโปรแกรม ไฟล์ log หรือไฟล์ที่ export ออกไป</p>
         </div>
         <div class="fact">
           <div class="fact-head">
@@ -727,8 +760,7 @@
               </svg></span>
             <h3 data-i18n="fact4_title">ตรวจ host key ทุกครั้ง</h3>
           </div>
-          <p data-i18n="fact4_desc">เซิร์ฟเวอร์ใหม่ต้องยืนยัน fingerprint SHA-256 ก่อน ถ้า key เปลี่ยน
-            โปรแกรมจะไม่เชื่อมต่อจนกว่าคุณตัดสินใจ</p>
+          <p data-i18n="fact4_desc">เซิร์ฟเวอร์ใหม่ต้องยืนยัน fingerprint SHA-256 ก่อน ถ้า key เปลี่ยน โปรแกรมจะไม่เชื่อมต่อจนกว่าคุณตัดสินใจ</p>
         </div>
       </div>
     </section>
@@ -751,8 +783,7 @@
                 </svg></span>
               <h3 data-i18n="feat1_title">เปิดหลายเทอร์มินัลในแท็บเดียว</h3>
             </div>
-            <p data-i18n="feat1_desc">แบ่งหน้าจอได้ 2 หรือ 4 ช่อง แล้วลากเส้นแบ่งเพื่อปรับขนาด ใช้ PowerShell, Command
-              Prompt, Git Bash, WSL และ SSH ร่วมกันได้ในแท็บเดียว โปรแกรมตรวจหา shell ที่ติดตั้งไว้ในเครื่องให้เอง</p>
+            <p data-i18n="feat1_desc">แบ่งหน้าจอได้ 2 หรือ 4 ช่อง แล้วลากเส้นแบ่งเพื่อปรับขนาด ใช้ PowerShell, Command Prompt, Git Bash, WSL และ SSH ร่วมกันได้ในแท็บเดียว โปรแกรมตรวจหา shell ที่ติดตั้งไว้ในเครื่องให้เอง</p>
             <ul class="ticks">
               <li data-i18n="feat1_t1">รองรับสี 256 สี, truecolor และ Unicode</li>
               <li data-i18n="feat1_t2">ค้นหาข้อความในเทอร์มินัล, export ผลลัพธ์ และบันทึก log ลงไฟล์</li>
@@ -776,13 +807,10 @@
                 </svg></span>
               <h3 data-i18n="feat2_title">จัดการไฟล์บนเซิร์ฟเวอร์ด้วย SFTP</h3>
             </div>
-            <p data-i18n="feat2_desc">เปิด SFTP จาก SSH ที่เชื่อมต่ออยู่ได้ทันทีโดยไม่ต้องล็อกอินซ้ำ ลากไฟล์จาก File
-              Explorer มาวางเพื่ออัปโหลด ดูความคืบหน้าและยกเลิกได้ ไฟล์ที่ส่งไม่ครบจะถูกลบทิ้ง ไม่ค้างอยู่บนเซิร์ฟเวอร์
-            </p>
+            <p data-i18n="feat2_desc">เปิด SFTP จาก SSH ที่เชื่อมต่ออยู่ได้ทันทีโดยไม่ต้องล็อกอินซ้ำ ลากไฟล์จาก File Explorer มาวางเพื่ออัปโหลด ดูความคืบหน้าและยกเลิกได้ ไฟล์ที่ส่งไม่ครบจะถูกลบทิ้ง ไม่ค้างอยู่บนเซิร์ฟเวอร์</p>
             <ul class="ticks">
               <li data-i18n="feat2_t1">สร้าง, เปลี่ยนชื่อ, ลบไฟล์และโฟลเดอร์ โดยถามยืนยันก่อนลบหรือเขียนทับ</li>
-              <li data-i18n="feat2_t2">แก้ไฟล์ข้อความบนเซิร์ฟเวอร์ในโปรแกรม:
-                บันทึกลงไฟล์ชั่วคราวก่อนแล้วจึงแทนที่ไฟล์เดิม ถ้าบันทึกไม่สำเร็จ ไฟล์เดิมยังอยู่ครบ</li>
+              <li data-i18n="feat2_t2">แก้ไฟล์ข้อความบนเซิร์ฟเวอร์ในโปรแกรม: บันทึกลงไฟล์ชั่วคราวก่อนแล้วจึงแทนที่ไฟล์เดิม ถ้าบันทึกไม่สำเร็จ ไฟล์เดิมยังอยู่ครบ</li>
               <li data-i18n="feat2_t3">ส่งไฟล์ใหญ่แบบทยอยอ่าน ไม่โหลดทั้งไฟล์เข้าหน่วยความจำ</li>
             </ul>
           </div>
@@ -803,13 +831,9 @@
                 </svg></span>
               <h3 data-i18n="feat3_title">สั่งงานหลายเซิร์ฟเวอร์พร้อมกัน</h3>
             </div>
-            <p data-i18n="feat3_desc">เลือกเทอร์มินัลที่จะรับคำสั่ง แล้วพิมพ์ครั้งเดียว
-              ก่อนส่งจะมีหน้าต่างยืนยันที่แสดงรายชื่อเครื่องปลายทางทั้งหมด
-              ช่องที่ถูกเลือกมีกรอบสีเหลืองให้เห็นชัดตลอดเวลา</p>
+            <p data-i18n="feat3_desc">เลือกเทอร์มินัลที่จะรับคำสั่ง แล้วพิมพ์ครั้งเดียว ก่อนส่งจะมีหน้าต่างยืนยันที่แสดงรายชื่อเครื่องปลายทางทั้งหมด ช่องที่ถูกเลือกมีกรอบสีเหลืองให้เห็นชัดตลอดเวลา</p>
             <ul class="ticks">
-              <li data-i18n-html="feat3_t1">คำสั่งที่อาจทำความเสียหาย เช่น <code>rm -rf</code>, <code>mkfs</code>,
-                <code>reboot</code> หรือ <code>DROP TABLE</code> จะมีคำเตือนสีแดง
-              </li>
+              <li data-i18n-html="feat3_t1">คำสั่งที่อาจทำความเสียหาย เช่น <code>rm -rf</code>, <code>mkfs</code>, <code>reboot</code> หรือ <code>DROP TABLE</code> จะมีคำเตือนสีแดง</li>
               <li data-i18n="feat3_t2">โหมดพิมพ์พร้อมกัน: ทุกปุ่มที่กดในช่องหนึ่งถูกส่งไปยังช่องอื่นที่เลือกไว้ด้วย</li>
             </ul>
           </div>
@@ -830,13 +854,10 @@
                 </svg></span>
               <h3 data-i18n="feat4_title">แถบสถานะเซิร์ฟเวอร์แบบสด</h3>
             </div>
-            <p data-i18n="feat4_desc">เมื่อเลือกช่อง SSH ที่เชื่อมต่อกับเซิร์ฟเวอร์ Linux อยู่
-              แถบสถานะด้านล่างจะแสดงการใช้งาน CPU, RAM, พาร์ทิชัน Disk (/), อัตรารับ-ส่งเครือข่าย และ Uptime
-              ให้อัตโนมัติ โดยอ่านจาก /proc ผ่านช่องแยกของการเชื่อมต่อ SSH เดิม</p>
+            <p data-i18n="feat4_desc">เมื่อเลือกช่อง SSH ที่เชื่อมต่อกับเซิร์ฟเวอร์ Linux อยู่ แถบสถานะด้านล่างจะแสดงการใช้งาน CPU, RAM, พาร์ทิชัน Disk (/), อัตรารับ-ส่งเครือข่าย และ Uptime ให้อัตโนมัติ โดยอ่านจาก /proc ผ่านช่องแยกของการเชื่อมต่อ SSH เดิม</p>
             <ul class="ticks">
               <li data-i18n="feat4_t1">ไม่พิมพ์คำสั่งลงในเทอร์มินัลของคุณ และไม่แก้ไขไฟล์ใดบนเซิร์ฟเวอร์</li>
-              <li data-i18n="feat4_t2">อัปเดตทุก 3 วินาที พร้อมสีแจ้งเตือน (เขียว / เหลือง &gt;75% / แดง &gt;90%) และ
-                hover ดูรายละเอียด core/swap</li>
+              <li data-i18n="feat4_t2">อัปเดตทุก 3 วินาที พร้อมสีแจ้งเตือน (เขียว / เหลือง &gt;75% / แดง &gt;90%) และ hover ดูรายละเอียด core/swap</li>
               <li data-i18n="feat4_t3">เปิด-ปิดได้ในหน้า Settings และทุกช่องที่แบ่งหน้าจอมีปุ่มปิด (x) แยกอิสระ</li>
             </ul>
           </div>
@@ -857,17 +878,11 @@
                 </svg></span>
               <h3 data-i18n="feat5_title">ตรวจและอัปเดตเวอร์ชันในโปรแกรม</h3>
             </div>
-            <p data-i18n-html="feat5_desc">คลิกเลขเวอร์ชัน <code>NexaTerm 1.2.2</code> ที่มุมขวาล่าง หรือกด
-              <code>Check for updates</code> ในหน้า Settings เพื่อตรวจรุ่นล่าสุดจาก GitHub
-            </p>
+            <p data-i18n-html="feat5_desc">คลิกเลขเวอร์ชัน <code>NexaTerm 1.2.2</code> ที่มุมขวาล่าง หรือกด <code>Check for updates</code> ในหน้า Settings เพื่อตรวจรุ่นล่าสุดจาก GitHub</p>
             <ul class="ticks">
               <li data-i18n="feat5_t1">เช็กเฉพาะตอนกด ไม่เชื่อมต่อเบื้องหลังตอนเปิดโปรแกรม</li>
-              <li data-i18n-html="feat5_t2">Windows (รุ่นติดตั้ง): โหลดตัวติดตั้ง ตรวจค่าแฮช <code>SHA-256</code> จาก
-                <code>SHA256SUMS.txt</code> แล้วติดตั้งอัปเดตและเปิดโปรแกรมกลับมาให้เองโดยข้อมูล session
-                และรหัสผ่านอยู่ครบ
-              </li>
-              <li data-i18n="feat5_t3">รุ่นพกพา (Portable) และ Linux แสดงรุ่นล่าสุดพร้อมปุ่ม Open download page และลิงก์
-                What's new</li>
+              <li data-i18n-html="feat5_t2">Windows (รุ่นติดตั้ง): โหลดตัวติดตั้ง ตรวจค่าแฮช <code>SHA-256</code> จาก <code>SHA256SUMS.txt</code> แล้วติดตั้งอัปเดตและเปิดโปรแกรมกลับมาให้เองโดยข้อมูล session และรหัสผ่านอยู่ครบ</li>
+              <li data-i18n="feat5_t3">รุ่นพกพา (Portable) และ Linux แสดงรุ่นล่าสุดพร้อมปุ่ม Open download page และลิงก์ What's new</li>
             </ul>
           </div>
           <figure class="shot">
@@ -891,8 +906,7 @@
                 </svg></span>
               <h3 data-i18n="card_hostkey_title">ยืนยันตัวตนเซิร์ฟเวอร์</h3>
             </div>
-            <p data-i18n="card_hostkey_desc">แสดง fingerprint SHA-256 ก่อนเชื่อมต่อเซิร์ฟเวอร์ใหม่ทุกครั้ง ไม่มีตัวเลือก
-              "เชื่อทุกเครื่อง" ให้กดข้าม</p>
+            <p data-i18n="card_hostkey_desc">แสดง fingerprint SHA-256 ก่อนเชื่อมต่อเซิร์ฟเวอร์ใหม่ทุกครั้ง ไม่มีตัวเลือก &quot;เชื่อทุกเครื่อง&quot; ให้กดข้าม</p>
           </article>
           <article class="card">
             <button class="shot-btn" type="button" data-full="images/tunnels.png" data-cap-key="card_tunnels_cap"
@@ -905,8 +919,7 @@
                 </svg></span>
               <h3 data-i18n="card_tunnels_title">SSH tunnel</h3>
             </div>
-            <p data-i18n="card_tunnels_desc">ส่งต่อพอร์ตแบบ local (-L), remote (-R) และ SOCKS5 (-D) เริ่ม หยุด
-              หรือเริ่มใหม่ได้ แจ้งเตือนเมื่อพอร์ตถูกใช้อยู่แล้ว</p>
+            <p data-i18n="card_tunnels_desc">ส่งต่อพอร์ตแบบ local (-L), remote (-R) และ SOCKS5 (-D) เริ่ม หยุด หรือเริ่มใหม่ได้ แจ้งเตือนเมื่อพอร์ตถูกใช้อยู่แล้ว</p>
           </article>
           <article class="card">
             <button class="shot-btn" type="button" data-full="images/keys.png" data-cap-key="card_keys_cap"
@@ -919,8 +932,7 @@
                 </svg></span>
               <h3 data-i18n="card_keys_title">จัดการ SSH key</h3>
             </div>
-            <p data-i18n="card_keys_desc">สร้าง key แบบ Ed25519 หรือ RSA พร้อมรหัสผ่าน นำเข้า key เดิม คัดลอกหรือ export
-              public key และเปลี่ยนรหัสผ่านของ key ได้</p>
+            <p data-i18n="card_keys_desc">สร้าง key แบบ Ed25519 หรือ RSA พร้อมรหัสผ่าน นำเข้า key เดิม คัดลอกหรือ export public key และเปลี่ยนรหัสผ่านของ key ได้</p>
           </article>
           <article class="card">
             <button class="shot-btn" type="button" data-full="images/snippets.png" data-cap-key="card_snippets_cap"
@@ -933,8 +945,7 @@
                 </svg></span>
               <h3 data-i18n="card_snippets_title">ชุดคำสั่งที่ใช้บ่อย</h3>
             </div>
-            <p data-i18n-html="card_snippets_desc">บันทึกคำสั่งแยกหมวด ใส่ตัวแปรแบบ <code>{{service}}</code>
-              ให้โปรแกรมถามค่าตอนใช้ และแสดงคำสั่งเต็มให้ดูก่อนส่งทุกครั้ง</p>
+            <p data-i18n-html="card_snippets_desc">บันทึกคำสั่งแยกหมวด ใส่ตัวแปรแบบ <code>{{service}}</code> ให้โปรแกรมถามค่าตอนใช้ และแสดงคำสั่งเต็มให้ดูก่อนส่งทุกครั้ง</p>
           </article>
           <article class="card">
             <button class="shot-btn" type="button" data-full="images/network-tools-light.png"
@@ -948,8 +959,7 @@
                 </svg></span>
               <h3 data-i18n="card_net_title">เครื่องมือเครือข่าย</h3>
             </div>
-            <p data-i18n="card_net_desc">Ping, Traceroute, DNS, Reverse DNS, ทดสอบพอร์ต TCP และดูข้อมูลการ์ดเครือข่าย
-              ทุกอย่างทำงานเมื่อคุณกดเท่านั้น และยกเลิกกลางคันได้</p>
+            <p data-i18n="card_net_desc">Ping, Traceroute, DNS, Reverse DNS, ทดสอบพอร์ต TCP และดูข้อมูลการ์ดเครือข่าย ทุกอย่างทำงานเมื่อคุณกดเท่านั้น และยกเลิกกลางคันได้</p>
           </article>
           <article class="card card-list">
             <div class="card-head">
@@ -961,28 +971,22 @@
             <ul class="ico-list">
               <li><svg class="ico ico-sm" aria-hidden="true">
                   <use href="#ico-cable" />
-                </svg><span data-i18n="card_other_t1">รองรับ Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding และ 2FA
-                  multi-prompt</span></li>
+                </svg><span data-i18n="card_other_t1">รองรับ Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding และ 2FA multi-prompt</span></li>
               <li><svg class="ico ico-sm" aria-hidden="true">
                   <use href="#ico-server" />
-                </svg><span data-i18n="card_other_t2">ProxyJump, SSH agent forwarding, zlib compression และคีย์ PuTTY
-                  (.ppk)</span></li>
+                </svg><span data-i18n="card_other_t2">ProxyJump, SSH agent forwarding, zlib compression และคีย์ PuTTY (.ppk)</span></li>
               <li><svg class="ico ico-sm" aria-hidden="true">
                   <use href="#ico-folder-sync" />
-                </svg><span data-i18n-html="card_other_t3">SFTP ส่งทั้งโฟลเดอร์, แก้
-                  <code>chmod</code>/<code>chown</code>, แถบ SFTP ข้าง terminal และ Macros</span></li>
+                </svg><span data-i18n-html="card_other_t3">SFTP ส่งทั้งโฟลเดอร์, แก้ <code>chmod</code>/<code>chown</code>, แถบ SFTP ข้าง terminal และ Macros</span></li>
               <li><svg class="ico ico-sm" aria-hidden="true">
                   <use href="#ico-upload" />
-                </svg><span data-i18n-html="card_other_t4">นำเข้า session จาก <code>~/.ssh/config</code>, MobaXterm
-                  (<code>.mxtsessions</code>) และ PuTTY</span></li>
+                </svg><span data-i18n-html="card_other_t4">นำเข้า session จาก <code>~/.ssh/config</code>, MobaXterm (<code>.mxtsessions</code>) และ PuTTY</span></li>
               <li><svg class="ico ico-sm" aria-hidden="true">
                   <use href="#ico-terminal" />
-                </svg><span data-i18n="card_other_t5">Output highlighting, ยืนยันก่อนวางหลายบรรทัด, ธีมมืด/สว่าง
-                  และรองรับ Linux x64</span></li>
+                </svg><span data-i18n="card_other_t5">Output highlighting, ยืนยันก่อนวางหลายบรรทัด, ธีมมืด/สว่าง และรองรับ Linux x64</span></li>
               <li><svg class="ico ico-sm" aria-hidden="true">
                   <use href="#ico-cpu" />
-                </svg><span data-i18n="card_other_t6">แถบสถานะแสดง CPU, RAM, ดิสก์ และเน็ตของเซิร์ฟเวอร์
-                  และปุ่มเช็กอัปเดตในโปรแกรม</span></li>
+                </svg><span data-i18n="card_other_t6">แถบสถานะแสดง CPU, RAM, ดิสก์ และเน็ตของเซิร์ฟเวอร์ และปุ่มเช็กอัปเดตในโปรแกรม</span></li>
             </ul>
           </article>
         </div>
@@ -1042,8 +1046,7 @@
                 loading="lazy">
             </button>
             <h3 data-i18n="gal_serial_title">พอร์ต Serial (COM)</h3>
-            <p data-i18n="gal_serial_desc">เชื่อมต่อคอนโซลผ่านพอร์ต COM หรือ /dev/ttyUSB* ปรับ baud rate และ flow
-              control ได้</p>
+            <p data-i18n="gal_serial_desc">เชื่อมต่อคอนโซลผ่านพอร์ต COM หรือ /dev/ttyUSB* ปรับ baud rate และ flow control ได้</p>
           </article>
 
           <article class="card">
@@ -1098,26 +1101,19 @@
           <ol class="qs-steps">
             <li>
               <h3 data-i18n="guide_step1_title">ติดตั้ง</h3>
-              <p data-i18n-html="guide_step1_desc">Windows: ดับเบิลคลิก <code>NexaTerm-Setup-x64-web.exe</code> แล้วกด
-                Next จนจบ ไม่ต้องใช้สิทธิ์แอดมิน ถ้าไม่อยากติดตั้ง ให้แตก <code>NexaTerm-Portable-x64.zip</code>
-                แล้วเปิด <code>NexaTerm.exe</code> ส่วน Linux ใช้ไฟล์ .deb, .rpm หรือ AppImage</p>
+              <p data-i18n-html="guide_step1_desc">Windows: ดับเบิลคลิก <code>NexaTerm-Setup-x64-web.exe</code> แล้วกด Next จนจบ ไม่ต้องใช้สิทธิ์แอดมิน ถ้าไม่อยากติดตั้ง ให้แตก <code>NexaTerm-Portable-x64.zip</code> แล้วเปิด <code>NexaTerm.exe</code> ส่วน Linux ใช้ไฟล์ .deb, .rpm หรือ AppImage</p>
             </li>
             <li>
               <h3 data-i18n="guide_step2_title">เพิ่มเซิร์ฟเวอร์</h3>
-              <p data-i18n-html="guide_step2_desc">กด <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> ใส่ host
-                ชื่อผู้ใช้ แล้วเลือกว่าจะล็อกอินด้วยรหัสผ่านหรือคีย์ ช่องรหัสผ่านเว้นว่างได้ โปรแกรมจะถามตอนเชื่อมต่อ
-              </p>
+              <p data-i18n-html="guide_step2_desc">กด <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> ใส่ host ชื่อผู้ใช้ แล้วเลือกว่าจะล็อกอินด้วยรหัสผ่านหรือคีย์ ช่องรหัสผ่านเว้นว่างได้ โปรแกรมจะถามตอนเชื่อมต่อ</p>
             </li>
             <li>
               <h3 data-i18n="guide_step3_title">เชื่อมต่อ</h3>
-              <p data-i18n-html="guide_step3_desc">ดับเบิลคลิก session ครั้งแรกโปรแกรมจะแสดง fingerprint ของเซิร์ฟเวอร์
-                (รูปด้านข้าง) เทียบกับค่าที่ได้จากผู้ดูแลเครื่อง ถ้าตรงกันค่อยกด "Trust and connect"
-                ครั้งต่อไปจะไม่ถามอีก</p>
+              <p data-i18n-html="guide_step3_desc">ดับเบิลคลิก session ครั้งแรกโปรแกรมจะแสดง fingerprint ของเซิร์ฟเวอร์ (รูปด้านข้าง) เทียบกับค่าที่ได้จากผู้ดูแลเครื่อง ถ้าตรงกันค่อยกด "Trust and connect" ครั้งต่อไปจะไม่ถามอีก</p>
             </li>
             <li>
               <h3 data-i18n="guide_step4_title">รับส่งไฟล์</h3>
-              <p data-i18n-html="guide_step4_desc">ระหว่างอยู่ในเทอร์มินัล SSH กดปุ่ม SFTP บนแถบเครื่องมือ
-                ลากไฟล์จากเครื่องมาวางเพื่ออัปโหลด ดับเบิลคลิกไฟล์ข้อความเพื่อแก้แล้วบันทึกกลับ</p>
+              <p data-i18n-html="guide_step4_desc">ระหว่างอยู่ในเทอร์มินัล SSH กดปุ่ม SFTP บนแถบเครื่องมือ ลากไฟล์จากเครื่องมาวางเพื่ออัปโหลด ดับเบิลคลิกไฟล์ข้อความเพื่อแก้แล้วบันทึกกลับ</p>
             </li>
           </ol>
           <figure class="qs-shot">
@@ -1126,15 +1122,11 @@
               <img src="images/hostkey.png" alt="หน้าต่างยืนยัน host key ของ NexaTerm แสดง fingerprint SHA-256"
                 loading="lazy">
             </button>
-            <figcaption data-i18n="guide_shot_caption">หน้าต่างยืนยัน host key ตอนเชื่อมต่อเซิร์ฟเวอร์ครั้งแรก
-            </figcaption>
+            <figcaption data-i18n="guide_shot_caption">หน้าต่างยืนยัน host key ตอนเชื่อมต่อเซิร์ฟเวอร์ครั้งแรก</figcaption>
           </figure>
         </div>
-        <p class="more" data-i18n-html="guide_more">tunnel, สั่งหลายเครื่องพร้อมกัน, Serial, X11 และการตั้งค่าอื่น ๆ
-          อยู่ใน<a href="guide.html">คู่มือฉบับเต็ม</a></p>
-        <p class="more" data-i18n-html="guide_update_tip">ต้องการตรวจสอบเวอร์ชันใหม่? กดเลข <code>NexaTerm 1.2.2</code>
-          ที่มุมขวาล่างของแถบสถานะ หรือไปที่ <code>Settings → Check for updates</code> (ดูวิธีใน <a
-            href="guide.html#update">คู่มืออัปเดตโปรแกรม</a>)</p>
+        <p class="more" data-i18n-html="guide_more">tunnel, สั่งหลายเครื่องพร้อมกัน, Serial, X11 และการตั้งค่าอื่น ๆ อยู่ใน<a href="guide.html">คู่มือฉบับเต็ม</a></p>
+        <p class="more" data-i18n-html="guide_update_tip">ต้องการตรวจสอบเวอร์ชันใหม่? กดเลข <code>NexaTerm 1.2.2</code> ที่มุมขวาล่างของแถบสถานะ หรือไปที่ <code>Settings → Check for updates</code> (ดูวิธีใน <a href="guide.html#update">คู่มืออัปเดตโปรแกรม</a>)</p>
       </div>
     </section>
 
@@ -1185,7 +1177,7 @@
                 <td data-i18n="sc_search_session">ค้นหา session</td>
               </tr>
               <tr>
-                <td><kbd>Ctrl</kbd> + <kbd>C</kbd> (เมื่อเลือกข้อความ) / <kbd>Ctrl</kbd> + <kbd>V</kbd></td>
+                <td><kbd>Ctrl</kbd> + <kbd>C</kbd> <span data-i18n="sc_when_selected">(เมื่อเลือกข้อความ)</span> / <kbd>Ctrl</kbd> + <kbd>V</kbd></td>
                 <td data-i18n="sc_copy_paste">คัดลอก / วาง</td>
               </tr>
               <tr>
@@ -1196,11 +1188,7 @@
             </tbody>
           </table>
         </div>
-        <p class="note" data-i18n-html="sc_note">ขณะพิมพ์ในเทอร์มินัล <kbd>Ctrl</kbd> + <kbd>W</kbd> และ <kbd>Ctrl</kbd>
-          + <kbd>T</kbd> จะถูกส่งให้ shell (bash ใช้ <kbd>Ctrl</kbd> + <kbd>W</kbd> ลบคำ) ให้ใช้ <kbd>Ctrl</kbd> +
-          <kbd>Shift</kbd> + <kbd>W</kbd> และ <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> แทน
-          หรือเปลี่ยนได้ในหน้าตั้งค่า
-        </p>
+        <p class="note" data-i18n-html="sc_note">ขณะพิมพ์ในเทอร์มินัล <kbd>Ctrl</kbd> + <kbd>W</kbd> และ <kbd>Ctrl</kbd> + <kbd>T</kbd> จะถูกส่งให้ shell (bash ใช้ <kbd>Ctrl</kbd> + <kbd>W</kbd> ลบคำ) ให้ใช้ <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> และ <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> แทน หรือเปลี่ยนได้ในหน้าตั้งค่า</p>
       </div>
     </section>
 
@@ -1226,9 +1214,7 @@
                 <td><span class="td-ico"><svg class="ico ico-sm" aria-hidden="true">
                       <use href="#ico-database" />
                     </svg><span data-i18n="priv_row1_data">Session, โฟลเดอร์, การตั้งค่า, known hosts</span></span></td>
-                <td data-i18n-html="priv_row1_loc">ฐานข้อมูล SQLite ใน <code>%APPDATA%\NexaTerm</code> (รุ่นพกพาเก็บใน
-                  <code>portable-data\</code>)
-                </td>
+                <td data-i18n-html="priv_row1_loc">ฐานข้อมูล SQLite ใน <code>%APPDATA%\NexaTerm</code> (รุ่นพกพาเก็บใน <code>portable-data\</code>)</td>
               </tr>
               <tr>
                 <td><span class="td-ico"><svg class="ico ico-sm" aria-hidden="true">
@@ -1246,16 +1232,12 @@
                 <td><span class="td-ico"><svg class="ico ico-sm" aria-hidden="true">
                       <use href="#ico-file-code" />
                     </svg><span data-i18n="priv_row4_data">Log ของโปรแกรม</span></span></td>
-                <td data-i18n-html="priv_row4_loc">โฟลเดอร์ <code>logs\</code>
-                  ข้อความที่เป็นรหัสผ่านจะถูกปิดบังก่อนเขียน</td>
+                <td data-i18n-html="priv_row4_loc">โฟลเดอร์ <code>logs\</code> ข้อความที่เป็นรหัสผ่านจะถูกปิดบังก่อนเขียน</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="note" data-i18n-html="priv_note">ไฟล์ session ที่ export
-          ออกไปและไฟล์สำรองฐานข้อมูลไม่มีรหัสผ่านอยู่ข้างใน รายละเอียดเพิ่มเติมอยู่ใน <a
-            href="https://github.com/bom-sudo/NexaTerm/blob/main/SECURITY.md" target="_blank"
-            rel="noopener">SECURITY.md</a></p>
+        <p class="note" data-i18n-html="priv_note">ไฟล์ session ที่ export ออกไปและไฟล์สำรองฐานข้อมูลไม่มีรหัสผ่านอยู่ข้างใน รายละเอียดเพิ่มเติมอยู่ใน <a href="https://github.com/bom-sudo/NexaTerm/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a></p>
       </div>
     </section>
 
@@ -1281,8 +1263,7 @@
             </div>
             <h3 data-i18n="dl_web_title">ตัวติดตั้งสำหรับ Windows</h3>
             <p class="dl-file">NexaTerm-Setup-x64-web.exe <span>3 MB</span></p>
-            <p data-i18n="dl_web_desc">ดับเบิลคลิกแล้วกด Next ไม่กี่ครั้งก็ใช้ได้ ติดตั้งเฉพาะบัญชีของคุณ
-              ไม่ต้องใช้สิทธิ์แอดมิน ถอนการติดตั้งได้จาก Settings ของ Windows</p>
+            <p data-i18n="dl_web_desc">ดับเบิลคลิกแล้วกด Next ไม่กี่ครั้งก็ใช้ได้ ติดตั้งเฉพาะบัญชีของคุณ ไม่ต้องใช้สิทธิ์แอดมิน ถอนการติดตั้งได้จาก Settings ของ Windows</p>
             <a class="btn btn-primary" href="downloads/NexaTerm-Setup-x64-web.exe" download>
               <svg class="ico ico-sm" aria-hidden="true">
                 <use href="#ico-download" />
@@ -1299,8 +1280,7 @@
             </div>
             <h3 data-i18n="dl_port_title">รุ่นพกพา</h3>
             <p class="dl-file">NexaTerm-Portable-x64.zip <span>4 MB</span></p>
-            <p data-i18n-html="dl_port_desc">แตกไฟล์ ZIP แล้วเปิด <code>NexaTerm.exe</code> ได้เลย ใช้จากแฟลชไดรฟ์ได้
-              ข้อมูลเก็บในโฟลเดอร์ข้างโปรแกรม</p>
+            <p data-i18n-html="dl_port_desc">แตกไฟล์ ZIP แล้วเปิด <code>NexaTerm.exe</code> ได้เลย ใช้จากแฟลชไดรฟ์ได้ ข้อมูลเก็บในโฟลเดอร์ข้างโปรแกรม</p>
             <a class="btn btn-ghost" href="downloads/NexaTerm-Portable-x64.zip" download>
               <svg class="ico ico-sm" aria-hidden="true">
                 <use href="#ico-download" />
@@ -1317,8 +1297,7 @@
             </div>
             <h3 data-i18n="dl_offline_title">ตัวติดตั้งแบบออฟไลน์</h3>
             <p class="dl-file">NexaTerm-Setup-x64.exe <span>290 MB</span></p>
-            <p data-i18n="dl_offline_desc">รวม Microsoft WebView2 ไว้ในไฟล์เดียว ใช้กับเครื่องที่ต่ออินเทอร์เน็ตไม่ได้
-              ไฟล์ใหญ่ประมาณ 290 MB จึงเก็บไว้บน GitHub</p>
+            <p data-i18n="dl_offline_desc">รวม Microsoft WebView2 ไว้ในไฟล์เดียว ใช้กับเครื่องที่ต่ออินเทอร์เน็ตไม่ได้ ไฟล์ใหญ่ประมาณ 290 MB จึงเก็บไว้บน GitHub</p>
             <a class="btn btn-ghost"
               href="https://github.com/bom-sudo/NexaTerm/releases/latest/download/NexaTerm-Setup-x64.exe">
               <svg class="ico ico-sm" aria-hidden="true">
@@ -1404,13 +1383,9 @@
               <span class="icon-badge sm"><svg class="ico ico-md" aria-hidden="true">
                   <use href="#ico-shield-check" />
                 </svg></span>
-              <h3 data-i18n="verify_title">ถ้า Windows ขึ้นหน้าจอสีน้ำเงิน "Windows protected your PC"</h3>
+              <h3 data-i18n="verify_title">ถ้า Windows ขึ้นหน้าจอสีน้ำเงิน &quot;Windows protected your PC&quot;</h3>
             </div>
-            <p data-i18n-html="verify_desc">กด <strong>More info</strong> แล้วกด <strong>Run anyway</strong>
-              หน้าจอนี้ขึ้นเพราะไฟล์ยังไม่มีลายเซ็นดิจิทัล (ใบรับรองลงนามโค้ดมีค่าใช้จ่าย
-              และโครงการที่ให้ฟรีรับเฉพาะโปรเจกต์ที่มีผู้ใช้มากแล้ว) ไม่ได้แปลว่าไฟล์อันตราย
-              ไฟล์ทุกตัวสร้างจากซอร์สโค้ดบน GitHub และตรวจได้ด้วยค่า SHA-256 ใน <a href="downloads/SHA256SUMS.txt"
-                target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
+            <p data-i18n-html="verify_desc">กด <strong>More info</strong> แล้วกด <strong>Run anyway</strong> หน้าจอนี้ขึ้นเพราะไฟล์ยังไม่มีลายเซ็นดิจิทัล (ใบรับรองลงนามโค้ดมีค่าใช้จ่าย และโครงการที่ให้ฟรีรับเฉพาะโปรเจกต์ที่มีผู้ใช้มากแล้ว) ไม่ได้แปลว่าไฟล์อันตราย ไฟล์ทุกตัวสร้างจากซอร์สโค้ดบน GitHub และตรวจได้ด้วยค่า SHA-256 ใน <a href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
           </div>
           <div class="cmd">
             <code id="cmd-hash">Get-FileHash .\NexaTerm-Setup-x64-web.exe -Algorithm SHA256</code>
@@ -1456,59 +1431,55 @@
             <summary><svg class="ico ico-sm" aria-hidden="true">
                 <use href="#ico-help-circle" />
               </svg><span data-i18n="faq_q1">ใช้ฟรีจริงไหม มีเงื่อนไขอะไรบ้าง</span></summary>
-            <p data-i18n="faq_a1">ฟรีทุกฟังก์ชัน เผยแพร่ภายใต้สัญญาอนุญาต MIT ใช้งานส่วนตัวหรือในองค์กรได้
-              แก้ไขและนำไปแจกจ่ายต่อได้ ไม่มีรุ่นเสียเงินและไม่มีระยะทดลองใช้</p>
+            <p data-i18n="faq_a1">ฟรีทุกฟังก์ชัน เผยแพร่ภายใต้สัญญาอนุญาต MIT ใช้งานส่วนตัวหรือในองค์กรได้ แก้ไขและนำไปแจกจ่ายต่อได้ ไม่มีรุ่นเสียเงินและไม่มีระยะทดลองใช้</p>
           </details>
           <details>
             <summary><svg class="ico ico-sm" aria-hidden="true">
                 <use href="#ico-help-circle" />
               </svg><span data-i18n="faq_q2">โปรแกรมส่งข้อมูลอะไรออกไปบ้าง</span></summary>
-            <p data-i18n="faq_a2">ไม่ส่งข้อมูลการใช้งานใดๆ ไม่มี telemetry และไม่ตรวจหาอัปเดตเอง
-              การเชื่อมต่อออกไปข้างนอกเกิดขึ้นเฉพาะเมื่อคุณเชื่อมต่อเซิร์ฟเวอร์ หรือกดปุ่ม "Public IP"
-              ในหน้าเครื่องมือเครือข่าย</p>
+            <p data-i18n="faq_a2">ไม่ส่งข้อมูลการใช้งานใดๆ ไม่มี telemetry และไม่ตรวจหาอัปเดตเอง การเชื่อมต่อออกไปข้างนอกเกิดขึ้นเฉพาะเมื่อคุณเชื่อมต่อเซิร์ฟเวอร์ กดปุ่ม &quot;Public IP&quot; ในหน้าเครื่องมือเครือข่าย หรือกดปุ่ม &quot;Check for updates&quot; ด้วยตัวเอง</p>
           </details>
           <details>
             <summary><svg class="ico ico-sm" aria-hidden="true">
                 <use href="#ico-help-circle" />
               </svg><span data-i18n="faq_q3">ต้องใช้สิทธิ์ผู้ดูแลระบบไหม</span></summary>
-            <p data-i18n-html="faq_a3">ไม่ต้อง ตัวติดตั้งติดตั้งให้เฉพาะผู้ใช้ปัจจุบัน (ค่าเริ่มต้นคือ
-              <code>%LOCALAPPDATA%\NexaTerm</code>) ส่วนรุ่นพกพาไม่ต้องติดตั้งเลย
-            </p>
+            <p data-i18n-html="faq_a3">ไม่ต้อง ตัวติดตั้งติดตั้งให้เฉพาะผู้ใช้ปัจจุบัน (ค่าเริ่มต้นคือ <code>%LOCALAPPDATA%\NexaTerm</code>) ส่วนรุ่นพกพาไม่ต้องติดตั้งเลย</p>
           </details>
           <details>
             <summary><svg class="ico ico-sm" aria-hidden="true">
                 <use href="#ico-help-circle" />
               </svg><span data-i18n="faq_q4">WebView2 คืออะไร ต้องติดตั้งเพิ่มไหม</span></summary>
-            <p data-i18n="faq_a4">WebView2 เป็นส่วนประกอบของ Microsoft ที่ NexaTerm ใช้แสดงหน้าจอ Windows 11 และ Windows
-              10 ที่อัปเดตแล้วมีอยู่แล้ว ถ้าเครื่องยังไม่มี ตัวติดตั้งจะติดตั้งให้ ส่วนรุ่นพกพาต้องติดตั้ง WebView2
-              เองก่อน</p>
+            <p data-i18n="faq_a4">WebView2 เป็นส่วนประกอบของ Microsoft ที่ NexaTerm ใช้แสดงหน้าจอ Windows 11 และ Windows 10 ที่อัปเดตแล้วมีอยู่แล้ว ถ้าเครื่องยังไม่มี ตัวติดตั้งจะติดตั้งให้ ส่วนรุ่นพกพาต้องติดตั้ง WebView2 เองก่อน</p>
           </details>
           <details>
             <summary><svg class="ico ico-sm" aria-hidden="true">
                 <use href="#ico-help-circle" />
               </svg><span data-i18n="faq_q5">ย้ายรุ่นพกพาไปเครื่องอื่น รหัสผ่านไปด้วยไหม</span></summary>
-            <p data-i18n-html="faq_a5">ไม่ไป เพราะรหัสผ่านเก็บใน Windows Credential Manager ของผู้ใช้แต่ละคน Session,
-              โฟลเดอร์, การตั้งค่าและ known hosts ย้ายไปพร้อมโฟลเดอร์ <code>portable-data\</code>
-              แต่โปรแกรมจะถามรหัสผ่านใหม่บนเครื่องใหม่</p>
+            <p data-i18n-html="faq_a5">ไม่ไป เพราะรหัสผ่านเก็บใน Windows Credential Manager ของผู้ใช้แต่ละคน Session, โฟลเดอร์, การตั้งค่าและ known hosts ย้ายไปพร้อมโฟลเดอร์ <code>portable-data\</code> แต่โปรแกรมจะถามรหัสผ่านใหม่บนเครื่องใหม่</p>
           </details>
           <details>
             <summary><svg class="ico ico-sm" aria-hidden="true">
                 <use href="#ico-help-circle" />
               </svg><span data-i18n="faq_q6">รองรับ Telnet, Serial, X11, RDP หรือ VNC ไหม</span></summary>
-            <p data-i18n-html="faq_a6">ตั้งแต่รุ่น 1.2 รองรับ <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11
-                forwarding</strong> (ไปยัง VcXsrv/Xming/X410 หรือ <code>$DISPLAY</code> บน Linux), 2FA, SSH agent
-              forwarding, คีย์ <code>.ppk</code>, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros,
-              แถบสถานะแสดง CPU/RAM/Disk ของเซิร์ฟเวอร์ ปุ่ม Check for updates, RDP (เปิดผ่าน Remote Desktop ของระบบ) และ
-              Master Password แล้ว ส่วนที่ยังไม่รองรับคือ VNC และ X server ในตัว ดูรายละเอียดใน <a
-                href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank"
-                rel="noopener">CHANGELOG.md</a></p>
+            <p data-i18n-html="faq_a6">ตั้งแต่รุ่น 1.2 รองรับ <strong>Telnet, Serial (COM / /dev/ttyUSB*), X11 forwarding</strong> (ไปยัง VcXsrv/Xming/X410 หรือ <code>$DISPLAY</code> บน Linux), 2FA, SSH agent forwarding, คีย์ <code>.ppk</code>, SFTP ส่งทั้งโฟลเดอร์ + side panel, นำเข้า MobaXterm/PuTTY, Macros, แถบสถานะแสดง CPU/RAM/Disk ของเซิร์ฟเวอร์ ปุ่ม Check for updates, RDP (เปิดผ่าน Remote Desktop ของระบบ) และ Master Password แล้ว ส่วนที่ยังไม่รองรับคือ VNC และ X server ในตัว ดูรายละเอียดใน <a href="https://github.com/bom-sudo/NexaTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></p>
           </details>
           <details>
             <summary><svg class="ico ico-sm" aria-hidden="true">
                 <use href="#ico-help-circle" />
               </svg><span data-i18n="faq_q7">เกี่ยวข้องกับโปรแกรมเชิงพาณิชย์ตัวอื่นไหม</span></summary>
-            <p data-i18n="faq_a7">ไม่เกี่ยวข้อง NexaTerm เป็นโปรเจกต์อิสระที่เขียนขึ้นใหม่ทั้งหมดด้วย Rust และ
-              TypeScript ไม่มีโค้ดหรือไฟล์ภาพจากโปรแกรมอื่น</p>
+            <p data-i18n="faq_a7">ไม่เกี่ยวข้อง NexaTerm เป็นโปรเจกต์อิสระที่เขียนขึ้นใหม่ทั้งหมดด้วย Rust และ TypeScript ไม่มีโค้ดหรือไฟล์ภาพจากโปรแกรมอื่น</p>
+          </details>
+          <details>
+            <summary><svg class="ico ico-sm" aria-hidden="true">
+                <use href="#ico-help-circle" />
+              </svg><span data-i18n="faq_q8">ใช้แทน MobaXterm หรือ PuTTY ได้ไหม</span></summary>
+            <p data-i18n-html="faq_a8">ใช้แทนได้ในงานหลัก ทั้ง SSH แบบมีแท็บ, SFTP, tunnel, Telnet, Serial และสั่งหลายเครื่องพร้อมกัน นำเข้า session จาก MobaXterm (.mxtsessions) และ PuTTY ได้ และใช้คีย์ .ppk ได้เลย ส่วนที่ยังไม่มีคือ X server ในตัว, RDP ในแท็บ และ VNC ดู<a href="compare.html">ตารางเทียบ NexaTerm กับ PuTTY, MobaXterm และ Windows Terminal</a></p>
+          </details>
+          <details>
+            <summary><svg class="ico ico-sm" aria-hidden="true">
+                <use href="#ico-help-circle" />
+              </svg><span data-i18n="faq_q9">แบ่งจอเป็น 4 ช่องแล้วเปิดคนละเครื่องได้ไหม</span></summary>
+            <p data-i18n="faq_a9">ได้ (ตั้งแต่รุ่น 1.2.2) กดปุ่ม การจัดวาง บนแถบเครื่องมือแล้วเลือก 4 ช่อง แต่ละช่องเลือกเปิดได้เองว่าจะเป็นเทอร์มินัลในเครื่อง, SSH, Telnet หรือ Serial ส่วน session RDP จะเปิดในหน้าต่าง Remote Desktop แยก</p>
           </details>
         </div>
       </div>
@@ -1531,8 +1502,7 @@
                 </svg></span>
               <h3 data-i18n="tech_t1_title">Tauri 2 และ Rust</h3>
             </div>
-            <p data-i18n="tech_t1_desc">งานที่ต้องใช้สิทธิ์ของระบบ เช่น เปิด process, เชื่อมต่อเครือข่าย
-              และอ่านเขียนไฟล์ ทำในฝั่ง Rust ทั้งหมด หน้าจอเรียกใช้ผ่านคำสั่งที่ตรวจสอบข้อมูลแล้วเท่านั้น</p>
+            <p data-i18n="tech_t1_desc">งานที่ต้องใช้สิทธิ์ของระบบ เช่น เปิด process, เชื่อมต่อเครือข่าย และอ่านเขียนไฟล์ ทำในฝั่ง Rust ทั้งหมด หน้าจอเรียกใช้ผ่านคำสั่งที่ตรวจสอบข้อมูลแล้วเท่านั้น</p>
           </div>
           <div>
             <div class="tech-head">
@@ -1541,8 +1511,7 @@
                 </svg></span>
               <h3 data-i18n="tech_t2_title">russh และ russh-sftp</h3>
             </div>
-            <p data-i18n="tech_t2_desc">ไลบรารี SSH และ SFTP ที่เขียนด้วย Rust ทั้งหมด ทำงานแบบ async บน Tokio
-              ไม่ต้องพึ่ง OpenSSL</p>
+            <p data-i18n="tech_t2_desc">ไลบรารี SSH และ SFTP ที่เขียนด้วย Rust ทั้งหมด ทำงานแบบ async บน Tokio ไม่ต้องพึ่ง OpenSSL</p>
           </div>
           <div>
             <div class="tech-head">
@@ -1551,8 +1520,7 @@
                 </svg></span>
               <h3 data-i18n="tech_t3_title">ConPTY และ xterm.js</h3>
             </div>
-            <p data-i18n="tech_t3_desc">เทอร์มินัลบนเครื่องใช้ Windows ConPTY ผ่าน portable-pty ส่วนการแสดงผลใช้
-              xterm.js</p>
+            <p data-i18n="tech_t3_desc">เทอร์มินัลบนเครื่องใช้ Windows ConPTY ผ่าน portable-pty ส่วนการแสดงผลใช้ xterm.js</p>
           </div>
           <div>
             <div class="tech-head">
@@ -1571,8 +1539,7 @@
               </svg></span>
             <div>
               <h3 data-i18n="sponsor_title">สนับสนุนการพัฒนา NexaTerm</h3>
-              <p data-i18n="sponsor_desc">NexaTerm เป็นโปรแกรมฟรีและโอเพนซอร์ส 100%
-                หากโปรแกรมนี้ช่วยงานประจำวันของคุณได้ สามารถร่วมสนับสนุนการพัฒนาต่อได้ผ่าน GitHub Sponsors</p>
+              <p data-i18n="sponsor_desc">NexaTerm เป็นโปรแกรมฟรีและโอเพนซอร์ส 100% หากโปรแกรมนี้ช่วยงานประจำวันของคุณได้ สามารถร่วมสนับสนุนการพัฒนาต่อได้ผ่าน GitHub Sponsors</p>
             </div>
           </div>
           <a class="btn btn-primary" href="https://github.com/sponsors/bom-sudo" target="_blank" rel="noopener">
@@ -1614,11 +1581,13 @@
               aria-hidden="true">
               <use href="#ico-heart" />
             </svg><span data-i18n="footer_sponsor">สนับสนุนผู้พัฒนา (Donate)</span></a></li>
+        <li><a href="compare.html" data-href-en="en/compare.html"><svg class="ico ico-sm" aria-hidden="true">
+              <use href="#ico-layers" />
+            </svg><span data-i18n="footer_compare">เทียบกับ PuTTY / MobaXterm</span></a></li>
       </ul>
     </div>
     <div class="wrap footer-bottom">
-      <p data-i18n="footer_copy">&copy; 2026 NexaTerm Project. โปรเจกต์อิสระ
-        ไม่มีความเกี่ยวข้องกับผู้พัฒนาโปรแกรมเชิงพาณิชย์รายใด</p>
+      <p data-i18n="footer_copy">© 2026 NexaTerm Project. โปรเจกต์อิสระ ไม่มีความเกี่ยวข้องกับผู้พัฒนาโปรแกรมเชิงพาณิชย์รายใด</p>
     </div>
   </footer>
 

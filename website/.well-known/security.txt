@@ -1,0 +1,5 @@
+Contact: https://github.com/bom-sudo/NexaTerm/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: th, en
+Canonical: https://nexaterm.pages.dev/.well-known/security.txt
+Policy: https://github.com/bom-sudo/NexaTerm/blob/main/SECURITY.md

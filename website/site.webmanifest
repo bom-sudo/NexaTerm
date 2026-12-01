@@ -1,0 +1,13 @@
+{
+  "name": "NexaTerm",
+  "short_name": "NexaTerm",
+  "description": "Free open-source SSH client, SFTP and terminal workspace for Windows and Linux",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#01061a",
+  "theme_color": "#01061a",
+  "icons": [
+    { "src": "/images/nexaterm-icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
