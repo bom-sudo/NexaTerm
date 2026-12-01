@@ -17,8 +17,8 @@
 
 - [Official Website, English](https://nexaterm.pages.dev/en/): Product overview, screenshots, downloads, security details, and FAQ
 - [Official Website, Thai](https://nexaterm.pages.dev/): Thai version of the homepage
-- [Comparison](https://nexaterm.pages.dev/en/compare.html): NexaTerm vs PuTTY, MobaXterm and Windows Terminal, which one fits which job, and NexaTerm's limits (Thai: https://nexaterm.pages.dev/compare.html)
-- [Full User Guide](https://nexaterm.pages.dev/guide-en.html) (Thai: https://nexaterm.pages.dev/guide.html): Step-by-step installation, SSH/SFTP/Tunnels/Telnet/Serial/X11/RDP usage, keyboard shortcuts, and troubleshooting
+- [Comparison](https://nexaterm.pages.dev/en/compare): NexaTerm vs PuTTY, MobaXterm and Windows Terminal, which one fits which job, and NexaTerm's limits (Thai: https://nexaterm.pages.dev/compare)
+- [Full User Guide](https://nexaterm.pages.dev/guide-en) (Thai: https://nexaterm.pages.dev/guide): Step-by-step installation, SSH/SFTP/Tunnels/Telnet/Serial/X11/RDP usage, keyboard shortcuts, and troubleshooting
 - [Extended AI Context (llms-full.txt)](https://nexaterm.pages.dev/llms-full.txt): Complete structured specification, protocol details, security architecture, and FAQ answers
 
 ## Downloads and Source

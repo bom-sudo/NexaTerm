@@ -5,6 +5,10 @@
   Run it after deploying the website:   powershell -File scripts\indexnow.ps1
   Google does not use IndexNow; for Google use Search Console (see docs/SEO_AIO.md).
 #>
+param(
+  # Optional: submit only these URLs instead of everything in the sitemap.
+  [string[]]$Urls
+)
 $ErrorActionPreference = "Stop"
 $web = Join-Path (Split-Path -Parent $PSScriptRoot) "website"
 $keyFile = Get-ChildItem $web -Filter "*.txt" | Where-Object { $_.BaseName -match '^[0-9a-f]{32}$' } | Select-Object -First 1
@@ -13,8 +17,12 @@ $key = (Get-Content $keyFile.FullName -Raw).Trim()
 $site = "https://nexaterm.pages.dev"
 
 # Every <loc> in the sitemap.
-[xml]$map = Get-Content (Join-Path $web "sitemap.xml") -Raw -Encoding UTF8
-$urls = @($map.urlset.url | ForEach-Object { $_.loc })
+if ($Urls) {
+  $urls = @($Urls | ForEach-Object { $_ -split "," } | Where-Object { $_ })
+} else {
+  [xml]$map = Get-Content (Join-Path $web "sitemap.xml") -Raw -Encoding UTF8
+  $urls = @($map.urlset.url | ForEach-Object { $_.loc })
+}
 
 $body = @{
   host        = "nexaterm.pages.dev"

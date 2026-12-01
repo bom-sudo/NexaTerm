@@ -4,8 +4,8 @@
 
 - Official URL (Thai): https://nexaterm.pages.dev/
 - Official URL (English): https://nexaterm.pages.dev/en/
-- Comparison with PuTTY, MobaXterm and Windows Terminal: https://nexaterm.pages.dev/en/compare.html (Thai: https://nexaterm.pages.dev/compare.html)
-- Full Guide: https://nexaterm.pages.dev/guide-en.html (Thai: https://nexaterm.pages.dev/guide.html)
+- Comparison with PuTTY, MobaXterm and Windows Terminal: https://nexaterm.pages.dev/en/compare (Thai: https://nexaterm.pages.dev/compare)
+- Full Guide: https://nexaterm.pages.dev/guide-en (Thai: https://nexaterm.pages.dev/guide)
 - Concise Index: https://nexaterm.pages.dev/llms.txt
 - Source Code: https://github.com/bom-sudo/NexaTerm
 - Latest Release: v1.2.2 (2026-11-30)
@@ -107,7 +107,7 @@
 | Session import | MobaXterm, PuTTY, ~/.ssh/config | - | - | - |
 | Thai UI | Yes | No | No | Follows Windows language |
 
-Full comparison: https://nexaterm.pages.dev/en/compare.html
+Full comparison: https://nexaterm.pages.dev/en/compare
 
 ## Frequently Asked Questions (FAQ)
 

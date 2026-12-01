@@ -101,39 +101,39 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/"/>
   </url>
   <url>
-    <loc>https://nexaterm.pages.dev/guide.html</loc>
+    <loc>https://nexaterm.pages.dev/guide</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/guide.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/guide-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/guide-en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/guide"/>
   </url>
   <url>
-    <loc>https://nexaterm.pages.dev/guide-en.html</loc>
+    <loc>https://nexaterm.pages.dev/guide-en</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/guide.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/guide-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/guide-en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/guide"/>
   </url>
   <url>
-    <loc>https://nexaterm.pages.dev/compare.html</loc>
+    <loc>https://nexaterm.pages.dev/compare</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/compare.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/en/compare.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/compare"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/en/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/compare"/>
   </url>
   <url>
-    <loc>https://nexaterm.pages.dev/en/compare.html</loc>
+    <loc>https://nexaterm.pages.dev/en/compare</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/compare.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/en/compare.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://nexaterm.pages.dev/compare"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexaterm.pages.dev/en/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexaterm.pages.dev/compare"/>
   </url>
 </urlset>

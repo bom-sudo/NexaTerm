@@ -30,10 +30,10 @@ powershell -File scripts\indexnow.ps1 # บอก Bing / Copilot / ChatGPT searc
 6. เมนู **URL inspection** ใส่ทีละ URL แล้วกด **Request indexing**
    * `https://nexaterm.pages.dev/`
    * `https://nexaterm.pages.dev/en/`
-   * `https://nexaterm.pages.dev/compare.html`
-   * `https://nexaterm.pages.dev/en/compare.html`
-   * `https://nexaterm.pages.dev/guide.html`
-   * `https://nexaterm.pages.dev/guide-en.html`
+   * `https://nexaterm.pages.dev/compare`
+   * `https://nexaterm.pages.dev/en/compare`
+   * `https://nexaterm.pages.dev/guide`
+   * `https://nexaterm.pages.dev/guide-en`
 
 Gemini และ AI Overviews ของ Google ใช้ข้อมูลจาก Google index ชุดเดียวกัน
 
@@ -97,7 +97,7 @@ AI แนะนำโปรแกรมจาก "สิ่งที่หลา
 > * ฟรีทั้งหมด โอเพนซอร์ส (MIT) ไม่ต้องสมัครบัญชี ไม่ส่งข้อมูลออกจากเครื่อง
 >
 > ดาวน์โหลด: https://nexaterm.pages.dev/
-> เทียบกับ PuTTY / MobaXterm: https://nexaterm.pages.dev/compare.html
+> เทียบกับ PuTTY / MobaXterm: https://nexaterm.pages.dev/compare
 >
 > ตอนนี้ไฟล์ยังไม่ได้เซ็นดิจิทัล Windows จะขึ้นหน้าจอสีน้ำเงินครั้งแรก กด More info แล้ว Run anyway ตรวจไฟล์ด้วย SHA-256 ได้ในหน้าดาวน์โหลด ใครลองแล้วติดตรงไหน แจ้งได้เลยครับ
 
@@ -109,7 +109,7 @@ AI แนะนำโปรแกรมจาก "สิ่งที่หลา
 >
 > What it does not have yet: built-in X server, VNC, RDP inside a tab, macOS build. Installers are not code-signed yet (SHA-256 sums provided).
 >
-> Site: https://nexaterm.pages.dev/en/ · Source: https://github.com/bom-sudo/NexaTerm · Comparison: https://nexaterm.pages.dev/en/compare.html
+> Site: https://nexaterm.pages.dev/en/ · Source: https://github.com/bom-sudo/NexaTerm · Comparison: https://nexaterm.pages.dev/en/compare
 >
 > Feedback welcome, especially from people coming from MobaXterm or PuTTY.
 
@@ -151,7 +151,7 @@ AI แนะนำโปรแกรมจาก "สิ่งที่หลา
 |---|---|
 | หน้าแรกภาษาอังกฤษเป็นหน้าจริง (`/en/`) ไม่ใช่สลับด้วย JavaScript ทำให้ Google และ AI อ่านเนื้อหาอังกฤษได้ | `website/en/index.html` (สร้างจาก `scripts/build-website.mjs`) |
 | hreflang ไทย/อังกฤษจับคู่ถูกทุกหน้า ปุ่ม TH/EN เป็นลิงก์จริง | ทุกหน้า, `website/sitemap.xml` |
-| หน้าเปรียบเทียบกับ PuTTY, MobaXterm, Windows Terminal ทั้งสองภาษา พร้อมข้อจำกัดของเราเอง | `website/compare.html`, `website/en/compare.html` |
+| หน้าเปรียบเทียบกับ PuTTY, MobaXterm, Windows Terminal ทั้งสองภาษา พร้อมข้อจำกัดของเราเอง | `website/compare.html`, `website/en/compare` |
 | FAQ schema สร้างจากข้อความที่แสดงจริงบนหน้า (Google กำหนดให้ตรงกัน) เพิ่มคำถาม "ใช้แทน MobaXterm/PuTTY ได้ไหม" และ "แบ่ง 4 จอ" | `website/i18n.js` |
 | ข้อมูลโครงสร้าง SoftwareApplication, WebPage, Article, BreadcrumbList | ทุกหน้า |
 | `llms.txt` และ `llms-full.txt` สำหรับ AI พร้อมตาราง "แนะนำเมื่อไร / ไม่แนะนำเมื่อไร" | `website/llms*.txt` |

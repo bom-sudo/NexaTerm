@@ -112,8 +112,8 @@ const translations = {
     guide_step4_title: "รับส่งไฟล์",
     guide_step4_desc: 'ระหว่างอยู่ในเทอร์มินัล SSH กดปุ่ม SFTP บนแถบเครื่องมือ ลากไฟล์จากเครื่องมาวางเพื่ออัปโหลด ดับเบิลคลิกไฟล์ข้อความเพื่อแก้แล้วบันทึกกลับ',
     guide_shot_caption: "หน้าต่างยืนยัน host key ตอนเชื่อมต่อเซิร์ฟเวอร์ครั้งแรก",
-    guide_more: 'tunnel, สั่งหลายเครื่องพร้อมกัน, Serial, X11 และการตั้งค่าอื่น ๆ อยู่ใน<a href="guide.html">คู่มือฉบับเต็ม</a>',
-    guide_update_tip: 'ต้องการตรวจสอบเวอร์ชันใหม่? กดเลข <code>NexaTerm 1.2.2</code> ที่มุมขวาล่างของแถบสถานะ หรือไปที่ <code>Settings → Check for updates</code> (ดูวิธีใน <a href="guide.html#update">คู่มืออัปเดตโปรแกรม</a>)',
+    guide_more: 'tunnel, สั่งหลายเครื่องพร้อมกัน, Serial, X11 และการตั้งค่าอื่น ๆ อยู่ใน<a href="guide">คู่มือฉบับเต็ม</a>',
+    guide_update_tip: 'ต้องการตรวจสอบเวอร์ชันใหม่? กดเลข <code>NexaTerm 1.2.2</code> ที่มุมขวาล่างของแถบสถานะ หรือไปที่ <code>Settings → Check for updates</code> (ดูวิธีใน <a href="guide#update">คู่มืออัปเดตโปรแกรม</a>)',
 
     // More screens
     gal_kicker: "หน้าจออื่น ๆ",
@@ -223,7 +223,7 @@ const translations = {
     faq_q7: "เกี่ยวข้องกับโปรแกรมเชิงพาณิชย์ตัวอื่นไหม",
     faq_a7: "ไม่เกี่ยวข้อง NexaTerm เป็นโปรเจกต์อิสระที่เขียนขึ้นใหม่ทั้งหมดด้วย Rust และ TypeScript ไม่มีโค้ดหรือไฟล์ภาพจากโปรแกรมอื่น",
     faq_q8: "ใช้แทน MobaXterm หรือ PuTTY ได้ไหม",
-    faq_a8: "ใช้แทนได้ในงานหลัก ทั้ง SSH แบบมีแท็บ, SFTP, tunnel, Telnet, Serial และสั่งหลายเครื่องพร้อมกัน นำเข้า session จาก MobaXterm (.mxtsessions) และ PuTTY ได้ และใช้คีย์ .ppk ได้เลย ส่วนที่ยังไม่มีคือ X server ในตัว, RDP ในแท็บ และ VNC ดู<a href=\"compare.html\">ตารางเทียบ NexaTerm กับ PuTTY, MobaXterm และ Windows Terminal</a>",
+    faq_a8: "ใช้แทนได้ในงานหลัก ทั้ง SSH แบบมีแท็บ, SFTP, tunnel, Telnet, Serial และสั่งหลายเครื่องพร้อมกัน นำเข้า session จาก MobaXterm (.mxtsessions) และ PuTTY ได้ และใช้คีย์ .ppk ได้เลย ส่วนที่ยังไม่มีคือ X server ในตัว, RDP ในแท็บ และ VNC ดู<a href=\"compare\">ตารางเทียบ NexaTerm กับ PuTTY, MobaXterm และ Windows Terminal</a>",
     faq_q9: "แบ่งจอเป็น 4 ช่องแล้วเปิดคนละเครื่องได้ไหม",
     faq_a9: "ได้ (ตั้งแต่รุ่น 1.2.2) กดปุ่ม การจัดวาง บนแถบเครื่องมือแล้วเลือก 4 ช่อง แต่ละช่องเลือกเปิดได้เองว่าจะเป็นเทอร์มินัลในเครื่อง, SSH, Telnet หรือ Serial ส่วน session RDP จะเปิดในหน้าต่าง Remote Desktop แยก",
 
@@ -362,8 +362,8 @@ const translations = {
     guide_step4_title: "Move files",
     guide_step4_desc: 'From an SSH terminal, click SFTP on the toolbar. Drag files in to upload; double-click a text file to edit it and save it back.',
     guide_shot_caption: "The host key check on the first connection to a server",
-    guide_more: 'Tunnels, running a command on many servers, serial ports, X11 and every setting are covered in the <a href="guide-en.html">full guide</a>.',
-    guide_update_tip: 'Want to check for newer releases? Click <code>NexaTerm 1.2.2</code> at the bottom-right corner of the status bar or open <code>Settings → Check for updates</code> (<a href="guide-en.html#update">update guide</a>).',
+    guide_more: 'Tunnels, running a command on many servers, serial ports, X11 and every setting are covered in the <a href="guide-en">full guide</a>.',
+    guide_update_tip: 'Want to check for newer releases? Click <code>NexaTerm 1.2.2</code> at the bottom-right corner of the status bar or open <code>Settings → Check for updates</code> (<a href="guide-en#update">update guide</a>).',
 
     // More screens
     gal_kicker: "More screens",
@@ -473,7 +473,7 @@ const translations = {
     faq_q7: "Is it affiliated with commercial tools?",
     faq_a7: "No. NexaTerm is an independent clean-room project written from scratch with Rust and TypeScript. It contains zero code or assets from other commercial software.",
     faq_q8: "Can NexaTerm replace MobaXterm or PuTTY?",
-    faq_a8: "For the main jobs, yes: tabbed SSH, SFTP, tunnels, Telnet, Serial and typing into many servers at once. It imports sessions from MobaXterm (.mxtsessions) and PuTTY and uses .ppk keys directly. It does not have a built-in X server, RDP in a tab or VNC yet. See the <a href=\"compare.html\">comparison with PuTTY, MobaXterm and Windows Terminal</a>.",
+    faq_a8: "For the main jobs, yes: tabbed SSH, SFTP, tunnels, Telnet, Serial and typing into many servers at once. It imports sessions from MobaXterm (.mxtsessions) and PuTTY and uses .ppk keys directly. It does not have a built-in X server, RDP in a tab or VNC yet. See the <a href=\"compare\">comparison with PuTTY, MobaXterm and Windows Terminal</a>.",
     faq_q9: "Can I split the window into 4 panes with a different server in each?",
     faq_a9: "Yes (since 1.2.2). Click Layout on the toolbar and choose the 4-pane grid. Each pane lets you pick what to open: a local terminal, SSH, Telnet or Serial. RDP sessions open in their own Remote Desktop window.",
 

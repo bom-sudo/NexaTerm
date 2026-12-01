@@ -82,7 +82,7 @@ function updateJsonLd(html, lang, pageUrl) {
     if (node["@type"] === "SoftwareApplication") {
       node.softwareVersion = VERSION;
       node.dateModified = TODAY;
-      node.softwareHelp = { "@type": "CreativeWork", url: `${SITE}/${en ? "guide-en.html" : "guide.html"}` };
+      node.softwareHelp = { "@type": "CreativeWork", url: `${SITE}/${en ? "guide-en" : "guide"}` };
       if (en) {
         node.description = plain(T.en.page_desc);
         node.offers.priceCurrency = "USD";
@@ -217,8 +217,7 @@ const P = (s = "") => `<td class="p"><span aria-hidden="true">◐</span> ${s}</t
 
 const COMPARE = {
   th: {
-    path: "compare.html",
-    other: "en/compare.html",
+    path: "compare",
     title: "NexaTerm เทียบกับ PuTTY, MobaXterm และ Windows Terminal: โปรแกรม SSH ฟรีตัวไหนดี",
     description:
       "ตารางเทียบโปรแกรม SSH สำหรับ Windows ทั้ง NexaTerm, PuTTY, MobaXterm และ Windows Terminal เรื่องราคา โอเพนซอร์ส แท็บแบ่งจอ SFTP tunnel Telnet Serial X11 RDP และคำแนะนำว่างานแบบไหนควรใช้ตัวไหน",
@@ -228,7 +227,7 @@ const COMPARE = {
     meta: [`ข้อมูล ณ ${TODAY}`, `NexaTerm ${VERSION}`, "อ่านประมาณ 5 นาที"],
     nav: { home: "หน้าแรก", guide: "คู่มือ", compare: "เปรียบเทียบ", faq: "คำถามที่พบบ่อย", download: "ดาวน์โหลด" },
     homeHref: "/",
-    guideHref: "/guide.html",
+    guideHref: "/guide",
     shortTitle: "สรุปสั้นๆ",
     short: [
       "<strong>NexaTerm</strong> ฟรีทั้งหมดและโอเพนซอร์ส (MIT) รวม SSH, SFTP, tunnel, Telnet, Serial และเครื่องมือเครือข่ายไว้ในหน้าต่างเดียว แบ่งจอได้ 4 ช่อง มีหน้าจอภาษาไทย ใช้ได้ทั้ง Windows และ Linux",
@@ -287,8 +286,7 @@ const COMPARE = {
     langLabel: "เลือกภาษา",
   },
   en: {
-    path: "en/compare.html",
-    other: "compare.html",
+    path: "en/compare",
     title: "NexaTerm vs PuTTY vs MobaXterm vs Windows Terminal: which free SSH client for Windows?",
     description:
       "Side-by-side comparison of SSH clients for Windows: NexaTerm, PuTTY, MobaXterm and Windows Terminal. Price, open source, tabs and split panes, SFTP, tunnels, Telnet, Serial, X11, RDP, and which one fits which job.",
@@ -298,7 +296,7 @@ const COMPARE = {
     meta: [`Checked ${TODAY}`, `NexaTerm ${VERSION}`, "About 5 minutes to read"],
     nav: { home: "Home", guide: "Guide", compare: "Compare", faq: "FAQ", download: "Download" },
     homeHref: "/en/",
-    guideHref: "/guide-en.html",
+    guideHref: "/guide-en",
     shortTitle: "In short",
     short: [
       "<strong>NexaTerm</strong> is completely free and open source (MIT). SSH, SFTP, tunnels, Telnet, Serial and network tools in one window, up to 4 split panes, Thai and English UI, Windows and Linux.",
@@ -383,7 +381,7 @@ const COMPARE_STYLE = `<style>
 function comparePage(lang) {
   const c = COMPARE[lang];
   const url = `${SITE}/${c.path}`;
-  const urls = { th: `${SITE}/compare.html`, en: `${SITE}/en/compare.html` };
+  const urls = { th: `${SITE}/compare`, en: `${SITE}/en/compare` };
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -475,8 +473,8 @@ function comparePage(lang) {
       </ul>
       <div class="nav-actions">
         <div class="lang-switch" role="group" aria-label="${c.langLabel}">
-          <a class="lang-btn${lang === "th" ? " active" : ""}" href="/compare.html" data-lang="th" hreflang="th" lang="th"${lang === "th" ? ' aria-current="true"' : ""}>TH</a>
-          <a class="lang-btn${lang === "en" ? " active" : ""}" href="/en/compare.html" data-lang="en" hreflang="en" lang="en"${lang === "en" ? ' aria-current="true"' : ""}>EN</a>
+          <a class="lang-btn${lang === "th" ? " active" : ""}" href="/compare" data-lang="th" hreflang="th" lang="th"${lang === "th" ? ' aria-current="true"' : ""}>TH</a>
+          <a class="lang-btn${lang === "en" ? " active" : ""}" href="/en/compare" data-lang="en" hreflang="en" lang="en"${lang === "en" ? ' aria-current="true"' : ""}>EN</a>
         </div>
         <a class="btn btn-primary btn-sm" href="${c.ctaHref}">${c.nav.download}</a>
       </div>
@@ -584,7 +582,7 @@ function notFoundPage() {
       <div class="row">
         <a class="btn btn-primary" href="/">หน้าแรก</a>
         <a class="btn btn-ghost" href="/en/">English</a>
-        <a class="btn btn-ghost" href="/guide.html">คู่มือ / Guide</a>
+        <a class="btn btn-ghost" href="/guide">คู่มือ / Guide</a>
         <a class="btn btn-ghost" href="/#download">ดาวน์โหลด / Download</a>
       </div>
     </div>
@@ -600,8 +598,8 @@ function sitemap() {
   const images = (/<loc>https:\/\/nexaterm\.pages\.dev\/<\/loc>[\s\S]*?((?:\s*<image:image>[\s\S]*?<\/image:image>)+)/.exec(old) || [, ""])[1];
   const pairs = [
     ["/", "/en/", "weekly", "1.0", images],
-    ["/guide.html", "/guide-en.html", "monthly", "0.8", ""],
-    ["/compare.html", "/en/compare.html", "monthly", "0.8", ""],
+    ["/guide", "/guide-en", "monthly", "0.8", ""],
+    ["/compare", "/en/compare", "monthly", "0.8", ""],
   ];
   const alt = (th, en) =>
     [`    <xhtml:link rel="alternate" hreflang="th" href="${SITE}${th}"/>`, `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${en}"/>`, `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${th}"/>`].join("\n");
